@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "contract_form",
+  "measurement_basis",
+  "cb_7",
+  "payment_days",
+  "defects_months",
+  "vat_pct",
+  "sb_8",
+  "retention_pct",
+  "retention_cap_pct",
+  "performance_bond_pct",
+  "cb_8",
+  "advance_pct",
+  "advance_rate_pct",
+  "advance_start_pct",
+  "advance_full_by_pct",
+  "sb_9",
+  "ld_pct_per_day",
+  "ld_cap_pct",
+  "sb_10",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Template",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "contract_form",
+   "fieldtype": "Select",
+   "label": "Contract Form",
+   "options": "FIDIC Red Book 2017\nFIDIC Yellow Book 2017\nFIDIC Silver Book 2017\nSaudi Public Works (GTPL)\nLump Sum\nRemeasurement\nCost Plus\nDesign and Build",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "measurement_basis",
+   "fieldtype": "Select",
+   "label": "Measurement Basis",
+   "options": "Remeasurement\nLump Sum",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "payment_days",
+   "fieldtype": "Int",
+   "label": "Payment Terms (days)",
+   "default": "56"
+  },
+  {
+   "fieldname": "defects_months",
+   "fieldtype": "Int",
+   "label": "Defects Notification Period (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "vat_pct",
+   "fieldtype": "Percent",
+   "label": "VAT %",
+   "default": "15"
+  },
+  {
+   "fieldname": "sb_8",
+   "fieldtype": "Section Break",
+   "label": "Retention & Advance"
+  },
+  {
+   "fieldname": "retention_pct",
+   "fieldtype": "Percent",
+   "label": "Retention %",
+   "default": "10"
+  },
+  {
+   "fieldname": "retention_cap_pct",
+   "fieldtype": "Percent",
+   "label": "Retention Cap (% of Contract)",
+   "default": "5"
+  },
+  {
+   "fieldname": "performance_bond_pct",
+   "fieldtype": "Percent",
+   "label": "Performance Bond %",
+   "default": "5"
+  },
+  {
+   "fieldname": "cb_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advance_pct",
+   "fieldtype": "Percent",
+   "label": "Advance Payment %",
+   "default": "10"
+  },
+  {
+   "fieldname": "advance_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Recovery Rate %",
+   "description": "0 = straight line to the full-recovery point."
+  },
+  {
+   "fieldname": "advance_start_pct",
+   "fieldtype": "Percent",
+   "label": "Start Recovery at % Valued",
+   "default": "10"
+  },
+  {
+   "fieldname": "advance_full_by_pct",
+   "fieldtype": "Percent",
+   "label": "Fully Recovered by % Valued",
+   "default": "80"
+  },
+  {
+   "fieldname": "sb_9",
+   "fieldtype": "Section Break",
+   "label": "Delay Damages"
+  },
+  {
+   "fieldname": "ld_pct_per_day",
+   "fieldtype": "Float",
+   "label": "Delay Damages (% of Contract per Day)",
+   "precision": "4",
+   "default": "0.1"
+  },
+  {
+   "fieldname": "ld_cap_pct",
+   "fieldtype": "Percent",
+   "label": "Delay Damages Cap %",
+   "default": "10"
+  },
+  {
+   "fieldname": "sb_10",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Setup",
+ "name": "Construct Contract Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "autoname": "field:template_name",
+ "naming_rule": "By fieldname"
+}

@@ -1,0 +1,497 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "boq",
+  "project",
+  "section_code",
+  "line_no",
+  "cb_22",
+  "line_type",
+  "uom",
+  "item",
+  "source",
+  "variation",
+  "sb_22",
+  "description",
+  "cb_23",
+  "description_ar",
+  "sb_23",
+  "qty",
+  "rate",
+  "amount",
+  "cb_24",
+  "original_qty",
+  "vo_qty_change",
+  "sb_24",
+  "planned_start",
+  "planned_end",
+  "cb_25",
+  "curve",
+  "tab_25",
+  "buildup",
+  "overhead_pct",
+  "profit_pct",
+  "make_material_request",
+  "sb_26",
+  "budget_rate",
+  "budget_amount",
+  "suggested_rate",
+  "planned_margin",
+  "cb_26",
+  "material_budget",
+  "labour_budget",
+  "plant_budget",
+  "subcontract_budget",
+  "overhead_budget",
+  "tab_27",
+  "executed_qty",
+  "pct_complete",
+  "valued_qty",
+  "valued_amount",
+  "earned_value",
+  "cb_27",
+  "actual_cost",
+  "committed_cost",
+  "subcontracted_qty",
+  "forecast_cost",
+  "cost_variance",
+  "cost_refreshed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "boq",
+   "fieldtype": "Link",
+   "label": "BOQ",
+   "options": "Construct BOQ",
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "fetch_from": "boq.project",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_code",
+   "fieldtype": "Data",
+   "label": "Section",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Data",
+   "label": "Item No.",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cb_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "line_type",
+   "fieldtype": "Select",
+   "label": "Line Type",
+   "options": "Measured\nLump Sum\nProvisional Sum\nPrime Cost\nDaywork",
+   "default": "Measured"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Linked Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Original\nVariation",
+   "default": "Original",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variation",
+   "fieldtype": "Link",
+   "label": "Variation",
+   "options": "Construct Variation",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_22",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_23",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "description_ar",
+   "fieldtype": "Small Text",
+   "label": "Description (Arabic)"
+  },
+  {
+   "fieldname": "sb_23",
+   "fieldtype": "Section Break",
+   "label": "Quantity & Rate"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Quantity",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Contract Rate",
+   "options": "",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Contract Amount",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "original_qty",
+   "fieldtype": "Float",
+   "label": "Original Qty",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "vo_qty_change",
+   "fieldtype": "Float",
+   "label": "Change by Variations",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_24",
+   "fieldtype": "Section Break",
+   "label": "Programme"
+  },
+  {
+   "fieldname": "planned_start",
+   "fieldtype": "Date",
+   "label": "Planned Start"
+  },
+  {
+   "fieldname": "planned_end",
+   "fieldtype": "Date",
+   "label": "Planned Finish"
+  },
+  {
+   "fieldname": "cb_25",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "curve",
+   "fieldtype": "Select",
+   "label": "Distribution",
+   "options": "Linear\nS",
+   "default": "Linear"
+  },
+  {
+   "fieldname": "tab_25",
+   "fieldtype": "Tab Break",
+   "label": "Rate Build-up"
+  },
+  {
+   "fieldname": "buildup",
+   "fieldtype": "Table",
+   "label": "Resources per Unit",
+   "options": "Construct Rate Buildup",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "overhead_pct",
+   "fieldtype": "Percent",
+   "label": "Overhead %"
+  },
+  {
+   "fieldname": "profit_pct",
+   "fieldtype": "Percent",
+   "label": "Profit %"
+  },
+  {
+   "fieldname": "make_material_request",
+   "fieldtype": "Button",
+   "label": "Request Materials"
+  },
+  {
+   "fieldname": "sb_26",
+   "fieldtype": "Section Break",
+   "label": "Budget"
+  },
+  {
+   "fieldname": "budget_rate",
+   "fieldtype": "Currency",
+   "label": "Budget Rate",
+   "options": "",
+   "description": "Calculated from the build-up when it has rows; otherwise type it."
+  },
+  {
+   "fieldname": "budget_amount",
+   "fieldtype": "Currency",
+   "label": "Budget",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "suggested_rate",
+   "fieldtype": "Currency",
+   "label": "Suggested Sell Rate",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_margin",
+   "fieldtype": "Currency",
+   "label": "Planned Margin",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_26",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "material_budget",
+   "fieldtype": "Currency",
+   "label": "Material",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_budget",
+   "fieldtype": "Currency",
+   "label": "Labour",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "plant_budget",
+   "fieldtype": "Currency",
+   "label": "Plant",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "subcontract_budget",
+   "fieldtype": "Currency",
+   "label": "Subcontract",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "overhead_budget",
+   "fieldtype": "Currency",
+   "label": "Overhead",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_27",
+   "fieldtype": "Tab Break",
+   "label": "Progress & Cost"
+  },
+  {
+   "fieldname": "executed_qty",
+   "fieldtype": "Float",
+   "label": "Executed Qty (Site)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pct_complete",
+   "fieldtype": "Percent",
+   "label": "% Complete",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valued_qty",
+   "fieldtype": "Float",
+   "label": "Valued Qty",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "valued_amount",
+   "fieldtype": "Currency",
+   "label": "Valued Amount",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "earned_value",
+   "fieldtype": "Currency",
+   "label": "Earned Value (at Budget)",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_27",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "committed_cost",
+   "fieldtype": "Currency",
+   "label": "Open Commitments",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "subcontracted_qty",
+   "fieldtype": "Float",
+   "label": "Subcontracted Qty",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "forecast_cost",
+   "fieldtype": "Currency",
+   "label": "Forecast at Completion",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cost_variance",
+   "fieldtype": "Currency",
+   "label": "Cost Variance",
+   "options": "",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cost_refreshed_on",
+   "fieldtype": "Datetime",
+   "label": "Cost Refreshed",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Construct BOQ Line",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "QA/QC Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "line_no",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "title_field": "description",
+ "search_fields": "line_no,project,section_code",
+ "show_title_field_in_link": 1,
+ "autoname": "",
+ "naming_rule": ""
+}

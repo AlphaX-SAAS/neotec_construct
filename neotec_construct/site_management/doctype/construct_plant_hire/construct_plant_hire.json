@@ -1,0 +1,372 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "project",
+  "plant_type",
+  "plate_no",
+  "ownership",
+  "cb_43",
+  "supplier",
+  "asset",
+  "boq_line",
+  "cb_44",
+  "status",
+  "on_hire_date",
+  "off_hire_date",
+  "sb_44",
+  "basis",
+  "rate",
+  "currency",
+  "cb_45",
+  "min_hours_per_day",
+  "hours_per_day",
+  "cb_46",
+  "mobilisation_charge",
+  "demobilisation_charge",
+  "sb_45",
+  "days_on_hire",
+  "hours_worked",
+  "idle_hours",
+  "cb_47",
+  "breakdown_hours",
+  "utilisation_pct",
+  "last_used_on",
+  "cb_48",
+  "fuel_litres",
+  "billed_to",
+  "billed_amount",
+  "sb_46",
+  "billing",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PH-.YYYY.-.####",
+   "default": "PH-.YYYY.-.####",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "plant_type",
+   "fieldtype": "Data",
+   "label": "Plant",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "plate_no",
+   "fieldtype": "Data",
+   "label": "Plate / Serial No."
+  },
+  {
+   "fieldname": "ownership",
+   "fieldtype": "Select",
+   "label": "Ownership",
+   "options": "Hired\nOwn Fleet",
+   "default": "Hired"
+  },
+  {
+   "fieldname": "cb_43",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "mandatory_depends_on": "eval:doc.ownership=='Hired'",
+   "depends_on": "eval:doc.ownership=='Hired'",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "asset",
+   "fieldtype": "Link",
+   "label": "Asset",
+   "options": "Asset",
+   "depends_on": "eval:doc.ownership=='Own Fleet'"
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "Charge to BOQ Line",
+   "options": "Construct BOQ Line"
+  },
+  {
+   "fieldname": "cb_44",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "On Hire\nOff Hired",
+   "default": "On Hire",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "on_hire_date",
+   "fieldtype": "Date",
+   "label": "On Hire",
+   "reqd": 1
+  },
+  {
+   "fieldname": "off_hire_date",
+   "fieldtype": "Date",
+   "label": "Off Hire",
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_44",
+   "fieldtype": "Section Break",
+   "label": "Rates"
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Select",
+   "label": "Rate Basis",
+   "options": "Hour\nDay\nWeek\nMonth",
+   "default": "Day",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "options": "currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_45",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_hours_per_day",
+   "fieldtype": "Float",
+   "label": "Minimum Billable Hours per Day",
+   "depends_on": "eval:doc.basis=='Hour'"
+  },
+  {
+   "fieldname": "hours_per_day",
+   "fieldtype": "Float",
+   "label": "Working Hours per Day",
+   "default": "10"
+  },
+  {
+   "fieldname": "cb_46",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobilisation_charge",
+   "fieldtype": "Currency",
+   "label": "Mobilisation",
+   "options": "currency"
+  },
+  {
+   "fieldname": "demobilisation_charge",
+   "fieldtype": "Currency",
+   "label": "Demobilisation",
+   "options": "currency"
+  },
+  {
+   "fieldname": "sb_45",
+   "fieldtype": "Section Break",
+   "label": "Usage (from Site Diaries)"
+  },
+  {
+   "fieldname": "days_on_hire",
+   "fieldtype": "Int",
+   "label": "Days on Hire",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "hours_worked",
+   "fieldtype": "Float",
+   "label": "Hours Worked",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "idle_hours",
+   "fieldtype": "Float",
+   "label": "Idle Hours",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_47",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown Hours",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "utilisation_pct",
+   "fieldtype": "Percent",
+   "label": "Utilisation %",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_used_on",
+   "fieldtype": "Date",
+   "label": "Last Used",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_48",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fuel_litres",
+   "fieldtype": "Float",
+   "label": "Fuel (L)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "billed_to",
+   "fieldtype": "Date",
+   "label": "Billed Up To",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "billed_amount",
+   "fieldtype": "Currency",
+   "label": "Billed Amount",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_46",
+   "fieldtype": "Section Break",
+   "label": "Billing History"
+  },
+  {
+   "fieldname": "billing",
+   "fieldtype": "Table",
+   "label": "Hire Invoices",
+   "options": "Construct Plant Hire Billing",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Construct Plant Hire",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Management",
+ "name": "Construct Plant Hire",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "is_submittable": 1,
+ "autoname": "naming_series:",
+ "title_field": "plant_type",
+ "naming_rule": "By \"Naming Series\" field"
+}

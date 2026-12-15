@@ -1,0 +1,23 @@
+{
+ "aggregate_function_based_on": "outstanding",
+ "color": "#e8a33d",
+ "creation": "2026-12-15 08:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Construct Valuation",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Construct Valuation\",\"docstatus\",\"=\",1],[\"Construct Valuation\",\"status\",\"in\",[\"Invoiced\",\"Partly Paid\"]]]",
+ "function": "Sum",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Valuations Outstanding",
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Valuations Outstanding",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

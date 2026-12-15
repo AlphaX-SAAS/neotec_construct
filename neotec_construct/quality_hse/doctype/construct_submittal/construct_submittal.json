@@ -1,0 +1,253 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "submittal_no",
+  "revision",
+  "previous_revision",
+  "cb_55",
+  "submittal_type",
+  "title",
+  "spec_section",
+  "boq_line",
+  "supplier",
+  "cb_56",
+  "status",
+  "submitted_on",
+  "required_by",
+  "sb_51",
+  "consultant_code",
+  "reviewed_on",
+  "cb_57",
+  "review_comments",
+  "sb_52",
+  "needed_on_site",
+  "lead_time_days",
+  "cb_58",
+  "order_by",
+  "procurement_risk"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "submittal_no",
+   "fieldtype": "Int",
+   "label": "Submittal No.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Int",
+   "label": "Revision",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "previous_revision",
+   "fieldtype": "Link",
+   "label": "Previous Revision",
+   "options": "Construct Submittal",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_55",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "submittal_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Material\nShop Drawing\nMethod Statement\nSample\nCalculation\nAs-Built Drawing\nO&M Manual",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "spec_section",
+   "fieldtype": "Data",
+   "label": "Specification Section"
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line"
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier / Manufacturer",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "cb_56",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSubmitted\nApproved\nApproved as Noted\nRevise and Resubmit\nRejected\nSuperseded",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Date",
+   "label": "Submitted On"
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Date",
+   "label": "Review Due"
+  },
+  {
+   "fieldname": "sb_51",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "consultant_code",
+   "fieldtype": "Select",
+   "label": "Consultant Code",
+   "options": "\nA - Approved\nB - Approved as Noted\nC - Revise and Resubmit\nD - Rejected"
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Date",
+   "label": "Reviewed On"
+  },
+  {
+   "fieldname": "cb_57",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "review_comments",
+   "fieldtype": "Text",
+   "label": "Comments"
+  },
+  {
+   "fieldname": "sb_52",
+   "fieldtype": "Section Break",
+   "label": "Procurement Planning"
+  },
+  {
+   "fieldname": "needed_on_site",
+   "fieldtype": "Date",
+   "label": "Needed on Site"
+  },
+  {
+   "fieldname": "lead_time_days",
+   "fieldtype": "Int",
+   "label": "Procurement Lead Time (days)"
+  },
+  {
+   "fieldname": "cb_58",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "order_by",
+   "fieldtype": "Date",
+   "label": "Order By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "procurement_risk",
+   "fieldtype": "Check",
+   "label": "Procurement at Risk",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Quality HSE",
+ "name": "Construct Submittal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QA/QC Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "title_field": "title",
+ "autoname": "",
+ "naming_rule": ""
+}

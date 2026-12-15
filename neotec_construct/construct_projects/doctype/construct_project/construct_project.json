@@ -1,0 +1,668 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "tab_11",
+  "project_title",
+  "project_title_ar",
+  "project_code",
+  "stage",
+  "cb_9",
+  "company",
+  "customer",
+  "consultant",
+  "contract_ref",
+  "cb_10",
+  "contract_template",
+  "contract_form",
+  "measurement_basis",
+  "currency",
+  "sb_12",
+  "site_address",
+  "city",
+  "cb_11",
+  "latitude",
+  "longitude",
+  "sb_13",
+  "award_date",
+  "start_date",
+  "completion_date",
+  "cb_12",
+  "revised_completion_date",
+  "extension_days",
+  "substantial_completion_date",
+  "cb_13",
+  "defects_months",
+  "defects_end_date",
+  "closed_on",
+  "tab_14",
+  "original_value",
+  "approved_variations",
+  "revised_value",
+  "pending_variations",
+  "cb_14",
+  "budget_cost",
+  "planned_margin_pct",
+  "vat_pct",
+  "payment_days",
+  "sb_15",
+  "retention_pct",
+  "retention_cap_pct",
+  "cb_15",
+  "advance_amount",
+  "advance_rate_pct",
+  "advance_start_pct",
+  "advance_full_by_pct",
+  "sb_16",
+  "ld_rate_per_day",
+  "cb_16",
+  "ld_cap_pct",
+  "tab_17",
+  "health_score",
+  "health_band",
+  "health_drivers",
+  "cb_17",
+  "pct_complete",
+  "pct_planned",
+  "spi",
+  "cpi",
+  "cb_18",
+  "earned_value",
+  "actual_cost",
+  "committed_cost",
+  "eac",
+  "valued_to_date",
+  "last_refreshed",
+  "tab_18",
+  "team",
+  "milestones",
+  "sb_19",
+  "erp_project",
+  "cost_center",
+  "cb_19",
+  "boq"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CPRJ-.YYYY.-.###",
+   "default": "CPRJ-.YYYY.-.###",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "tab_11",
+   "fieldtype": "Tab Break",
+   "label": "Overview"
+  },
+  {
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "reqd": 1,
+   "bold": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_title_ar",
+   "fieldtype": "Data",
+   "label": "Project Title (Arabic)"
+  },
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Data",
+   "label": "Project Code",
+   "unique": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "stage",
+   "fieldtype": "Select",
+   "label": "Stage",
+   "options": "Tendering\nMobilising\nExecution\nSuspended\nSubstantial Completion\nDefects Period\nClosed\nCancelled",
+   "default": "Tendering",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "remember_last_selected_value": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Customer",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "consultant",
+   "fieldtype": "Data",
+   "label": "Consultant / Engineer"
+  },
+  {
+   "fieldname": "contract_ref",
+   "fieldtype": "Data",
+   "label": "Contract Reference"
+  },
+  {
+   "fieldname": "cb_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_template",
+   "fieldtype": "Link",
+   "label": "Contract Template",
+   "options": "Construct Contract Template"
+  },
+  {
+   "fieldname": "contract_form",
+   "fieldtype": "Data",
+   "label": "Contract Form",
+   "read_only": 1
+  },
+  {
+   "fieldname": "measurement_basis",
+   "fieldtype": "Select",
+   "label": "Measurement Basis",
+   "options": "Remeasurement\nLump Sum",
+   "default": "Remeasurement"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "sb_12",
+   "fieldtype": "Section Break",
+   "label": "Site"
+  },
+  {
+   "fieldname": "site_address",
+   "fieldtype": "Small Text",
+   "label": "Site Address"
+  },
+  {
+   "fieldname": "city",
+   "fieldtype": "Data",
+   "label": "City"
+  },
+  {
+   "fieldname": "cb_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "6"
+  },
+  {
+   "fieldname": "sb_13",
+   "fieldtype": "Section Break",
+   "label": "Programme"
+  },
+  {
+   "fieldname": "award_date",
+   "fieldtype": "Date",
+   "label": "Award Date"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Commencement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "completion_date",
+   "fieldtype": "Date",
+   "label": "Contract Completion",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_12",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "revised_completion_date",
+   "fieldtype": "Date",
+   "label": "Revised Completion",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "extension_days",
+   "fieldtype": "Int",
+   "label": "Extension Granted (days)",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "substantial_completion_date",
+   "fieldtype": "Date",
+   "label": "Substantial Completion",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "defects_months",
+   "fieldtype": "Int",
+   "label": "Defects Period (months)",
+   "default": "12"
+  },
+  {
+   "fieldname": "defects_end_date",
+   "fieldtype": "Date",
+   "label": "Defects Period Ends",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "closed_on",
+   "fieldtype": "Date",
+   "label": "Closed On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "tab_14",
+   "fieldtype": "Tab Break",
+   "label": "Commercial"
+  },
+  {
+   "fieldname": "original_value",
+   "fieldtype": "Currency",
+   "label": "Original Contract Value",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "approved_variations",
+   "fieldtype": "Currency",
+   "label": "Approved Variations",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "revised_value",
+   "fieldtype": "Currency",
+   "label": "Revised Contract Value",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "pending_variations",
+   "fieldtype": "Currency",
+   "label": "Pending Variations",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget_cost",
+   "fieldtype": "Currency",
+   "label": "Budget Cost",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "planned_margin_pct",
+   "fieldtype": "Percent",
+   "label": "Planned Margin %",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "vat_pct",
+   "fieldtype": "Percent",
+   "label": "VAT %",
+   "default": "15"
+  },
+  {
+   "fieldname": "payment_days",
+   "fieldtype": "Int",
+   "label": "Payment Terms (days)",
+   "default": "56"
+  },
+  {
+   "fieldname": "sb_15",
+   "fieldtype": "Section Break",
+   "label": "Retention & Advance"
+  },
+  {
+   "fieldname": "retention_pct",
+   "fieldtype": "Percent",
+   "label": "Retention %"
+  },
+  {
+   "fieldname": "retention_cap_pct",
+   "fieldtype": "Percent",
+   "label": "Retention Cap (% of Contract)"
+  },
+  {
+   "fieldname": "cb_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advance_amount",
+   "fieldtype": "Currency",
+   "label": "Advance Payment",
+   "options": "currency"
+  },
+  {
+   "fieldname": "advance_rate_pct",
+   "fieldtype": "Percent",
+   "label": "Recovery Rate %"
+  },
+  {
+   "fieldname": "advance_start_pct",
+   "fieldtype": "Percent",
+   "label": "Start Recovery at % Valued"
+  },
+  {
+   "fieldname": "advance_full_by_pct",
+   "fieldtype": "Percent",
+   "label": "Fully Recovered by % Valued"
+  },
+  {
+   "fieldname": "sb_16",
+   "fieldtype": "Section Break",
+   "label": "Delay Damages"
+  },
+  {
+   "fieldname": "ld_rate_per_day",
+   "fieldtype": "Currency",
+   "label": "Delay Damages per Day",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ld_cap_pct",
+   "fieldtype": "Percent",
+   "label": "Delay Damages Cap %"
+  },
+  {
+   "fieldname": "tab_17",
+   "fieldtype": "Tab Break",
+   "label": "Performance"
+  },
+  {
+   "fieldname": "health_score",
+   "fieldtype": "Float",
+   "label": "Health Score",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "health_band",
+   "fieldtype": "Select",
+   "label": "Health",
+   "options": "\nOn Track\nWatch\nAt Risk\nCritical",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "health_drivers",
+   "fieldtype": "Small Text",
+   "label": "What Drives the Score",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_17",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pct_complete",
+   "fieldtype": "Percent",
+   "label": "Physical Progress %",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pct_planned",
+   "fieldtype": "Percent",
+   "label": "Planned Progress %",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "spi",
+   "fieldtype": "Float",
+   "label": "SPI",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "cpi",
+   "fieldtype": "Float",
+   "label": "CPI",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "3"
+  },
+  {
+   "fieldname": "cb_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "earned_value",
+   "fieldtype": "Currency",
+   "label": "Earned Value",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "committed_cost",
+   "fieldtype": "Currency",
+   "label": "Open Commitments",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "eac",
+   "fieldtype": "Currency",
+   "label": "Estimate at Completion",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "valued_to_date",
+   "fieldtype": "Currency",
+   "label": "Valued to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_refreshed",
+   "fieldtype": "Datetime",
+   "label": "Last Refreshed",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "tab_18",
+   "fieldtype": "Tab Break",
+   "label": "Team"
+  },
+  {
+   "fieldname": "team",
+   "fieldtype": "Table",
+   "label": "Project Team",
+   "options": "Construct Project Member"
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Construct Project Milestone"
+  },
+  {
+   "fieldname": "sb_19",
+   "fieldtype": "Section Break",
+   "label": "ERPNext Links"
+  },
+  {
+   "fieldname": "erp_project",
+   "fieldtype": "Link",
+   "label": "ERPNext Project",
+   "options": "Project",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_19",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "boq",
+   "fieldtype": "Link",
+   "label": "BOQ",
+   "options": "Construct BOQ",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Construct Project",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "QA/QC Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "row_format": "Dynamic",
+ "autoname": "naming_series:",
+ "title_field": "project_title",
+ "search_fields": "project_title,project_code,customer",
+ "show_title_field_in_link": 1,
+ "naming_rule": "By \"Naming Series\" field"
+}

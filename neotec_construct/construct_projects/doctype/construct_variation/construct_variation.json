@@ -1,0 +1,272 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "project_title",
+  "vo_no",
+  "title",
+  "title_ar",
+  "cb_28",
+  "origin",
+  "rfi",
+  "client_ref",
+  "instruction_date",
+  "cb_29",
+  "client_status",
+  "approval_date",
+  "approved_by_client",
+  "sb_28",
+  "lines",
+  "sb_29",
+  "value_change",
+  "cost_change",
+  "cb_30",
+  "margin_change",
+  "time_extension_days",
+  "sb_30",
+  "justification",
+  "currency",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "fetch_from": "project.project_title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vo_no",
+   "fieldtype": "Int",
+   "label": "VO No.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title_ar",
+   "fieldtype": "Data",
+   "label": "Title (Arabic)"
+  },
+  {
+   "fieldname": "cb_28",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "origin",
+   "fieldtype": "Select",
+   "label": "Origin",
+   "options": "Client Instruction\nDesign Change\nSite Condition\nRFI Response\nValue Engineering\nOmission\nProvisional Sum Adjustment",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rfi",
+   "fieldtype": "Link",
+   "label": "From RFI",
+   "options": "Construct RFI"
+  },
+  {
+   "fieldname": "client_ref",
+   "fieldtype": "Data",
+   "label": "Client Instruction Ref."
+  },
+  {
+   "fieldname": "instruction_date",
+   "fieldtype": "Date",
+   "label": "Instruction Date"
+  },
+  {
+   "fieldname": "cb_29",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_status",
+   "fieldtype": "Select",
+   "label": "Client Status",
+   "options": "Draft\nSubmitted to Client\nApproved\nRejected",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 0
+  },
+  {
+   "fieldname": "approval_date",
+   "fieldtype": "Date",
+   "label": "Approval Date"
+  },
+  {
+   "fieldname": "approved_by_client",
+   "fieldtype": "Data",
+   "label": "Approved By (Client)"
+  },
+  {
+   "fieldname": "sb_28",
+   "fieldtype": "Section Break",
+   "label": "Changes"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Construct Variation Line",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_29",
+   "fieldtype": "Section Break",
+   "label": "Impact"
+  },
+  {
+   "fieldname": "value_change",
+   "fieldtype": "Currency",
+   "label": "Value Change",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost_change",
+   "fieldtype": "Currency",
+   "label": "Cost Change",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_30",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "margin_change",
+   "fieldtype": "Currency",
+   "label": "Margin Change",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "time_extension_days",
+   "fieldtype": "Int",
+   "label": "Time Extension (days)"
+  },
+  {
+   "fieldname": "sb_30",
+   "fieldtype": "Section Break",
+   "label": "Justification",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "justification",
+   "fieldtype": "Text Editor",
+   "label": "Justification"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "project.currency",
+   "hidden": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Construct Variation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Construct Variation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "row_format": "Dynamic",
+ "is_submittable": 1,
+ "title_field": "title",
+ "autoname": "",
+ "naming_rule": ""
+}

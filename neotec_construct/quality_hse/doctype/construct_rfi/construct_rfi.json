@@ -1,0 +1,258 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "rfi_no",
+  "subject",
+  "discipline",
+  "cb_52",
+  "raised_to",
+  "priority",
+  "boq_line",
+  "cb_53",
+  "raised_by",
+  "raised_on",
+  "required_by",
+  "status",
+  "sb_49",
+  "question",
+  "sb_50",
+  "response",
+  "responded_on",
+  "cb_54",
+  "cost_impact",
+  "time_impact",
+  "variation",
+  "days_open",
+  "overdue"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rfi_no",
+   "fieldtype": "Int",
+   "label": "RFI No.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "discipline",
+   "fieldtype": "Select",
+   "label": "Discipline",
+   "options": "Civil\nStructural\nArchitectural\nMechanical\nElectrical\nPlumbing\nInfrastructure\nLandscape\nPreliminaries\nProvisional Sums",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_52",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "raised_to",
+   "fieldtype": "Select",
+   "label": "Addressed To",
+   "options": "Consultant\nClient\nDesigner\nAuthority",
+   "default": "Consultant"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nNormal\nHigh\nUrgent",
+   "default": "Normal",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line"
+  },
+  {
+   "fieldname": "cb_53",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "raised_by",
+   "fieldtype": "Link",
+   "label": "Raised By",
+   "options": "User",
+   "default": "__user"
+  },
+  {
+   "fieldname": "raised_on",
+   "fieldtype": "Date",
+   "label": "Raised On",
+   "default": "Today"
+  },
+  {
+   "fieldname": "required_by",
+   "fieldtype": "Date",
+   "label": "Response Required By",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nAnswered\nClosed\nVoid",
+   "default": "Open",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sb_49",
+   "fieldtype": "Section Break",
+   "label": "Question"
+  },
+  {
+   "fieldname": "question",
+   "fieldtype": "Text Editor",
+   "label": "Question",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sb_50",
+   "fieldtype": "Section Break",
+   "label": "Response"
+  },
+  {
+   "fieldname": "response",
+   "fieldtype": "Text Editor",
+   "label": "Response"
+  },
+  {
+   "fieldname": "responded_on",
+   "fieldtype": "Date",
+   "label": "Responded On"
+  },
+  {
+   "fieldname": "cb_54",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_impact",
+   "fieldtype": "Check",
+   "label": "Cost Impact"
+  },
+  {
+   "fieldname": "time_impact",
+   "fieldtype": "Check",
+   "label": "Time Impact"
+  },
+  {
+   "fieldname": "variation",
+   "fieldtype": "Link",
+   "label": "Variation",
+   "options": "Construct Variation",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "days_open",
+   "fieldtype": "Int",
+   "label": "Days Open",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "overdue",
+   "fieldtype": "Check",
+   "label": "Overdue",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Quality HSE",
+ "name": "Construct RFI",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "QA/QC Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "title_field": "subject",
+ "autoname": "",
+ "naming_rule": ""
+}

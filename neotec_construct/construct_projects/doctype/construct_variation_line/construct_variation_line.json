@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "action",
+  "boq_line",
+  "section_code",
+  "line_no",
+  "description",
+  "uom",
+  "current_qty",
+  "qty_change",
+  "rate",
+  "budget_rate",
+  "amount",
+  "cost_amount",
+  "created_line"
+ ],
+ "fields": [
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Change Quantity\nNew Line",
+   "default": "Change Quantity",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.action=='Change Quantity'"
+  },
+  {
+   "fieldname": "section_code",
+   "fieldtype": "Data",
+   "label": "Section",
+   "depends_on": "eval:doc.action=='New Line'"
+  },
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Data",
+   "label": "Item No.",
+   "depends_on": "eval:doc.action=='New Line'",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "current_qty",
+   "fieldtype": "Float",
+   "label": "Current Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_change",
+   "fieldtype": "Float",
+   "label": "Qty (+/-)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "options": "",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "budget_rate",
+   "fieldtype": "Currency",
+   "label": "Budget Rate",
+   "options": ""
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Value Change",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "cost_amount",
+   "fieldtype": "Currency",
+   "label": "Cost Change",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "created_line",
+   "fieldtype": "Link",
+   "label": "Created Line",
+   "options": "Construct BOQ Line",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Construct Variation Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "trade",
+  "employer",
+  "subcontract",
+  "headcount",
+  "saudi_count",
+  "hours",
+  "ot_hours",
+  "daily_rate",
+  "cost",
+  "boq_line"
+ ],
+ "fields": [
+  {
+   "fieldname": "trade",
+   "fieldtype": "Link",
+   "label": "Trade",
+   "options": "Construct Labour Trade",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "employer",
+   "fieldtype": "Select",
+   "label": "Employer",
+   "options": "Own\nSubcontractor",
+   "default": "Own",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "subcontract",
+   "fieldtype": "Link",
+   "label": "Subcontract",
+   "options": "Construct Subcontract",
+   "depends_on": "eval:doc.employer=='Subcontractor'"
+  },
+  {
+   "fieldname": "headcount",
+   "fieldtype": "Int",
+   "label": "Headcount",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "saudi_count",
+   "fieldtype": "Int",
+   "label": "Saudi",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "hours",
+   "fieldtype": "Float",
+   "label": "Hours",
+   "default": "8",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "ot_hours",
+   "fieldtype": "Float",
+   "label": "OT Hours",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "daily_rate",
+   "fieldtype": "Currency",
+   "label": "Daily Rate",
+   "options": "",
+   "fetch_from": "trade.daily_rate",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Management",
+ "name": "Construct Diary Labour",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

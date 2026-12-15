@@ -1,0 +1,381 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "sb_1",
+  "works_item",
+  "subcontract_item",
+  "plant_hire_item",
+  "sales_taxes_template",
+  "purchase_taxes_template",
+  "cb_1",
+  "retention_receivable_account",
+  "retention_payable_account",
+  "ld_account",
+  "backcharge_account",
+  "sb_2",
+  "advance_mode",
+  "advance_item",
+  "cb_2",
+  "customer_advance_account",
+  "supplier_advance_account",
+  "sb_3",
+  "auto_submit_invoices",
+  "create_cost_center",
+  "create_defaults",
+  "sb_4",
+  "allow_progress_over_boq",
+  "include_diary_labour_cost",
+  "auto_weather",
+  "cb_3",
+  "weekend",
+  "remind_missing_diary",
+  "sb_5",
+  "guarantee_alert_days",
+  "rfi_default_days",
+  "cb_4",
+  "block_close_with_open_snags",
+  "late_notice_days",
+  "sb_6",
+  "ai_enabled",
+  "ai_provider",
+  "ai_base_url",
+  "cb_5",
+  "ai_model",
+  "ai_api_key",
+  "ai_language",
+  "test_ai",
+  "sb_7",
+  "report_logo",
+  "footer_text"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "sb_1",
+   "fieldtype": "Section Break",
+   "label": "Accounting & ZATCA"
+  },
+  {
+   "fieldname": "works_item",
+   "fieldtype": "Link",
+   "label": "Works Item (Client Valuations)",
+   "options": "Item"
+  },
+  {
+   "fieldname": "subcontract_item",
+   "fieldtype": "Link",
+   "label": "Subcontract Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "plant_hire_item",
+   "fieldtype": "Link",
+   "label": "Plant Hire Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sales_taxes_template",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template (VAT)",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "purchase_taxes_template",
+   "fieldtype": "Link",
+   "label": "Purchase Taxes Template (VAT)",
+   "options": "Purchase Taxes and Charges Template"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_receivable_account",
+   "fieldtype": "Link",
+   "label": "Retention Receivable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "retention_payable_account",
+   "fieldtype": "Link",
+   "label": "Retention Payable Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "ld_account",
+   "fieldtype": "Link",
+   "label": "Delay Damages Expense Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "backcharge_account",
+   "fieldtype": "Link",
+   "label": "Backcharge Recovery Account",
+   "options": "Account"
+  },
+  {
+   "fieldname": "sb_2",
+   "fieldtype": "Section Break",
+   "label": "Advance Payments"
+  },
+  {
+   "fieldname": "advance_mode",
+   "fieldtype": "Select",
+   "label": "Advance Handling",
+   "options": "Allocate Advance Payments\nDeduct on Invoice",
+   "default": "Allocate Advance Payments",
+   "description": "Deduct on Invoice reduces each invoice and its VAT base by the advance recovered (prepayment adjustment)."
+  },
+  {
+   "fieldname": "advance_item",
+   "fieldtype": "Link",
+   "label": "Advance Recovery Item",
+   "options": "Item",
+   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_advance_account",
+   "fieldtype": "Link",
+   "label": "Customer Advance Account (Liability)",
+   "options": "Account",
+   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+  },
+  {
+   "fieldname": "supplier_advance_account",
+   "fieldtype": "Link",
+   "label": "Supplier Advance Account (Asset)",
+   "options": "Account",
+   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+  },
+  {
+   "fieldname": "sb_3",
+   "fieldtype": "Section Break",
+   "label": "Posting"
+  },
+  {
+   "fieldname": "auto_submit_invoices",
+   "fieldtype": "Check",
+   "label": "Submit Invoices Automatically",
+   "description": "Leave off to let accounts review drafts before ZATCA clearance."
+  },
+  {
+   "fieldname": "create_cost_center",
+   "fieldtype": "Check",
+   "label": "Create a Cost Center per Project",
+   "default": "1"
+  },
+  {
+   "fieldname": "create_defaults",
+   "fieldtype": "Button",
+   "label": "Create Default Accounts and Items"
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "Site"
+  },
+  {
+   "fieldname": "allow_progress_over_boq",
+   "fieldtype": "Check",
+   "label": "Allow Progress Above BOQ Quantity"
+  },
+  {
+   "fieldname": "include_diary_labour_cost",
+   "fieldtype": "Check",
+   "label": "Count Diary Labour as Actual Cost",
+   "description": "Use when own labour is not costed through payroll or timesheets."
+  },
+  {
+   "fieldname": "auto_weather",
+   "fieldtype": "Check",
+   "label": "Fill Weather Automatically",
+   "default": "1",
+   "description": "Uses the project's coordinates (Open-Meteo, no key needed)."
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weekend",
+   "fieldtype": "Select",
+   "label": "Weekend",
+   "options": "Friday,Saturday\nSaturday,Sunday\nFriday",
+   "default": "Friday,Saturday"
+  },
+  {
+   "fieldname": "remind_missing_diary",
+   "fieldtype": "Check",
+   "label": "Remind Teams About Missing Diaries",
+   "default": "1"
+  },
+  {
+   "fieldname": "sb_5",
+   "fieldtype": "Section Break",
+   "label": "Alerts & Controls"
+  },
+  {
+   "fieldname": "guarantee_alert_days",
+   "fieldtype": "Int",
+   "label": "Guarantee Expiry Alert (days)",
+   "default": "30"
+  },
+  {
+   "fieldname": "rfi_default_days",
+   "fieldtype": "Int",
+   "label": "Default RFI Response Time (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "block_close_with_open_snags",
+   "fieldtype": "Check",
+   "label": "Block Closing a Project with Open Snags",
+   "default": "1"
+  },
+  {
+   "fieldname": "late_notice_days",
+   "fieldtype": "Int",
+   "label": "Claim Notice Period (days)",
+   "default": "28",
+   "description": "FIDIC 20.2 style notice window for delay events."
+  },
+  {
+   "fieldname": "sb_6",
+   "fieldtype": "Section Break",
+   "label": "Neotec AI",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI Narratives"
+  },
+  {
+   "fieldname": "ai_provider",
+   "fieldtype": "Select",
+   "label": "Provider",
+   "options": "OpenAI-compatible\nAnthropic",
+   "default": "OpenAI-compatible",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "default": "https://api.openai.com/v1",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "ai_language",
+   "fieldtype": "Select",
+   "label": "Narrative Language",
+   "options": "English\nArabic\nBilingual",
+   "default": "Bilingual",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "test_ai",
+   "fieldtype": "Button",
+   "label": "Test Connection",
+   "depends_on": "ai_enabled"
+  },
+  {
+   "fieldname": "sb_7",
+   "fieldtype": "Section Break",
+   "label": "Branding",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "report_logo",
+   "fieldtype": "Attach Image",
+   "label": "Logo on Print Formats"
+  },
+  {
+   "fieldname": "footer_text",
+   "fieldtype": "Small Text",
+   "label": "Print Footer"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Setup",
+ "name": "Construct Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "issingle": 1
+}

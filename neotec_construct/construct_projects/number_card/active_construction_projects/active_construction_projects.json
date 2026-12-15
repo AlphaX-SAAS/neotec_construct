@@ -1,0 +1,23 @@
+{
+ "aggregate_function_based_on": "",
+ "color": "#1f8a83",
+ "creation": "2026-12-15 08:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Construct Project",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Construct Project\",\"stage\",\"in\",[\"Mobilising\",\"Execution\",\"Suspended\"]]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Active Construction Projects",
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Active Construction Projects",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

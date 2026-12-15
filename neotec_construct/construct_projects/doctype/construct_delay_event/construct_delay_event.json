@@ -1,0 +1,237 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "project",
+  "title",
+  "cause",
+  "cb_34",
+  "event_start",
+  "event_end",
+  "notice_date",
+  "late_notice",
+  "cb_35",
+  "status",
+  "critical_path",
+  "sb_33",
+  "days_claimed",
+  "days_granted",
+  "cb_36",
+  "cost_claimed",
+  "cost_granted",
+  "currency",
+  "sb_34",
+  "description",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DLY-.YYYY.-.####",
+   "default": "DLY-.YYYY.-.####",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Event",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cause",
+   "fieldtype": "Select",
+   "label": "Cause",
+   "options": "Employer Risk\nContractor Risk\nNeutral Event\nForce Majeure\nExceptional Weather\nAuthority Approvals\nUtility Diversions",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_34",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "event_start",
+   "fieldtype": "Date",
+   "label": "Event Started",
+   "reqd": 1
+  },
+  {
+   "fieldname": "event_end",
+   "fieldtype": "Date",
+   "label": "Event Ended"
+  },
+  {
+   "fieldname": "notice_date",
+   "fieldtype": "Date",
+   "label": "Notice Given"
+  },
+  {
+   "fieldname": "late_notice",
+   "fieldtype": "Check",
+   "label": "Notice Outside Window",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_35",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nNotified\nClaim Submitted\nGranted\nPartly Granted\nRejected",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "critical_path",
+   "fieldtype": "Check",
+   "label": "On Critical Path"
+  },
+  {
+   "fieldname": "sb_33",
+   "fieldtype": "Section Break",
+   "label": "Entitlement"
+  },
+  {
+   "fieldname": "days_claimed",
+   "fieldtype": "Int",
+   "label": "Days Claimed"
+  },
+  {
+   "fieldname": "days_granted",
+   "fieldtype": "Int",
+   "label": "Days Granted"
+  },
+  {
+   "fieldname": "cb_36",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_claimed",
+   "fieldtype": "Currency",
+   "label": "Cost Claimed",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cost_granted",
+   "fieldtype": "Currency",
+   "label": "Cost Granted",
+   "options": "currency"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "project.currency",
+   "hidden": 1
+  },
+  {
+   "fieldname": "sb_34",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Construct Delay Event",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Construct Delay Event",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "is_submittable": 1,
+ "autoname": "naming_series:",
+ "title_field": "title",
+ "naming_rule": "By \"Naming Series\" field"
+}

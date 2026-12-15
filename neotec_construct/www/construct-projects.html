@@ -1,0 +1,17 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+<div class="ncp-wrap">
+	<h2 class="mb-4">{{ _("My Construction Projects") }} <small class="text-muted">· مشاريعي</small></h2>
+	{% for p in projects %}
+	<a class="ncp-card d-block text-decoration-none" href="/construct-project?name={{ p.name | urlencode }}">
+		<div class="ncp-head"><h3>{{ p.project_title }}</h3><span class="ncp-badge">{{ _(p.stage) }}</span></div>
+		{% if p.project_title_ar %}<div class="text-muted" dir="rtl">{{ p.project_title_ar }}</div>{% endif %}
+		<div class="ncp-bar"><div style="width: {{ [p.pct_complete or 0, 100] | min }}%"></div></div>
+		<small class="text-muted">{{ _("Progress") }} {{ "%.1f" | format(p.pct_complete or 0) }}% · {{ _("Planned") }} {{ "%.1f" | format(p.pct_planned or 0) }}%
+			· {{ _("Completion") }} {{ frappe.format(p.revised_completion_date, {"fieldtype": "Date"}) }}</small>
+	</a>
+	{% else %}
+	<div class="ncp-card text-muted">{{ _("No projects are linked to your account yet.") }}</div>
+	{% endfor %}
+</div>
+{% endblock %}

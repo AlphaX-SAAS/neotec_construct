@@ -1,0 +1,565 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "project_title",
+  "customer",
+  "company",
+  "cb_69",
+  "valuation_no",
+  "period_from",
+  "period_to",
+  "valuation_date",
+  "cb_70",
+  "measurement_basis",
+  "status",
+  "currency",
+  "sb_58",
+  "fetch_lines",
+  "lines",
+  "materials_on_site",
+  "sb_59",
+  "apply_delay_damages",
+  "days_late",
+  "delay_damages_cum",
+  "cb_71",
+  "other_deductions_cum",
+  "deduction_notes",
+  "sb_56",
+  "prev_gross",
+  "prev_retention",
+  "prev_advance",
+  "prev_deductions",
+  "prev_net",
+  "cb_65",
+  "gross_this",
+  "retention_this",
+  "advance_this",
+  "deductions_this",
+  "due_this",
+  "cb_66",
+  "gross_cum",
+  "retention_cum",
+  "advance_cum",
+  "deductions_cum",
+  "net_cum",
+  "sb_57",
+  "vat_pct",
+  "vat_amount",
+  "cb_67",
+  "total_payable",
+  "advance_carried",
+  "cb_68",
+  "pct_valued",
+  "sb_60",
+  "applied_on",
+  "certified_on",
+  "cb_72",
+  "certifier",
+  "certificate_ref",
+  "sb_61",
+  "sales_invoice",
+  "retention_entry",
+  "cb_73",
+  "outstanding",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "fetch_from": "project.project_title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Customer",
+   "fetch_from": "project.customer",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "project.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_69",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valuation_no",
+   "fieldtype": "Int",
+   "label": "Valuation No.",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_from",
+   "fieldtype": "Date",
+   "label": "Period From",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "period_to",
+   "fieldtype": "Date",
+   "label": "Period To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valuation_date",
+   "fieldtype": "Date",
+   "label": "Valuation Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "cb_70",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "measurement_basis",
+   "fieldtype": "Data",
+   "label": "Measurement Basis",
+   "fetch_from": "project.measurement_basis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nCertified\nInvoiced\nPartly Paid\nPaid\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "project.currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_58",
+   "fieldtype": "Section Break",
+   "label": "Measured Work"
+  },
+  {
+   "fieldname": "fetch_lines",
+   "fieldtype": "Button",
+   "label": "Fetch Progress from Site"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Construct Valuation Line"
+  },
+  {
+   "fieldname": "materials_on_site",
+   "fieldtype": "Currency",
+   "label": "Materials on Site (to date)",
+   "options": "currency"
+  },
+  {
+   "fieldname": "sb_59",
+   "fieldtype": "Section Break",
+   "label": "Deductions"
+  },
+  {
+   "fieldname": "apply_delay_damages",
+   "fieldtype": "Check",
+   "label": "Apply Delay Damages"
+  },
+  {
+   "fieldname": "days_late",
+   "fieldtype": "Int",
+   "label": "Days Late",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "delay_damages_cum",
+   "fieldtype": "Currency",
+   "label": "Delay Damages to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_71",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_deductions_cum",
+   "fieldtype": "Currency",
+   "label": "Other Deductions (to date)",
+   "options": "currency"
+  },
+  {
+   "fieldname": "deduction_notes",
+   "fieldtype": "Small Text",
+   "label": "Deduction Notes"
+  },
+  {
+   "fieldname": "sb_56",
+   "fieldtype": "Section Break",
+   "label": "Statement"
+  },
+  {
+   "fieldname": "prev_gross",
+   "fieldtype": "Currency",
+   "label": "Previous Gross",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "prev_retention",
+   "fieldtype": "Currency",
+   "label": "Previous Retention",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "prev_advance",
+   "fieldtype": "Currency",
+   "label": "Previous Advance Recovery",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "prev_deductions",
+   "fieldtype": "Currency",
+   "label": "Previous Deductions",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "prev_net",
+   "fieldtype": "Currency",
+   "label": "Previous Net",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_65",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_this",
+   "fieldtype": "Currency",
+   "label": "Gross This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "retention_this",
+   "fieldtype": "Currency",
+   "label": "Retention This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "advance_this",
+   "fieldtype": "Currency",
+   "label": "Advance Recovery This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "deductions_this",
+   "fieldtype": "Currency",
+   "label": "Deductions This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "due_this",
+   "fieldtype": "Currency",
+   "label": "Net Due This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "cb_66",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "gross_cum",
+   "fieldtype": "Currency",
+   "label": "Gross to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "retention_cum",
+   "fieldtype": "Currency",
+   "label": "Retention to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "advance_cum",
+   "fieldtype": "Currency",
+   "label": "Advance Recovered to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "deductions_cum",
+   "fieldtype": "Currency",
+   "label": "Deductions to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "net_cum",
+   "fieldtype": "Currency",
+   "label": "Net to Date",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_57",
+   "fieldtype": "Section Break",
+   "label": "Tax & Payable"
+  },
+  {
+   "fieldname": "vat_pct",
+   "fieldtype": "Percent",
+   "label": "VAT %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vat_amount",
+   "fieldtype": "Currency",
+   "label": "VAT on Gross This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_67",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_payable",
+   "fieldtype": "Currency",
+   "label": "Total Payable (incl. VAT)",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "advance_carried",
+   "fieldtype": "Currency",
+   "label": "Advance Recovery Carried Forward",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_68",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pct_valued",
+   "fieldtype": "Percent",
+   "label": "% of Contract Valued",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_60",
+   "fieldtype": "Section Break",
+   "label": "Certification",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "applied_on",
+   "fieldtype": "Date",
+   "label": "Application Submitted"
+  },
+  {
+   "fieldname": "certified_on",
+   "fieldtype": "Date",
+   "label": "Certified On"
+  },
+  {
+   "fieldname": "cb_72",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "certifier",
+   "fieldtype": "Data",
+   "label": "Certified By (Engineer)"
+  },
+  {
+   "fieldname": "certificate_ref",
+   "fieldtype": "Data",
+   "label": "Certificate Ref."
+  },
+  {
+   "fieldname": "sb_61",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "retention_entry",
+   "fieldtype": "Link",
+   "label": "Retention / Deduction Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_73",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outstanding",
+   "fieldtype": "Currency",
+   "label": "Outstanding",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Construct Valuation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Commercial",
+ "name": "Construct Valuation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "row_format": "Dynamic",
+ "is_submittable": 1,
+ "title_field": "project_title",
+ "autoname": "",
+ "naming_rule": ""
+}

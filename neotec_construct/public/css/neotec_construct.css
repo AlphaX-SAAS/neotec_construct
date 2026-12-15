@@ -1,0 +1,79 @@
+/* Neotec Construct desk styles */
+:root { --nc-navy: #0f2a44; --nc-amber: #e8a33d; --nc-teal: #1f8a83; }
+.nc-table th { font-weight: 600; color: var(--text-muted); font-size: 12px; }
+.nc-table td, .nc-table th { padding: 4px 8px !important; }
+.nc-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.nc-thumb { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); text-decoration: none !important; }
+.nc-thumb img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.nc-thumb span { display: block; font-size: 11px; padding: 3px 6px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* cockpit */
+.nc-cockpit { padding: 4px 0 30px; }
+.nc-hero { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(120deg, var(--nc-navy), #1d4a73); color: #fff; border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; }
+.nc-hero h3 { margin: 0; color: #fff; font-weight: 600; }
+.nc-hero .nc-sub { opacity: .8; font-size: 13px; margin-top: 4px; }
+.nc-score { text-align: center; min-width: 110px; }
+.nc-score .v { font-size: 34px; font-weight: 700; line-height: 1; }
+.nc-score .b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.nc-band-On-Track { background: #2f9e44; } .nc-band-Watch { background: #e0b100; color: #222; } .nc-band-At-Risk { background: #e8590c; } .nc-band-Critical { background: #c92a2a; }
+.nc-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.nc-kpi { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; }
+.nc-kpi .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+.nc-kpi .v { font-size: 19px; font-weight: 650; margin-top: 4px; color: var(--text-color); }
+.nc-kpi .s { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.nc-kpi.warn .v { color: #e8590c; } .nc-kpi.bad .v { color: #c92a2a; } .nc-kpi.good .v { color: #2f9e44; }
+.nc-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+@media (max-width: 991px) { .nc-grid { grid-template-columns: 1fr; } .nc-hero { flex-direction: column; align-items: flex-start; gap: 10px; } }
+.nc-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.nc-card h5 { font-size: 13px; font-weight: 600; margin: 0 0 10px; color: var(--text-color); }
+.nc-list { list-style: none; padding: 0; margin: 0; font-size: 12.5px; }
+.nc-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border-color); }
+.nc-list li:last-child { border-bottom: 0; }
+.nc-pill { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: var(--bg-light-gray); }
+[dir="rtl"] .nc-hero { background: linear-gradient(240deg, var(--nc-navy), #1d4a73); }
+/* process map */
+.ncpm-wrap { padding: 6px 2px 40px; overflow-x: auto; }
+.ncpm-header { text-align: center; position: relative; margin-bottom: 12px; }
+.ncpm-h1 { font-size: 22px; font-weight: 800; color: var(--nc-navy); }
+.ncpm-h1.ar { font-size: 18px; font-weight: 700; }
+.ncpm-brand { position: absolute; right: 6px; top: 2px; font-weight: 800; color: var(--nc-amber); font-size: 13px; }
+.ncpm-banner { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; font-size: 12.5px; }
+.ncpm-badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; background: var(--bg-light-gray); font-weight: 600; }
+.ncpm-badge.h-On-Track { background: #d3f9d8; } .ncpm-badge.h-Watch { background: #fff3bf; } .ncpm-badge.h-At-Risk { background: #ffe8cc; } .ncpm-badge.h-Critical { background: #ffe3e3; }
+.ncpm-heads, .ncpm-grid, .ncpm-outs { display: grid; grid-template-columns: repeat(6, minmax(185px, 1fr)); column-gap: 10px; min-width: 1180px; }
+.ncpm-head { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border-radius: 10px 10px 0 0; font-size: 12.5px; text-align: center; position: sticky; top: 0; z-index: 3; }
+.ncpm-icon { font-size: 22px; }
+.ncpm-grid { position: relative; grid-auto-rows: minmax(46px, auto); row-gap: 26px; padding: 22px 0 16px; }
+.ncpm-lanebg { grid-row: 1 / 23; border-radius: 0 0 10px 10px; }
+.ncpm-node { position: relative; z-index: 2; justify-self: center; align-self: center; width: 92%; }
+.ncpm-step { border: 1.5px solid var(--lane); border-radius: 12px; padding: 18px 10px 8px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.ncpm-step.done { box-shadow: 0 0 0 3px #b2f2bb; }
+.ncpm-step.active { box-shadow: 0 0 0 3px #ffc078; animation: ncpm-pulse 2s infinite; }
+.ncpm-step.pending { opacity: .55; }
+@keyframes ncpm-pulse { 50% { box-shadow: 0 0 0 6px rgba(255,192,120,.45); } }
+.ncpm-num { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); color: #fff; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.ncpm-title { font-weight: 750; font-size: 12.5px; line-height: 1.3; }
+.ncpm-ar { font-size: 11.5px; color: #475569; }
+.ncpm-desc { font-size: 10.8px; color: #475569; margin: 3px 0 5px; }
+.ncpm-links { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 3px; }
+.ncpm-chip { display: inline-flex; background: #fff; border: 1px solid rgba(0,0,0,.15); border-radius: 999px; overflow: hidden; font-size: 10.8px; }
+.ncpm-chip a { padding: 1px 7px; font-weight: 600; color: #1f2933; text-decoration: none; cursor: pointer; }
+.ncpm-chip a.ncpm-add { border-left: 1px solid rgba(0,0,0,.15); font-weight: 800; }
+.ncpm-chip a:hover { background: #f1f5f9; }
+.ncpm-live { margin-top: 6px; font-size: 10.5px; font-weight: 700; background: rgba(255,255,255,.8); border-radius: 6px; padding: 2px 6px; color: #334155; }
+.ncpm-live.done { color: #2b8a3e; } .ncpm-live.active { color: #d9480f; }
+.ncpm-note { border: 1.5px dashed; border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 700; text-align: center; background: #fff; width: 82%; }
+.ncpm-pill { color: #fff; text-align: center; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 8px 6px; width: 150px; }
+.ncpm-pill.start { background: #2f9e44; } .ncpm-pill.end { background: var(--nc-navy); }
+.ncpm-dwrap { display: flex; justify-content: center; }
+.ncpm-diamond { width: 92px; height: 92px; border: 1.5px solid; transform: rotate(45deg); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.ncpm-diamond span { transform: rotate(-45deg); font-size: 11px; font-weight: 800; text-align: center; line-height: 1.2; }
+.ncpm-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.ncpm-svg text.l { font-size: 10.5px; font-weight: 800; fill: #334155; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.ncpm-rule { border-bottom: 1px dotted currentColor; font-weight: 700; cursor: help; position: relative; outline: none; white-space: nowrap; }
+.ncpm-tip { display: none; position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 250px; background: #0f172a; color: #fff; font-size: 11px; font-weight: 400; line-height: 1.45; padding: 8px 10px; border-radius: 8px; z-index: 60; white-space: normal; text-align: left; }
+.ncpm-rule:hover .ncpm-tip, .ncpm-rule:focus .ncpm-tip { display: block; }
+.ncpm-outs-h { font-weight: 800; color: var(--nc-navy); margin: 16px 2px 8px; }
+.ncpm-out { border: 1.5px solid; border-radius: 10px; padding: 8px 10px; background: var(--card-bg); display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; }
+.ncpm-out a { color: inherit; text-decoration: none; } .ncpm-out a:hover { text-decoration: underline; }
+.ncpm-out-t { font-weight: 800; display: flex; gap: 6px; align-items: center; margin-bottom: 3px; }
+.ncpm-out-t span { color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: 10px; display: inline-flex; align-items: center; justify-content: center; }

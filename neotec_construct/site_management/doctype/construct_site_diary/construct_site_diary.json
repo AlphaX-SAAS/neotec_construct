@@ -1,0 +1,428 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_35",
+  "project",
+  "project_title",
+  "cb_37",
+  "diary_date",
+  "shift",
+  "cb_38",
+  "prepared_by",
+  "sb_36",
+  "weather",
+  "temp_max",
+  "temp_min",
+  "cb_39",
+  "humidity",
+  "wind_kmh",
+  "weather_lost_hours",
+  "weather_source",
+  "sb_37",
+  "work_summary",
+  "planned_tomorrow",
+  "ai_summary",
+  "tab_38",
+  "labour",
+  "total_headcount",
+  "saudi_headcount",
+  "cb_40",
+  "saudisation_pct",
+  "man_hours",
+  "labour_cost",
+  "tab_39",
+  "plant",
+  "plant_hours",
+  "tab_40",
+  "progress",
+  "valued_progress",
+  "tab_41",
+  "photos",
+  "tab_42",
+  "toolbox_talk_topic",
+  "toolbox_attendees",
+  "permits_issued",
+  "cb_41",
+  "incidents",
+  "near_misses",
+  "hse_remarks",
+  "sb_43",
+  "visitors",
+  "instructions_received",
+  "cb_42",
+  "delays_issues",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_35",
+   "fieldtype": "Tab Break",
+   "label": "Day"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Construct Project",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_title",
+   "fieldtype": "Data",
+   "label": "Project Title",
+   "fetch_from": "project.project_title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_37",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "diary_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shift",
+   "fieldtype": "Select",
+   "label": "Shift",
+   "options": "Day\nNight",
+   "default": "Day",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_38",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Prepared By",
+   "options": "User",
+   "default": "__user",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_36",
+   "fieldtype": "Section Break",
+   "label": "Weather"
+  },
+  {
+   "fieldname": "weather",
+   "fieldtype": "Select",
+   "label": "Conditions",
+   "options": "Clear\nCloudy\nHot\nExtreme Heat\nDust\nSandstorm\nRain\nWindy\nFog"
+  },
+  {
+   "fieldname": "temp_max",
+   "fieldtype": "Float",
+   "label": "Max °C"
+  },
+  {
+   "fieldname": "temp_min",
+   "fieldtype": "Float",
+   "label": "Min °C"
+  },
+  {
+   "fieldname": "cb_39",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "humidity",
+   "fieldtype": "Percent",
+   "label": "Humidity %"
+  },
+  {
+   "fieldname": "wind_kmh",
+   "fieldtype": "Float",
+   "label": "Wind km/h"
+  },
+  {
+   "fieldname": "weather_lost_hours",
+   "fieldtype": "Float",
+   "label": "Hours Lost to Weather"
+  },
+  {
+   "fieldname": "weather_source",
+   "fieldtype": "Data",
+   "label": "Weather Source",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_37",
+   "fieldtype": "Section Break",
+   "label": "Narrative"
+  },
+  {
+   "fieldname": "work_summary",
+   "fieldtype": "Text Editor",
+   "label": "Work Carried Out"
+  },
+  {
+   "fieldname": "planned_tomorrow",
+   "fieldtype": "Small Text",
+   "label": "Planned for Tomorrow"
+  },
+  {
+   "fieldname": "ai_summary",
+   "fieldtype": "Small Text",
+   "label": "Executive Summary",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "tab_38",
+   "fieldtype": "Tab Break",
+   "label": "Labour"
+  },
+  {
+   "fieldname": "labour",
+   "fieldtype": "Table",
+   "label": "Labour",
+   "options": "Construct Diary Labour"
+  },
+  {
+   "fieldname": "total_headcount",
+   "fieldtype": "Int",
+   "label": "Headcount",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "saudi_headcount",
+   "fieldtype": "Int",
+   "label": "Saudi Headcount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_40",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "saudisation_pct",
+   "fieldtype": "Percent",
+   "label": "Saudisation % (Site)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "man_hours",
+   "fieldtype": "Float",
+   "label": "Man-hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "labour_cost",
+   "fieldtype": "Currency",
+   "label": "Labour Cost",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_39",
+   "fieldtype": "Tab Break",
+   "label": "Plant"
+  },
+  {
+   "fieldname": "plant",
+   "fieldtype": "Table",
+   "label": "Plant",
+   "options": "Construct Diary Plant"
+  },
+  {
+   "fieldname": "plant_hours",
+   "fieldtype": "Float",
+   "label": "Plant Hours Worked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_40",
+   "fieldtype": "Tab Break",
+   "label": "Progress"
+  },
+  {
+   "fieldname": "progress",
+   "fieldtype": "Table",
+   "label": "Quantities Done",
+   "options": "Construct Diary Progress"
+  },
+  {
+   "fieldname": "valued_progress",
+   "fieldtype": "Currency",
+   "label": "Value of Work Today",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_41",
+   "fieldtype": "Tab Break",
+   "label": "Photos"
+  },
+  {
+   "fieldname": "photos",
+   "fieldtype": "Table",
+   "label": "Photos",
+   "options": "Construct Diary Photo"
+  },
+  {
+   "fieldname": "tab_42",
+   "fieldtype": "Tab Break",
+   "label": "HSE & Notes"
+  },
+  {
+   "fieldname": "toolbox_talk_topic",
+   "fieldtype": "Data",
+   "label": "Toolbox Talk"
+  },
+  {
+   "fieldname": "toolbox_attendees",
+   "fieldtype": "Int",
+   "label": "Attendees"
+  },
+  {
+   "fieldname": "permits_issued",
+   "fieldtype": "Int",
+   "label": "Permits to Work Issued"
+  },
+  {
+   "fieldname": "cb_41",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "incidents",
+   "fieldtype": "Int",
+   "label": "Incidents"
+  },
+  {
+   "fieldname": "near_misses",
+   "fieldtype": "Int",
+   "label": "Near Misses"
+  },
+  {
+   "fieldname": "hse_remarks",
+   "fieldtype": "Small Text",
+   "label": "HSE Remarks"
+  },
+  {
+   "fieldname": "sb_43",
+   "fieldtype": "Section Break",
+   "label": "Site Log"
+  },
+  {
+   "fieldname": "visitors",
+   "fieldtype": "Small Text",
+   "label": "Visitors"
+  },
+  {
+   "fieldname": "instructions_received",
+   "fieldtype": "Small Text",
+   "label": "Instructions Received"
+  },
+  {
+   "fieldname": "cb_42",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delays_issues",
+   "fieldtype": "Small Text",
+   "label": "Delays & Issues"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Construct Site Diary",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Management",
+ "name": "Construct Site Diary",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Construct Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Site Engineer",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Quantity Surveyor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HSE Officer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "QA/QC Engineer",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "diary_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "is_submittable": 1,
+ "title_field": "project_title",
+ "autoname": "",
+ "naming_rule": ""
+}

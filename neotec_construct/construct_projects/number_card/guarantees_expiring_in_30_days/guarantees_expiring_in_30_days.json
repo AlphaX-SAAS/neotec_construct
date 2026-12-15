@@ -1,0 +1,23 @@
+{
+ "aggregate_function_based_on": "",
+ "color": "#e8590c",
+ "creation": "2026-12-15 08:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Construct Guarantee",
+ "dynamic_filters_json": "[[\"Construct Guarantee\",\"expiry_date\",\"<=\",\"frappe.datetime.add_days(frappe.datetime.get_today(), 30)\"]]",
+ "filters_json": "[[\"Construct Guarantee\",\"status\",\"in\",[\"Active\",\"Extended\",\"Reduced\"]]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Guarantees Expiring in 30 Days",
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Guarantees Expiring in 30 Days",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}

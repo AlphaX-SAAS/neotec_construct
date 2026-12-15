@@ -1,0 +1,398 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Neotec Construct 1.0.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Neotec Construct"
+msgstr "نيوتك للمقاولات"
+
+msgid "Construct Project"
+msgstr "مشروع إنشائي"
+
+msgid "Construct BOQ"
+msgstr "جدول الكميات"
+
+msgid "Construct BOQ Line"
+msgstr "بند جدول الكميات"
+
+msgid "Construct Variation"
+msgstr "أمر تغيير"
+
+msgid "Construct Delay Event"
+msgstr "حدث تأخير"
+
+msgid "Construct Guarantee"
+msgstr "ضمان بنكي"
+
+msgid "Construct Site Diary"
+msgstr "اليومية الموقعية"
+
+msgid "Construct Plant Hire"
+msgstr "استئجار معدة"
+
+msgid "Construct HSE Observation"
+msgstr "ملاحظة سلامة"
+
+msgid "Construct RFI"
+msgstr "طلب استيضاح"
+
+msgid "Construct Submittal"
+msgstr "طلب اعتماد"
+
+msgid "Construct NCR"
+msgstr "تقرير عدم مطابقة"
+
+msgid "Construct Snag"
+msgstr "ملاحظة استلام"
+
+msgid "Construct Valuation"
+msgstr "مستخلص"
+
+msgid "Construct Subcontract"
+msgstr "عقد باطن"
+
+msgid "Construct Sub Valuation"
+msgstr "مستخلص مقاول باطن"
+
+msgid "Construct Retention Release"
+msgstr "الإفراج عن المحتجزات"
+
+msgid "Construct Settings"
+msgstr "إعدادات المقاولات"
+
+msgid "Construct Labour Trade"
+msgstr "مهنة"
+
+msgid "Construct Contract Template"
+msgstr "نموذج عقد"
+
+msgid "Construct Cockpit"
+msgstr "لوحة قيادة المشروع"
+
+msgid "Project Title"
+msgstr "اسم المشروع"
+
+msgid "Stage"
+msgstr "المرحلة"
+
+msgid "Client"
+msgstr "المالك"
+
+msgid "Consultant / Engineer"
+msgstr "الاستشاري / المهندس"
+
+msgid "Contract Reference"
+msgstr "رقم العقد"
+
+msgid "Commencement"
+msgstr "تاريخ البدء"
+
+msgid "Contract Completion"
+msgstr "تاريخ الإنجاز التعاقدي"
+
+msgid "Revised Completion"
+msgstr "تاريخ الإنجاز المعدل"
+
+msgid "Original Contract Value"
+msgstr "قيمة العقد الأصلية"
+
+msgid "Approved Variations"
+msgstr "أوامر التغيير المعتمدة"
+
+msgid "Revised Contract Value"
+msgstr "قيمة العقد المعدلة"
+
+msgid "Pending Variations"
+msgstr "أوامر تغيير قيد الاعتماد"
+
+msgid "Budget Cost"
+msgstr "التكلفة التقديرية"
+
+msgid "Retention %"
+msgstr "نسبة المحتجزات"
+
+msgid "Advance Payment"
+msgstr "الدفعة المقدمة"
+
+msgid "Delay Damages per Day"
+msgstr "غرامة التأخير اليومية"
+
+msgid "Health Score"
+msgstr "مؤشر صحة المشروع"
+
+msgid "Physical Progress %"
+msgstr "نسبة الإنجاز الفعلي"
+
+msgid "Planned Progress %"
+msgstr "نسبة الإنجاز المخطط"
+
+msgid "Earned Value"
+msgstr "القيمة المكتسبة"
+
+msgid "Actual Cost"
+msgstr "التكلفة الفعلية"
+
+msgid "Estimate at Completion"
+msgstr "التكلفة المتوقعة عند الإنجاز"
+
+msgid "Item No."
+msgstr "رقم البند"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "Quantity"
+msgstr "الكمية"
+
+msgid "Contract Rate"
+msgstr "سعر العقد"
+
+msgid "Contract Amount"
+msgstr "قيمة البند"
+
+msgid "Rate Build-up"
+msgstr "تحليل السعر"
+
+msgid "Budget Rate"
+msgstr "السعر التقديري"
+
+msgid "Executed Qty (Site)"
+msgstr "الكمية المنفذة"
+
+msgid "% Complete"
+msgstr "نسبة الإنجاز"
+
+msgid "Weather"
+msgstr "الطقس"
+
+msgid "Work Carried Out"
+msgstr "الأعمال المنفذة"
+
+msgid "Labour"
+msgstr "العمالة"
+
+msgid "Plant"
+msgstr "المعدات"
+
+msgid "Quantities Done"
+msgstr "الكميات المنفذة"
+
+msgid "Photos"
+msgstr "الصور"
+
+msgid "Headcount"
+msgstr "عدد العمال"
+
+msgid "Saudi Headcount"
+msgstr "العمالة السعودية"
+
+msgid "Saudisation % (Site)"
+msgstr "نسبة السعودة في الموقع"
+
+msgid "Man-hours"
+msgstr "ساعات العمل"
+
+msgid "Toolbox Talk"
+msgstr "محاضرة التوعية"
+
+msgid "Incidents"
+msgstr "الحوادث"
+
+msgid "Near Misses"
+msgstr "الحوادث الوشيكة"
+
+msgid "Executive Summary"
+msgstr "الملخص التنفيذي"
+
+msgid "Valuation No."
+msgstr "رقم المستخلص"
+
+msgid "Period To"
+msgstr "حتى تاريخ"
+
+msgid "Applied (Cum.)"
+msgstr "المطالب به (تراكمي)"
+
+msgid "Certified (Cum.)"
+msgstr "المعتمد (تراكمي)"
+
+msgid "Gross This Period"
+msgstr "الإجمالي للفترة"
+
+msgid "Retention This Period"
+msgstr "محتجزات الفترة"
+
+msgid "Advance Recovery This Period"
+msgstr "استرداد الدفعة المقدمة للفترة"
+
+msgid "Net Due This Period"
+msgstr "صافي المستحق للفترة"
+
+msgid "Total Payable (incl. VAT)"
+msgstr "إجمالي المستحق شامل الضريبة"
+
+msgid "Materials on Site (to date)"
+msgstr "المواد بالموقع"
+
+msgid "Apply Delay Damages"
+msgstr "تطبيق غرامة التأخير"
+
+msgid "Fetch Progress from Site"
+msgstr "جلب الإنجاز من الموقع"
+
+msgid "Subcontractor"
+msgstr "مقاول الباطن"
+
+msgid "Package"
+msgstr "الحزمة"
+
+msgid "Subcontract Rate"
+msgstr "سعر الباطن"
+
+msgid "Release To"
+msgstr "الإفراج لصالح"
+
+msgid "Retention Held"
+msgstr "المحتجزات المحفوظة"
+
+msgid "Release Amount"
+msgstr "مبلغ الإفراج"
+
+msgid "Guarantee No."
+msgstr "رقم الضمان"
+
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+msgid "Bank"
+msgstr "البنك"
+
+msgid "Days to Expiry"
+msgstr "الأيام المتبقية"
+
+msgid "Subject"
+msgstr "الموضوع"
+
+msgid "Question"
+msgstr "السؤال"
+
+msgid "Response"
+msgstr "الرد"
+
+msgid "Response Required By"
+msgstr "الرد مطلوب قبل"
+
+msgid "Overdue"
+msgstr "متأخر"
+
+msgid "Root Cause"
+msgstr "السبب الجذري"
+
+msgid "Corrective Action"
+msgstr "الإجراء التصحيحي"
+
+msgid "Backcharge to Subcontractor"
+msgstr "خصم على مقاول الباطن"
+
+msgid "Location"
+msgstr "الموقع"
+
+msgid "Lost Time Injury"
+msgstr "إصابة مضيعة للوقت"
+
+msgid "Severity"
+msgstr "الخطورة"
+
+msgid "Category"
+msgstr "التصنيف"
+
+msgid "On Track"
+msgstr "ضمن المسار"
+
+msgid "Watch"
+msgstr "تحت المراقبة"
+
+msgid "At Risk"
+msgstr "معرض للخطر"
+
+msgid "Critical"
+msgstr "حرج"
+
+msgid "Tendering"
+msgstr "مرحلة المناقصة"
+
+msgid "Mobilising"
+msgstr "التجهيز"
+
+msgid "Execution"
+msgstr "التنفيذ"
+
+msgid "Suspended"
+msgstr "معلق"
+
+msgid "Substantial Completion"
+msgstr "الإنجاز الجوهري"
+
+msgid "Defects Period"
+msgstr "فترة الضمان"
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgid "Approve BOQ"
+msgstr "اعتماد جدول الكميات"
+
+msgid "Refresh Figures"
+msgstr "تحديث الأرقام"
+
+msgid "Weekly Narrative"
+msgstr "التقرير الأسبوعي"
+
+msgid "Hire Invoice"
+msgstr "فاتورة الاستئجار"
+
+msgid "Off-Hire"
+msgstr "إنهاء الاستئجار"
+
+msgid "Copy Labour & Plant from Previous"
+msgstr "نسخ العمالة والمعدات من اليوم السابق"
+
+msgid "Health drivers"
+msgstr "أسباب المؤشر"
+
+msgid "Open items"
+msgstr "البنود المفتوحة"
+
+msgid "Guarantees"
+msgstr "الضمانات"
+
+msgid "Valuations"
+msgstr "المستخلصات"
+
+msgid "Latest photos"
+msgstr "أحدث الصور"
+
+msgid "My Construction Projects"
+msgstr "مشاريعي الإنشائية"
+
+msgid "Progress"
+msgstr "الإنجاز"
+
+msgid "Planned"
+msgstr "المخطط"
+
+msgid "Completion"
+msgstr "الإنجاز"
+
+msgid "Peak funding need"
+msgstr "أقصى احتياج تمويلي"
+
+msgid "Cash-flow forecast (net, cumulative)"
+msgstr "توقع التدفق النقدي (صافي تراكمي)"
+

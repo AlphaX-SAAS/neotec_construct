@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plant_hire",
+  "plant_name",
+  "worked_hours",
+  "idle_hours",
+  "breakdown_hours",
+  "fuel_litres",
+  "operator",
+  "boq_line"
+ ],
+ "fields": [
+  {
+   "fieldname": "plant_hire",
+   "fieldtype": "Link",
+   "label": "Plant Hire",
+   "options": "Construct Plant Hire",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "plant_name",
+   "fieldtype": "Data",
+   "label": "Plant",
+   "fetch_from": "plant_hire.plant_type",
+   "fetch_if_empty": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "worked_hours",
+   "fieldtype": "Float",
+   "label": "Worked",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "idle_hours",
+   "fieldtype": "Float",
+   "label": "Idle",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "breakdown_hours",
+   "fieldtype": "Float",
+   "label": "Breakdown",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "fuel_litres",
+   "fieldtype": "Float",
+   "label": "Fuel (L)",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "operator",
+   "fieldtype": "Data",
+   "label": "Operator"
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Site Management",
+ "name": "Construct Diary Plant",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

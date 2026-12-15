@@ -1,0 +1,130 @@
+Neotec Construct,نيوتك للمقاولات
+Construct Project,مشروع إنشائي
+Construct BOQ,جدول الكميات
+Construct BOQ Line,بند جدول الكميات
+Construct Variation,أمر تغيير
+Construct Delay Event,حدث تأخير
+Construct Guarantee,ضمان بنكي
+Construct Site Diary,اليومية الموقعية
+Construct Plant Hire,استئجار معدة
+Construct HSE Observation,ملاحظة سلامة
+Construct RFI,طلب استيضاح
+Construct Submittal,طلب اعتماد
+Construct NCR,تقرير عدم مطابقة
+Construct Snag,ملاحظة استلام
+Construct Valuation,مستخلص
+Construct Subcontract,عقد باطن
+Construct Sub Valuation,مستخلص مقاول باطن
+Construct Retention Release,الإفراج عن المحتجزات
+Construct Settings,إعدادات المقاولات
+Construct Labour Trade,مهنة
+Construct Contract Template,نموذج عقد
+Construct Cockpit,لوحة قيادة المشروع
+Project Title,اسم المشروع
+Stage,المرحلة
+Client,المالك
+Consultant / Engineer,الاستشاري / المهندس
+Contract Reference,رقم العقد
+Commencement,تاريخ البدء
+Contract Completion,تاريخ الإنجاز التعاقدي
+Revised Completion,تاريخ الإنجاز المعدل
+Original Contract Value,قيمة العقد الأصلية
+Approved Variations,أوامر التغيير المعتمدة
+Revised Contract Value,قيمة العقد المعدلة
+Pending Variations,أوامر تغيير قيد الاعتماد
+Budget Cost,التكلفة التقديرية
+Retention %,نسبة المحتجزات
+Advance Payment,الدفعة المقدمة
+Delay Damages per Day,غرامة التأخير اليومية
+Health Score,مؤشر صحة المشروع
+Physical Progress %,نسبة الإنجاز الفعلي
+Planned Progress %,نسبة الإنجاز المخطط
+Earned Value,القيمة المكتسبة
+Actual Cost,التكلفة الفعلية
+Estimate at Completion,التكلفة المتوقعة عند الإنجاز
+Item No.,رقم البند
+Description,الوصف
+Quantity,الكمية
+Contract Rate,سعر العقد
+Contract Amount,قيمة البند
+Rate Build-up,تحليل السعر
+Budget Rate,السعر التقديري
+Executed Qty (Site),الكمية المنفذة
+% Complete,نسبة الإنجاز
+Weather,الطقس
+Work Carried Out,الأعمال المنفذة
+Labour,العمالة
+Plant,المعدات
+Quantities Done,الكميات المنفذة
+Photos,الصور
+Headcount,عدد العمال
+Saudi Headcount,العمالة السعودية
+Saudisation % (Site),نسبة السعودة في الموقع
+Man-hours,ساعات العمل
+Toolbox Talk,محاضرة التوعية
+Incidents,الحوادث
+Near Misses,الحوادث الوشيكة
+Executive Summary,الملخص التنفيذي
+Valuation No.,رقم المستخلص
+Period To,حتى تاريخ
+Applied (Cum.),المطالب به (تراكمي)
+Certified (Cum.),المعتمد (تراكمي)
+Gross This Period,الإجمالي للفترة
+Retention This Period,محتجزات الفترة
+Advance Recovery This Period,استرداد الدفعة المقدمة للفترة
+Net Due This Period,صافي المستحق للفترة
+Total Payable (incl. VAT),إجمالي المستحق شامل الضريبة
+Materials on Site (to date),المواد بالموقع
+Apply Delay Damages,تطبيق غرامة التأخير
+Fetch Progress from Site,جلب الإنجاز من الموقع
+Subcontractor,مقاول الباطن
+Package,الحزمة
+Subcontract Rate,سعر الباطن
+Release To,الإفراج لصالح
+Retention Held,المحتجزات المحفوظة
+Release Amount,مبلغ الإفراج
+Guarantee No.,رقم الضمان
+Expiry Date,تاريخ الانتهاء
+Bank,البنك
+Days to Expiry,الأيام المتبقية
+Subject,الموضوع
+Question,السؤال
+Response,الرد
+Response Required By,الرد مطلوب قبل
+Overdue,متأخر
+Root Cause,السبب الجذري
+Corrective Action,الإجراء التصحيحي
+Backcharge to Subcontractor,خصم على مقاول الباطن
+Location,الموقع
+Lost Time Injury,إصابة مضيعة للوقت
+Severity,الخطورة
+Category,التصنيف
+On Track,ضمن المسار
+Watch,تحت المراقبة
+At Risk,معرض للخطر
+Critical,حرج
+Tendering,مرحلة المناقصة
+Mobilising,التجهيز
+Execution,التنفيذ
+Suspended,معلق
+Substantial Completion,الإنجاز الجوهري
+Defects Period,فترة الضمان
+Closed,مغلق
+Cancelled,ملغى
+Approve BOQ,اعتماد جدول الكميات
+Refresh Figures,تحديث الأرقام
+Weekly Narrative,التقرير الأسبوعي
+Hire Invoice,فاتورة الاستئجار
+Off-Hire,إنهاء الاستئجار
+Copy Labour & Plant from Previous,نسخ العمالة والمعدات من اليوم السابق
+Health drivers,أسباب المؤشر
+Open items,البنود المفتوحة
+Guarantees,الضمانات
+Valuations,المستخلصات
+Latest photos,أحدث الصور
+My Construction Projects,مشاريعي الإنشائية
+Progress,الإنجاز
+Planned,المخطط
+Completion,الإنجاز
+Peak funding need,أقصى احتياج تمويلي
+"Cash-flow forecast (net, cumulative)",توقع التدفق النقدي (صافي تراكمي)

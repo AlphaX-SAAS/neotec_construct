@@ -1,0 +1,28 @@
+{
+ "content": null,
+ "creation": "2026-12-15 08:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "",
+ "idx": 0,
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "construct-process-map",
+ "owner": "Administrator",
+ "page_name": "construct-process-map",
+ "roles": [
+  {"role": "Construct Manager"},
+  {"role": "Quantity Surveyor"},
+  {"role": "Site Engineer"},
+  {"role": "HSE Officer"},
+  {"role": "QA/QC Engineer"},
+  {"role": "Accounts User"},
+  {"role": "System Manager"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "Construct Process Map"
+}

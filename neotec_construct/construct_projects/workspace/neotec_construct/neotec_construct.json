@@ -1,0 +1,515 @@
+{
+ "app": "neotec_construct",
+ "charts": [],
+ "content": "[{\"id\": \"h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Neotec Construct</b> \\u00b7 \\u0646\\u064a\\u0648\\u062a\\u0643 \\u0644\\u0644\\u0645\\u0642\\u0627\\u0648\\u0644\\u0627\\u062a</span>\", \"col\": 12}}, {\"id\": \"nc0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Construction Projects\", \"col\": 4}}, {\"id\": \"nc1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Projects at Risk\", \"col\": 4}}, {\"id\": \"nc2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Valuations Outstanding\", \"col\": 4}}, {\"id\": \"nc3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Guarantees Expiring in 30 Days\", \"col\": 4}}, {\"id\": \"nc4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue RFIs\", \"col\": 4}}, {\"id\": \"nc5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open NCRs\", \"col\": 4}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Process Map\", \"col\": 3}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Cockpit\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Project\", \"col\": 3}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Site Diary\", \"col\": 3}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Valuation\", \"col\": 3}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Portfolio Health\", \"col\": 3}}, {\"id\": \"sc6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Settings\", \"col\": 3}}, {\"id\": \"sc7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Construct Valuation Register\", \"col\": 3}}, {\"id\": \"sp2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"cd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Projects & Contracts\", \"col\": 4}}, {\"id\": \"cd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Site\", \"col\": 4}}, {\"id\": \"cd2\", \"type\": \"card\", \"data\": {\"card_name\": \"Quality & HSE\", \"col\": 4}}, {\"id\": \"cd3\", \"type\": \"card\", \"data\": {\"card_name\": \"Commercial\", \"col\": 4}}, {\"id\": \"cd4\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"cd5\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-15 08:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "organization",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Neotec Construct",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Projects & Contracts",
+   "link_count": 6,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Project",
+   "link_count": 0,
+   "link_to": "Construct Project",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct BOQ",
+   "link_count": 0,
+   "link_to": "Construct BOQ",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct BOQ Line",
+   "link_count": 0,
+   "link_to": "Construct BOQ Line",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Variation",
+   "link_count": 0,
+   "link_to": "Construct Variation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Delay Event",
+   "link_count": 0,
+   "link_to": "Construct Delay Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Guarantee",
+   "link_count": 0,
+   "link_to": "Construct Guarantee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Site",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Site Diary",
+   "link_count": 0,
+   "link_to": "Construct Site Diary",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Plant Hire",
+   "link_count": 0,
+   "link_to": "Construct Plant Hire",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Labour Trade",
+   "link_count": 0,
+   "link_to": "Construct Labour Trade",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Quality & HSE",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct RFI",
+   "link_count": 0,
+   "link_to": "Construct RFI",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Submittal",
+   "link_count": 0,
+   "link_to": "Construct Submittal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct NCR",
+   "link_count": 0,
+   "link_to": "Construct NCR",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Snag",
+   "link_count": 0,
+   "link_to": "Construct Snag",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct HSE Observation",
+   "link_count": 0,
+   "link_to": "Construct HSE Observation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Commercial",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Valuation",
+   "link_count": 0,
+   "link_to": "Construct Valuation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Subcontract",
+   "link_count": 0,
+   "link_to": "Construct Subcontract",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Sub Valuation",
+   "link_count": 0,
+   "link_to": "Construct Sub Valuation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Retention Release",
+   "link_count": 0,
+   "link_to": "Construct Retention Release",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 11,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Portfolio Health",
+   "link_count": 0,
+   "link_to": "Construct Portfolio Health",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Project Cost Status",
+   "link_count": 0,
+   "link_to": "Project Cost Status",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct S-Curve",
+   "link_count": 0,
+   "link_to": "Construct S-Curve",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Cash Flow Forecast",
+   "link_count": 0,
+   "link_to": "Construct Cash Flow Forecast",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Valuation Register",
+   "link_count": 0,
+   "link_to": "Construct Valuation Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Retention Register",
+   "link_count": 0,
+   "link_to": "Construct Retention Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Subcontract Liability",
+   "link_count": 0,
+   "link_to": "Construct Subcontract Liability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Plant Utilisation",
+   "link_count": 0,
+   "link_to": "Construct Plant Utilisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Manpower and Saudisation",
+   "link_count": 0,
+   "link_to": "Construct Manpower and Saudisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct HSE Statistics",
+   "link_count": 0,
+   "link_to": "Construct HSE Statistics",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Construct Guarantee Register",
+   "link_count": 0,
+   "link_to": "Construct Guarantee Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Settings",
+   "link_count": 0,
+   "link_to": "Construct Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Contract Template",
+   "link_count": 0,
+   "link_to": "Construct Contract Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Construct Labour Trade",
+   "link_count": 0,
+   "link_to": "Construct Labour Trade",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construct Projects",
+ "name": "Neotec Construct",
+ "number_cards": [
+  {
+   "label": "Active Construction Projects",
+   "number_card_name": "Active Construction Projects"
+  },
+  {
+   "label": "Projects at Risk",
+   "number_card_name": "Projects at Risk"
+  },
+  {
+   "label": "Valuations Outstanding",
+   "number_card_name": "Valuations Outstanding"
+  },
+  {
+   "label": "Guarantees Expiring in 30 Days",
+   "number_card_name": "Guarantees Expiring in 30 Days"
+  },
+  {
+   "label": "Overdue RFIs",
+   "number_card_name": "Overdue RFIs"
+  },
+  {
+   "label": "Open NCRs",
+   "number_card_name": "Open NCRs"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "#e8a33d",
+   "label": "Construct Process Map",
+   "link_to": "construct-process-map",
+   "type": "Page"
+  },
+  {
+   "color": "#0f2a44",
+   "label": "Construct Cockpit",
+   "link_to": "construct-cockpit",
+   "type": "Page"
+  },
+  {
+   "color": "#1f8a83",
+   "label": "Construct Project",
+   "link_to": "Construct Project",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "color": "#e8a33d",
+   "label": "Construct Site Diary",
+   "link_to": "Construct Site Diary",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "color": "#2f9e44",
+   "label": "Construct Valuation",
+   "link_to": "Construct Valuation",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "color": "#c92a2a",
+   "label": "Construct Portfolio Health",
+   "link_to": "Construct Portfolio Health",
+   "type": "Report"
+  },
+  {
+   "color": "#868e96",
+   "label": "Construct Settings",
+   "link_to": "Construct Settings",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "color": "#7048e8",
+   "label": "Construct Valuation Register",
+   "link_to": "Construct Valuation Register",
+   "type": "Report"
+  }
+ ],
+ "title": "Neotec Construct"
+}

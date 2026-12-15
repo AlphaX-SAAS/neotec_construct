@@ -1,0 +1,31 @@
+{% extends "templates/web.html" %}
+{% block page_content %}
+{%- macro m(v) -%}{{ frappe.utils.fmt_money(v or 0, currency=p.currency) }}{%- endmacro -%}
+<div class="ncp-wrap">
+	<div class="ncp-card">
+		<div class="ncp-head"><h3>{{ p.project_title }}</h3><span class="ncp-badge">{{ _(p.stage) }}</span></div>
+		{% if p.project_title_ar %}<div class="text-muted" dir="rtl">{{ p.project_title_ar }}</div>{% endif %}
+		<div class="mt-3"><small>{{ _("Actual progress") }}</small><div class="ncp-bar"><div style="width: {{ [p.pct_complete or 0, 100] | min }}%"></div></div>
+		<small>{{ _("Planned") }}</small><div class="ncp-bar plan"><div style="width: {{ [p.pct_planned or 0, 100] | min }}%"></div></div></div>
+		<div class="ncp-kpis mt-3">
+			<div class="ncp-kpi"><small>{{ _("Progress") }}</small><b>{{ "%.1f" | format(p.pct_complete or 0) }}%</b></div>
+			<div class="ncp-kpi"><small>{{ _("Contract Value") }}</small><b>{{ m(p.revised_value) }}</b></div>
+			<div class="ncp-kpi"><small>{{ _("Valued to Date") }}</small><b>{{ m(p.valued_to_date) }}</b></div>
+			<div class="ncp-kpi"><small>{{ _("Completion") }}</small><b>{{ frappe.format(p.revised_completion_date, {"fieldtype": "Date"}) }}</b>
+				{% if p.extension_days %}<small>+{{ p.extension_days }} {{ _("days extension") }}</small>{% endif %}</div>
+		</div>
+	</div>
+	{% if milestones %}<div class="ncp-card"><h5>{{ _("Milestones") }}</h5><table class="ncp-table"><tr><th>{{ _("Milestone") }}</th><th>{{ _("Planned") }}</th><th>{{ _("Forecast") }}</th><th>{{ _("Actual") }}</th><th>{{ _("Status") }}</th></tr>
+		{% for ms in milestones %}<tr><td>{{ ms.milestone }}</td><td>{{ frappe.format(ms.planned_date, {"fieldtype": "Date"}) }}</td><td>{{ frappe.format(ms.forecast_date, {"fieldtype": "Date"}) }}</td>
+		<td>{{ frappe.format(ms.actual_date, {"fieldtype": "Date"}) }}</td><td><span class="ncp-badge">{{ _(ms.status) }}</span></td></tr>{% endfor %}</table></div>{% endif %}
+	<div class="ncp-card"><h5>{{ _("Valuations") }}</h5>
+		{% if valuations %}<table class="ncp-table"><tr><th>#</th><th>{{ _("Period To") }}</th><th class="text-right">{{ _("Gross This Period") }}</th><th class="text-right">{{ _("Payable") }}</th><th>{{ _("Status") }}</th></tr>
+		{% for v in valuations %}<tr><td>{{ v.valuation_no }}</td><td>{{ frappe.format(v.period_to, {"fieldtype": "Date"}) }}</td><td class="text-right">{{ m(v.gross_this) }}</td>
+		<td class="text-right">{{ m(v.total_payable) }}</td><td><span class="ncp-badge">{{ _(v.status) }}</span></td></tr>{% endfor %}</table>
+		{% else %}<div class="text-muted">{{ _("No valuations yet.") }}</div>{% endif %}</div>
+	{% if variations %}<div class="ncp-card"><h5>{{ _("Approved Variations") }}</h5><table class="ncp-table"><tr><th>VO</th><th>{{ _("Title") }}</th><th class="text-right">{{ _("Value") }}</th><th>{{ _("Days") }}</th></tr>
+		{% for vo in variations %}<tr><td>{{ vo.vo_no }}</td><td>{{ vo.title }}</td><td class="text-right">{{ m(vo.value_change) }}</td><td>{{ vo.time_extension_days or 0 }}</td></tr>{% endfor %}</table></div>{% endif %}
+	{% if photos %}<div class="ncp-card"><h5>{{ _("Latest Site Photos") }}</h5><div class="ncp-photos">
+		{% for ph in photos %}<a href="{{ ph.image }}" target="_blank"><img src="{{ ph.image }}" alt="{{ ph.caption or '' }}"></a>{% endfor %}</div></div>{% endif %}
+</div>
+{% endblock %}

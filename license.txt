@@ -1,0 +1,6 @@
+Copyright (c) 2026 Neotec. All rights reserved.
+
+Neotec Construct is proprietary software. Use, copying, modification and distribution
+are permitted only under a written licence agreement with Neotec.
+
+Contact: support@neotec.ai

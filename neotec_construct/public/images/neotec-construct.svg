@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Neotec Construct">
+  <rect width="64" height="64" rx="14" fill="#0f2a44"/>
+  <path d="M12 46h40" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/>
+  <path d="M18 46V26l14-10 14 10v20" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M27 46V34h10v12" fill="none" stroke="#1fb5a9" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="46" cy="16" r="5" fill="#e8a33d"/>
+</svg>

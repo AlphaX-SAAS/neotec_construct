@@ -1,0 +1,144 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subcontract_row",
+  "boq_line",
+  "line_no",
+  "description",
+  "uom",
+  "contract_qty",
+  "rate",
+  "prev_qty",
+  "cum_qty",
+  "period_qty",
+  "prev_amount",
+  "cum_amount",
+  "period_amount",
+  "pct_done"
+ ],
+ "fields": [
+  {
+   "fieldname": "subcontract_row",
+   "fieldtype": "Data",
+   "label": "Subcontract Row",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "boq_line",
+   "fieldtype": "Link",
+   "label": "BOQ Line",
+   "options": "Construct BOQ Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "line_no",
+   "fieldtype": "Data",
+   "label": "Item No.",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Data",
+   "label": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "contract_qty",
+   "fieldtype": "Float",
+   "label": "Contract Qty",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "prev_qty",
+   "fieldtype": "Float",
+   "label": "Previous Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cum_qty",
+   "fieldtype": "Float",
+   "label": "Cumulative Qty",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "period_qty",
+   "fieldtype": "Float",
+   "label": "This Period Qty",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prev_amount",
+   "fieldtype": "Currency",
+   "label": "Previous",
+   "options": "",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cum_amount",
+   "fieldtype": "Currency",
+   "label": "Cumulative",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "period_amount",
+   "fieldtype": "Currency",
+   "label": "This Period",
+   "options": "",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "pct_done",
+   "fieldtype": "Percent",
+   "label": "% Done",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Commercial",
+ "name": "Construct Sub Valuation Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}
