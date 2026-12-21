@@ -4,7 +4,7 @@ app_name = "neotec_construct"
 app_title = "Neotec Construct"
 app_publisher = "Neotec"
 app_description = (
-	"Construction contracting on the standard ERPNext Project for KSA/GCC: BOQs with rate build-ups, variations, delay events, "
+	"Construction contracting on the standard ERP Project for KSA/GCC: BOQs with rate build-ups, variations, delay events, "
 	"bank guarantees, site diaries with weather and Saudisation, plant hire, HSE, RFIs, submittals, NCRs, snags, "
 	"client valuations and subcontract valuations with retention, advance recovery and delay damages, earned value, "
 	"cash-flow forecast, project health scoring and AI narratives."

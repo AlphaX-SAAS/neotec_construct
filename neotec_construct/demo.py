@@ -330,7 +330,7 @@ def _insert(doc):
 
 
 def _new_project(data: dict):
-	"""Create a standard ERPNext Project from logical construction keys."""
+	"""Create a standard ERP Project from logical construction keys."""
 	doc = {"doctype": "Project", pf.field("is_construction"): 1, "project_type": "Construction"
 	       if frappe.db.exists("Project Type", "Construction") else None}
 	for key, value in data.items():
@@ -353,7 +353,7 @@ def _company(ctx):
 	company = common.setting("company") or frappe.defaults.get_global_default("company") or \
 		frappe.db.get_value("Company", {}, "name")
 	if not company:
-		frappe.throw(_("Create a Company (complete the ERPNext setup wizard) before loading demo data."))
+		frappe.throw(_("Create a Company (complete the ERP setup wizard) before loading demo data."))
 	ctx.company = company
 	ctx.abbr = frappe.get_cached_value("Company", company, "abbr")
 	ctx.currency = frappe.get_cached_value("Company", company, "default_currency")
@@ -886,7 +886,7 @@ def _remove_project(project):
 	hires = frappe.get_all("Construct Plant Hire", filters={"project": project}, pluck="name")
 	invoices += [("Purchase Invoice", r.purchase_invoice) for r in frappe.get_all(
 		"Construct Plant Hire Billing", filters={"parent": ("in", hires or [""])}, fields=["purchase_invoice"]) if r.purchase_invoice]
-	# payments against those invoices, and advances on the ERPNext project
+	# payments against those invoices, and advances on the ERP project
 	pes = set()
 	for dt, name in invoices:
 		pes |= set(frappe.get_all("Payment Entry Reference", filters={"reference_doctype": dt, "reference_name": name}, pluck="parent"))

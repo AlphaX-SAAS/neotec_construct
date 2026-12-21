@@ -1,4 +1,4 @@
-"""Neotec Construct documents on ERPNext dashboards."""
+"""Neotec Construct documents on ERP dashboards."""
 
 from frappe import _
 

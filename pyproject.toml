@@ -1,7 +1,7 @@
 [project]
 name = "neotec_construct"
 authors = [{ name = "Neotec", email = "support@neotec.ai" }]
-description = "Construction contracting on ERPNext for KSA/GCC - BOQ, variations, site diaries, valuations, retention, earned value and project health"
+description = "Construction contracting on ERP for KSA/GCC - BOQ, variations, site diaries, valuations, retention, earned value and project health"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]

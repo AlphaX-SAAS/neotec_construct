@@ -4,13 +4,13 @@
 
 # Neotec Construct · نيوتك للمقاولات
 
-**Construction contracting on ERPNext for Saudi Arabia and the GCC**
+**Construction contracting on ERP for Saudi Arabia and the GCC**
 
 BOQ & rate build-ups · Variations & EOT · Bank guarantees · Site diaries with live weather & Saudisation · Plant hire ·
 RFIs, submittals, NCRs, snags & HSE · Client & subcontract valuations with retention, advance recovery, delay damages & VAT ·
 Earned value, S-curves, cash-flow forecast · Project health score · Neotec AI narratives · Client portal
 
-![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-2.2.0-0f2a44)
+![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERP](https://img.shields.io/badge/ERP-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-2.2.0-0f2a44)
 
 Neotec · support@neotec.ai
 
@@ -22,7 +22,7 @@ Neotec · support@neotec.ai
 
 | Area | Highlights |
 |---|---|
-| **Projects & contracts** | Contract templates (FIDIC Red 2017, KSA public works, private lump sum), runs on the **standard ERPNext Project** (tick *Construction Contract*), stage control Tendering → Mobilising → Execution → Substantial Completion → Defects Period → Closed, automatic Cost Center + draft BOQ, team & milestones |
+| **Projects & contracts** | Contract templates (FIDIC Red 2017, KSA public works, private lump sum), runs on the **standard ERP Project** (tick *Construction Contract*), stage control Tendering → Mobilising → Execution → Substantial Completion → Defects Period → Closed, automatic Cost Center + draft BOQ, team & milestones |
 | **BOQ** | Sections by discipline, natural item numbering (A.2 < A.10), paste from Excel, approval lock, rate build-up per line (material / labour / plant / subcontract / overhead with wastage), suggested sell rate, Material Requests from build-up materials |
 | **Variations & time** | New lines or quantity changes, value / cost / margin impact, time extension, raised from RFIs; Delay Events with cause, 28-day notice check, days & cost granted → revised completion |
 | **Guarantees** | Bid, performance, advance-payment, retention and warranty bonds; expiry alerts (30/14/7/3/1 days), extension log, bank commission, advance guarantee "reducible to" figure |
@@ -59,9 +59,9 @@ Demo data is for showing the product to a prospective customer, and it is locked
 Emergency unlock (server administrator only): `bench --site <site> execute neotec_construct.demo.unlock_demo_tools`.
 The company needs default receivable, payable and bank/cash accounts before loading.
 
-## One project record: the standard ERPNext Project
+## One project record: the standard ERP Project
 
-There is no separate construction project DocType. A construction job is an ordinary ERPNext **Project** with
+There is no separate construction project DocType. A construction job is an ordinary ERP **Project** with
 **Construction Contract** ticked; everything Neotec Construct needs sits on a **Construction** tab of the Project
 form as custom fields prefixed `nc_`, and every Construct document links to `Project` directly.
 
@@ -73,7 +73,7 @@ form as custom fields prefixed `nc_`, and every Construct document links to `Pro
 | Status | standard `status`, kept in step with the construction stage |
 | Everything else (stage, contract template, values, retention, advance, delay damages, site, health, team, milestones, BOQ) | `nc_*` custom fields, listed in `neotec_construct/project_fields.py` |
 
-Projects without the tick behave exactly as plain ERPNext projects. Upgrading from v1.x moves existing records
+Projects without the tick behave exactly as plain ERP projects. Upgrading from v1.x moves existing records
 automatically (patch `v2_0.move_to_standard_project`).
 
 ## Modules and DocTypes (33)
@@ -103,8 +103,8 @@ bench --site your.site migrate
 ```
 
 On install the app creates roles (Construct Manager, Quantity Surveyor, Site Engineer, HSE Officer, QA/QC Engineer),
-read access for those roles to the ERPNext masters they pick from, custom fields for BOQ cost tagging and invoice links,
-16 bilingual labour trades, three contract templates and the *Construction* project type. If ERPNext is already set up,
+read access for those roles to the ERP masters they pick from, custom fields for BOQ cost tagging and invoice links,
+16 bilingual labour trades, three contract templates and the *Construction* project type. If ERP is already set up,
 it also creates the retention, advance, delay-damages and backcharge accounts and the four service items.
 
 ## First-time setup
@@ -128,7 +128,7 @@ it also creates the retention, advance, delay-damages and backcharge accounts an
 
 ## Accounting entries (ZATCA-compatible)
 
-Neotec Construct raises ordinary ERPNext Sales Invoices; your ZATCA app (any of them) reports or clears them on
+Neotec Construct raises ordinary ERP Sales Invoices; your ZATCA app (any of them) reports or clears them on
 submit. Standard tax invoices never carry negative lines: every adjustment is a credit note or debit note that
 points back to the original invoice, with a reason written to the field your ZATCA app reads.
 

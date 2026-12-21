@@ -1,4 +1,4 @@
-// Neotec Construct: charge ERPNext purchase, stock and journal lines to BOQ lines.
+// Neotec Construct: charge ERP purchase, stock and journal lines to BOQ lines.
 (() => {
 	const TABLE = { "Journal Entry": "accounts" };
 	const setup = (frm) => {

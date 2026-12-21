@@ -1,4 +1,4 @@
-"""BOQ-line cost tagging on ERPNext purchase, stock and journal lines."""
+"""BOQ-line cost tagging on ERP purchase, stock and journal lines."""
 
 from __future__ import annotations
 

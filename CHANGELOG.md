@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2 — 2026-12-21
+
+### Changed
+- The underlying platform is now called simply "ERP" in every label, description, message, report, guide and README.
+  Technical names (the `erpnext` app dependency and module paths) are unchanged.
+
 ## 2.2.1 — 2026-12-21
 
 ### Fixed
@@ -56,7 +62,7 @@
 ## 2.0.0 — 2026-12-21
 
 ### Changed (breaking)
-- The separate **Construct Project** DocType is gone. Construction projects are now the **standard ERPNext Project**
+- The separate **Construct Project** DocType is gone. Construction projects are now the **standard ERP Project**
   with a *Construction Contract* tick; their data lives in `nc_` custom fields on a new **Construction** tab.
   Commencement, contract completion, % complete, client, company, cost center and status use the standard fields.
 - Every Construct DocType links to `Project` (filtered to construction projects); no second linked project is created.
@@ -66,7 +72,7 @@
 - Construct Manager can create and edit Projects; Quantity Surveyor can edit them.
 
 ### Added
-- Migration patch for v1.x sites: copies every old project onto its ERPNext Project, repoints all links, team and
+- Migration patch for v1.x sites: copies every old project onto its ERP Project, repoints all links, team and
   milestone rows, comments, attachments and notifications, then removes the old DocType.
 - `verify_tree.py` checks every project key used in code, JS, JSON and print formats against the Project field list.
 
@@ -87,11 +93,11 @@
 
 ## 1.0.0 — 2026-12-15
 
-First release of **Neotec Construct**, written from scratch for Frappe/ERPNext v15 and v16.
+First release of **Neotec Construct**, written from scratch for Frappe/ERP v15 and v16.
 
 ### Commercial
 - Construct Project with contract templates (FIDIC Red 2017, KSA public works, private lump sum), stage control,
-  automatic ERPNext Project, Cost Center and draft BOQ.
+  automatic ERP Project, Cost Center and draft BOQ.
 - BOQ with sections, natural item numbering, paste-from-Excel import and approval lock.
 - Rate build-ups per BOQ line (material, labour, plant, subcontract, overhead with wastage, overhead and profit),
   suggested sell rate and Material Requests from build-up materials.

@@ -1,7 +1,7 @@
-"""Construction behaviour on the standard ERPNext Project (doc_events + form actions).
+"""Construction behaviour on the standard ERP Project (doc_events + form actions).
 
 Runs only for projects with "Construction Contract" ticked (``nc_is_construction``); every other
-ERPNext project is left exactly as ERPNext handles it.
+ERP project is left exactly as ERP handles it.
 """
 
 from __future__ import annotations

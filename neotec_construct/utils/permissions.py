@@ -28,7 +28,7 @@ def query_conditions(user=None, doctype=None, **kwargs):
 	field = PROJECT_FIELD.get(doctype, "project")
 	projects = user_projects(user)
 	values = ", ".join(frappe.db.escape(p) for p in projects) or "''"
-	if doctype == "Project":  # non-construction projects keep ERPNext's own rules
+	if doctype == "Project":  # non-construction projects keep ERP's own rules
 		return f"(ifnull(`tabProject`.`nc_is_construction`, 0) = 0 or `tabProject`.`name` in ({values}))"
 	return f"`tab{doctype}`.`{field}` in ({values})"
 
