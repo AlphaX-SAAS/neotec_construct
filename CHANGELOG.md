@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1.1 — 2026-12-21
+
+### Fixed
+- "DocType Construct Project not found" on the Neotec Construct workspace after upgrading to 2.x. The workspace,
+  number cards and reports kept their 1.x copies because their JSON timestamps had not changed, so Frappe skipped
+  re-importing them. All shipped JSON now carries a new timestamp.
+- New patch `v2_1.repair_stale_references`: force re-imports the app's workspace, number cards, reports, pages and
+  print formats; deletes number cards and charts built on the removed DocType; repoints private workspace copies,
+  shortcuts, custom reports and saved filters to the standard Project.
+- `verify_tree.py` now fails a release whose JSON timestamps are older than the CHANGELOG date
+  (`python verify_tree.py --bump` stamps them).
+
 ## 2.1.0 — 2026-12-21
 
 ### Added

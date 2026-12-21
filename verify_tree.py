@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Structural guard for Neotec Construct. Run before every push:
 
-    python verify_tree.py
+    python verify_tree.py          # check
+    python verify_tree.py --bump   # stamp every JSON with now, so sites re-import them
 
 Checks DocType JSON integrity, links, controllers, hooks paths, whitelisted methods
 called from JavaScript, reports, print formats, workspace links and translations.
@@ -294,6 +295,29 @@ keys = [r[0] for r in csv.reader((APP / "translations" / "ar.csv").open(encoding
 dups = {k for k in keys if keys.count(k) > 1}
 if dups:
 	err(f"translations: duplicate keys {dups}")
+
+# ----------------------------------------------------------------- release timestamps
+# Frappe re-imports workspaces, number cards, reports, pages and print formats only when "modified" changes.
+# Every release must therefore carry JSON timestamps no older than its CHANGELOG date.
+release = re.search(r"^## [\d.]+ — (\d{4}-\d{2}-\d{2})", (ROOT / "CHANGELOG.md").read_text(), flags=re.M)
+if "--bump" in sys.argv:
+	from datetime import datetime
+	stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.000000")
+	for jf in APP.rglob("*.json"):
+		txt = jf.read_text()
+		new = re.sub(r'"modified": "[^"]+"', f'"modified": "{stamp}"', txt, count=1)
+		if new != txt:
+			jf.write_text(new)
+	print(f"bumped JSON timestamps to {stamp}")
+elif release:
+	stale = []
+	for jf in APP.rglob("*.json"):
+		m = re.search(r'"modified": "(\d{4}-\d{2}-\d{2})', jf.read_text())
+		if m and m.group(1) < release.group(1):
+			stale.append(jf.relative_to(ROOT))
+	if stale:
+		err(f"{len(stale)} JSON file(s) older than release {release.group(1)} - sites will not re-import them; "
+		    f"run: python verify_tree.py --bump (e.g. {stale[0]})")
 
 for w in warnings:
 	print("WARN ", w)
