@@ -1,4 +1,4 @@
-"""Valuations -> ERPNext invoices, credit notes and journals (ZATCA-compatible).
+"""Valuations -> ERP invoices, credit notes and journals (ZATCA-compatible).
 
 CLIENT SIDE (Sales Invoices are what your ZATCA app reports/clears)
   Advance          Advance Tax Invoice  Dr Debtors / Cr Customer Advances (liability) + VAT      [project button]
@@ -541,7 +541,7 @@ def _sub_journal(sv, pi):
 
 
 def customer_for_supplier(supplier: str) -> str:
-	"""Customer linked to a subcontractor (ERPNext Party Link), created on first use."""
+	"""Customer linked to a subcontractor (ERP Party Link), created on first use."""
 	link = frappe.db.get_value("Party Link", {"primary_role": "Supplier", "primary_party": supplier, "secondary_role": "Customer"},
 	                           "secondary_party") or frappe.db.get_value(
 		"Party Link", {"primary_role": "Customer", "secondary_role": "Supplier", "secondary_party": supplier}, "primary_party")

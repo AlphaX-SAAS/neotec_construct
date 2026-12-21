@@ -1,10 +1,10 @@
-"""v2.0: construction data moves from the old "Construct Project" DocType onto the standard ERPNext Project.
+"""v2.0: construction data moves from the old "Construct Project" DocType onto the standard ERP Project.
 
 For every old Construct Project:
-* its linked ERPNext Project (or a new one, if the link is missing) is ticked "Construction Contract";
+* its linked ERP Project (or a new one, if the link is missing) is ticked "Construction Contract";
 * all construction values are copied into the ``nc_`` custom fields;
 * team and milestone rows, comments, attachments and every Construct document's ``project`` link
-  are repointed to the ERPNext Project;
+  are repointed to the ERP Project;
 * the old DocType and its table are removed, along with the v1 ``construct_project`` field on Project.
 
 Safe to run more than once.

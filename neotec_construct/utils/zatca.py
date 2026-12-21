@@ -1,6 +1,6 @@
 """ZATCA (Fatoora Phase 2) compatibility layer.
 
-Neotec Construct does not sign or clear invoices itself; it creates ordinary ERPNext Sales Invoices
+Neotec Construct does not sign or clear invoices itself; it creates ordinary ERP Sales Invoices
 that your ZATCA app (any of them) reports or clears on submit. This module makes sure those invoices
 are acceptable to such apps:
 

@@ -1,4 +1,4 @@
-// Neotec Construct on the standard ERPNext Project form
+// Neotec Construct on the standard ERP Project form
 const NC_NEXT = {
 	"Tendering": ["Mobilising", "Cancelled"],
 	"Mobilising": ["Execution", "Suspended", "Cancelled"],

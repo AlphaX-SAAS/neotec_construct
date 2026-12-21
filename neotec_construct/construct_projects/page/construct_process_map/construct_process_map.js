@@ -43,7 +43,7 @@ const NCPM_LANES = [
 const NCPM_NODES = [
 	{ id: "start", lane: 0, row: 1, kind: "start", title: "Tender won / contract awarded" },
 	{ id: "s1", lane: 1, row: 2, kind: "step", n: 1, title: "Project set-up", ar: "تأسيس المشروع",
-		desc: "Standard ERPNext Project ticked as Construction Contract, template, cost center (NC-01)",
+		desc: "Standard ERP Project ticked as Construction Contract, template, cost center (NC-01)",
 		links: [["Project", "Project"], ["Contract Template", "Construct Contract Template"]] },
 	{ id: "s2", lane: 1, row: 3, kind: "step", n: 2, title: "BOQ & rate build-up", ar: "جدول الكميات وتحليل الأسعار",
 		desc: "Sections, lines, resources per unit, budget",

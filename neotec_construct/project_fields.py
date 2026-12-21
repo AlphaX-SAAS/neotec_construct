@@ -1,6 +1,6 @@
-"""Construction fields carried on the standard ERPNext Project.
+"""Construction fields carried on the standard ERP Project.
 
-Neotec Construct has no project DocType of its own: a construction job *is* an ERPNext Project
+Neotec Construct has no project DocType of its own: a construction job *is* an ERP Project
 with "Construction Contract" ticked. This module is the single list of the custom fields it adds
 (all prefixed ``nc_``) and the map from the logical names used in code to the real fieldnames.
 
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 PREFIX = "nc_"
 
-# logical name -> standard ERPNext Project field (used instead of a custom field)
+# logical name -> standard ERP Project field (used instead of a custom field)
 STANDARD = {
 	"name": "name",
 	"project_title": "project_name",

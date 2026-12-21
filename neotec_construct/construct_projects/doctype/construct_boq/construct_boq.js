@@ -21,7 +21,7 @@ frappe.ui.form.on("Construct BOQ", {
 
 function render_summary(frm, rows) {
 	const fmt = (v) => format_currency(v || 0, frm.doc.currency);
-	const body = rows.map((r) => `<tr><td>${frappe.utils.escape_html(r.section_code)}</td><td class="text-right">${r.lines}</td>
+	const body = rows.map((r) => `<tr><td>${frappe.utils.escape_html(r.section_code)}</td><td class="text-right">${r.line_count}</td>
 		<td class="text-right">${fmt(r.contract)}</td><td class="text-right">${fmt(r.budget)}</td>
 		<td class="text-right">${fmt(r.progress_value)}</td><td class="text-right">${fmt(r.valued)}</td><td class="text-right">${fmt(r.actual)}</td></tr>`).join("");
 	frm.dashboard.add_section(`<table class="table table-sm nc-table"><thead><tr><th>${__("Section")}</th><th class="text-right">${__("Lines")}</th>

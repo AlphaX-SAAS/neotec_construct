@@ -43,7 +43,7 @@ ALL_KEYS = tuple(list(pf.STANDARD) + [k for k in pf.CUSTOM])
 
 
 def project_row(project: str, fields=None, require_construction=True):
-	"""Read an ERPNext Project as a dict keyed by logical names (``retention_pct``, ``stage``, ...)."""
+	"""Read an ERP Project as a dict keyed by logical names (``retention_pct``, ``stage``, ...)."""
 	keys = list(fields or ALL_KEYS)
 	if "name" not in keys:
 		keys.append("name")

@@ -69,7 +69,7 @@ class ConstructBOQ(Document):
 	def summary(self):
 		"""Section-level summary for the BOQ dashboard."""
 		return frappe.db.sql(
-			"""select section_code, count(*) lines, sum(amount) contract, sum(budget_amount) budget,
+			"""select section_code, count(*) line_count, sum(amount) contract, sum(budget_amount) budget,
 				sum(valued_amount) valued, sum(actual_cost) actual,
 				sum(case when amount>0 then amount*pct_complete/100 else 0 end) progress_value
 			from `tabConstruct BOQ Line` where boq=%s group by section_code order by section_code""",
