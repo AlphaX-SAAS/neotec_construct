@@ -140,10 +140,10 @@ def active_projects():
 
 
 @frappe.whitelist()
-def retention_held(project: str, side: str, party: str):
+def retention_held(project: str, side: str, party: str, subcontract: str | None = None):
 	frappe.has_permission("Project", "read", project, throw=True)
 	from neotec_construct.utils.accounting import retention_balance
-	return retention_balance(project, side, party)
+	return retention_balance(project, side, party, subcontract)
 
 
 @frappe.whitelist()

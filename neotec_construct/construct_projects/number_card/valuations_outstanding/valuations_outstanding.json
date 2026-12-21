@@ -1,7 +1,7 @@
 {
  "aggregate_function_based_on": "outstanding",
  "color": "#e8a33d",
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "docstatus": 0,
  "doctype": "Number Card",
  "document_type": "Construct Valuation",
@@ -12,7 +12,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Valuations Outstanding",
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Valuations Outstanding",

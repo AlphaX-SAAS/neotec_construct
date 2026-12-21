@@ -21,7 +21,7 @@ class ConstructValuation(Document):
 	# ------------------------------------------------------------------ helpers
 	def previous(self):
 		rows = frappe.get_all("Construct Valuation", filters={"project": self.project, "docstatus": 1, "name": ("!=", self.name or "")},
-		                      fields=["name", "period_to", "valuation_no", *STATEMENT_KEYS],
+		                      fields=["name", "period_to", "valuation_no", "delay_damages_cum", *STATEMENT_KEYS],
 		                      order_by="period_to desc, valuation_no desc", limit=1)
 		return rows[0] if rows else None
 
@@ -89,8 +89,12 @@ class ConstructValuation(Document):
 		s = maths.valuation_statement(gross, prev_block, common.client_terms(project), deductions)
 		for k in STATEMENT_KEYS:
 			self.set(k, s[k])
+		if self.docstatus == 0:
+			self.retention_timing = accounting.retention_timing(self.project)
+		self.ld_this = maths.r2(flt(self.delay_damages_cum) - (flt(prev.delay_damages_cum) if prev else 0))
 		self.vat_pct = flt(project.vat_pct)
-		self.vat_amount = maths.vat_on(accounting.vat_base(self.gross_this, self.advance_this), self.vat_pct)
+		# VAT across the tax invoice and its credit notes (advance recovery, delay damages) for this period
+		self.vat_amount = maths.vat_on(accounting.client_vat_base(self), self.vat_pct)
 		self.total_payable = maths.r2(flt(self.due_this) + flt(self.vat_amount))
 
 	# ------------------------------------------------------------------ lifecycle
@@ -101,6 +105,8 @@ class ConstructValuation(Document):
 			frappe.throw(_("A later valuation is already submitted."))
 		if not self.lines and not flt(self.materials_on_site):
 			frappe.throw(_("Nothing is valued."))
+		from neotec_construct.utils import zatca
+		zatca.issue_date_ok(self.valuation_date)
 		self.status = "Certified"
 		self.certified_on = self.certified_on or self.valuation_date
 
@@ -108,7 +114,8 @@ class ConstructValuation(Document):
 		self._update_lines()
 		self.db_set("sales_invoice", accounting.make_client_invoice(self))
 		if self.sales_invoice and frappe.db.get_value("Sales Invoice", self.sales_invoice, "docstatus") == 1:
-			accounting.post_client_adjustments(self.name, frappe.get_doc("Sales Invoice", self.sales_invoice))
+			# auto-submitted: make sure retention, credit notes and set-off exist now that the link is stored
+			accounting.after_works_invoice(self.name, frappe.get_doc("Sales Invoice", self.sales_invoice))
 		accounting.refresh_valuation_status(self.doctype, self.name)
 		self._update_project()
 
@@ -116,10 +123,12 @@ class ConstructValuation(Document):
 		later = frappe.db.exists("Construct Valuation", {"project": self.project, "docstatus": 1, "period_to": (">", self.period_to)})
 		if later:
 			frappe.throw(_("Cancel later valuations first ({0}).").format(later))
-		accounting.cancel_or_drop_invoice("Sales Invoice", self.sales_invoice)
+		accounting.release_valuation_documents(self)
 
 	def on_cancel(self):
-		self.db_set({"status": "Cancelled", "sales_invoice": None, "outstanding": 0})
+		keep = self.sales_invoice if self.sales_invoice and frappe.db.exists("Sales Invoice", self.sales_invoice) else None
+		self.db_set({"status": "Cancelled", "sales_invoice": keep, "outstanding": 0, "retention_entry": None,
+		             "reconciliation_entry": None})
 		self._update_lines()
 		self._update_project()
 
@@ -163,3 +172,7 @@ class ConstructValuation(Document):
 		for i, r in enumerate(self.lines, 1):
 			r.idx = i
 		return len(self.lines)
+
+	@frappe.whitelist()
+	def make_reversal(self):
+		return accounting.make_reversal(self.name)

@@ -18,7 +18,7 @@ class ConstructSubValuation(Document):
 
 	def previous(self):
 		rows = frappe.get_all("Construct Sub Valuation", filters={"subcontract": self.subcontract, "docstatus": 1, "name": ("!=", self.name or "")},
-		                      fields=["name", "period_to", "valuation_no", *STATEMENT_KEYS],
+		                      fields=["name", "period_to", "valuation_no", "backcharges_cum", *STATEMENT_KEYS],
 		                      order_by="period_to desc, valuation_no desc", limit=1)
 		return rows[0] if rows else None
 
@@ -59,9 +59,15 @@ class ConstructSubValuation(Document):
 		s = maths.valuation_statement(gross, prev_block, terms, flt(self.backcharges_cum) + flt(self.other_deductions_cum))
 		for k in STATEMENT_KEYS:
 			self.set(k, s[k])
+		if self.docstatus == 0:
+			self.retention_timing = accounting.retention_timing(sc.project)
+		self.backcharge_this = maths.r2(flt(self.backcharges_cum) - (flt(prev.backcharges_cum) if prev else 0))
 		self.vat_pct = self._vat_pct()
-		self.vat_amount = maths.vat_on(accounting.vat_base(self.gross_this, self.advance_this), self.vat_pct)
-		self.total_payable = maths.r2(flt(self.due_this) + flt(self.vat_amount))
+		self.vat_amount = maths.vat_on(accounting.sub_vat_base(self), self.vat_pct)
+		# a backcharge tax invoice to the subcontractor carries output VAT that is also set off against their bill
+		self.backcharge_vat = maths.vat_on(self.backcharge_this, accounting.template_rate(
+			"Sales Taxes and Charges Template", common.setting("sales_taxes_template"))) if accounting.backcharge_by_invoice() else 0
+		self.total_payable = maths.r2(flt(self.due_this) + flt(self.vat_amount) - flt(self.backcharge_vat))
 
 	def _backcharges(self, only_previous=False):
 		"""NCR backcharges: those already deducted earlier plus (unless excluded) new closed-out ones."""
@@ -93,18 +99,19 @@ class ConstructSubValuation(Document):
 		self._sync_subcontract()
 		self.db_set("purchase_invoice", accounting.make_subcontract_invoice(self))
 		if self.purchase_invoice and frappe.db.get_value("Purchase Invoice", self.purchase_invoice, "docstatus") == 1:
-			accounting.post_subcontract_adjustments(self.name, frappe.get_doc("Purchase Invoice", self.purchase_invoice))
+			accounting.after_sub_invoice(self.name, frappe.get_doc("Purchase Invoice", self.purchase_invoice))
 		accounting.refresh_valuation_status(self.doctype, self.name)
 
 	def before_cancel(self):
 		later = frappe.db.exists(self.doctype, {"subcontract": self.subcontract, "docstatus": 1, "period_to": (">", self.period_to)})
 		if later:
 			frappe.throw(_("Cancel later valuations first ({0}).").format(later))
-		accounting.cancel_or_drop_invoice("Purchase Invoice", self.purchase_invoice)
+		accounting.release_sub_valuation_documents(self)
 
 	def on_cancel(self):
 		frappe.db.sql("update `tabConstruct NCR` set backcharged_in=NULL where backcharged_in=%s", self.name)
-		self.db_set({"status": "Cancelled", "purchase_invoice": None, "outstanding": 0})
+		self.db_set({"status": "Cancelled", "purchase_invoice": None, "outstanding": 0, "backcharge_invoice": None,
+		             "advance_debit_note": None, "reconciliation_entry": None, "retention_entry": None})
 		self._sync_subcontract()
 
 	def _sync_subcontract(self):

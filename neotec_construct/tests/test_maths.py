@@ -161,3 +161,23 @@ def test_health_score_bands():
 def test_next_working_day_ksa_weekend():
 	thu = date(2026, 12, 17)
 	assert m.next_working_day(thu) == date(2026, 12, 20)  # skips Fri+Sat
+
+
+def test_vat_base_worked_example():
+	# contract 1,000,000, valuation gross 200,000, retention 20,000, advance recovery 20,000, VAT 15%
+	assert m.vat_on(m.period_vat_base(200_000), 15) == 30_000  # allocate mode, VAT on invoice
+	assert m.vat_on(m.period_vat_base(200_000, 20_000, 20_000, advance_by_credit_note=True), 15) == 27_000
+	assert m.period_vat_base(200_000, 20_000, 20_000, retention_on_release=True, advance_by_credit_note=True) == 160_000
+	assert m.period_vat_base(200_000, 0, 0, 5_000, ld_by_credit_note=True) == 195_000
+
+
+def test_advance_vat_over_life_equals_contract_vat():
+	# advance invoice taxes 100,000; recoveries reverse it; total taxable = contract value
+	contract, advance = 1_000_000, 100_000
+	periods = [200_000, 300_000, 300_000, 200_000]
+	recovered, taxable = 0.0, advance
+	for g in periods:
+		rec = min(advance - recovered, g * 0.1)
+		recovered += rec
+		taxable += m.period_vat_base(g, 0, rec, advance_by_credit_note=True)
+	assert recovered == advance and taxable == contract

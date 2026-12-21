@@ -10,7 +10,7 @@ BOQ & rate build-ups · Variations & EOT · Bank guarantees · Site diaries with
 RFIs, submittals, NCRs, snags & HSE · Client & subcontract valuations with retention, advance recovery, delay damages & VAT ·
 Earned value, S-curves, cash-flow forecast · Project health score · Neotec AI narratives · Client portal
 
-![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-2.1.0-0f2a44)
+![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-2.2.0-0f2a44)
 
 Neotec · support@neotec.ai
 
@@ -110,7 +110,7 @@ it also creates the retention, advance, delay-damages and backcharge accounts an
 ## First-time setup
 
 1. **Construct Settings** → choose the company → **Create Default Accounts and Items**. Pick the VAT templates (15%).
-2. Decide **Advance Handling**: *Allocate Advance Payments* (default) or *Deduct on Invoice* (prepayment adjustment that also reduces the VAT base).
+2. Choose **Advance Handling** (*Advance Tax Invoice (ZATCA)*, recommended, or *Allocate Advance Payments*), **Retention VAT Timing**, **Delay Damages** and **Backcharge Treatment**, then click **Check ZATCA Readiness**.
 3. Leave **Submit Invoices Automatically** off if your ZATCA app should clear invoices after accounts review.
 4. Set labour trade rates, and review the contract templates against your actual contracts.
 
@@ -126,18 +126,33 @@ it also creates the retention, advance, delay-damages and backcharge accounts an
 8. Watch the **Construct Cockpit**, Portfolio Health and Project Cost Status reports.
 9. **Substantial Completion** starts the defects period; release retention; verify snags; **Close**.
 
-## Accounting entries
+## Accounting entries (ZATCA-compatible)
+
+Neotec Construct raises ordinary ERPNext Sales Invoices; your ZATCA app (any of them) reports or clears them on
+submit. Standard tax invoices never carry negative lines: every adjustment is a credit note or debit note that
+points back to the original invoice, with a reason written to the field your ZATCA app reads.
 
 | Event | Entry |
 |---|---|
-| Valuation submitted | Sales Invoice: works valued this period per BOQ section (+ materials on site movement) + VAT; advance recovered by allocation or by a negative advance line |
-| Sales Invoice submitted | JE: Dr Retention Receivable (client) / Cr Debtors (against invoice); Dr Delay Damages / Cr Debtors for deductions |
-| Sub valuation submitted | Purchase Invoice: one row per BOQ line tagged *Subcontract* + VAT |
-| Purchase Invoice submitted | JE: Dr Creditors / Cr Retention Payable (subcontractor); Dr Creditors / Cr Backcharge Recovery |
-| Retention release | JE: Dr Debtors / Cr Retention Receivable, or Dr Retention Payable / Cr Creditors |
-| Invoice cancelled | Its retention journal is reversed automatically; the valuation returns to *Certified* |
+| Advance (client) | **Advance Tax Invoice** from the Project: Dr Debtors / Cr Customer Advances + VAT |
+| Valuation | **Tax Invoice**: works this period by BOQ section (net of retention when VAT is on release) + VAT |
+| Retention, VAT on invoice | JE Dr Retention Receivable (client) / Cr Debtors against the invoice |
+| Retention, VAT on release | JE Dr Unbilled Retention / Cr Contract Revenue; at release a **Retention Tax Invoice** with VAT |
+| Advance recovery | **Credit Note** against the advance tax invoice (VAT reversed) + automatic set-off JE to the valuation invoice. Or, in *Allocate* mode, advance Payment Entries allocated on the invoice |
+| Delay damages | JE Dr Delay Damages / Cr Debtors (outside VAT) **or** a **Credit Note** against the valuation invoice |
+| Wrong valuation | **Reverse with Credit Note** (plus debit notes reinstating recovered advance) - a cleared invoice is never cancelled |
+| Subcontractor advance | Purchase Invoice for their advance tax invoice -> Advances to Subcontractors |
+| Sub valuation | Purchase Invoice per BOQ line (net of retention when VAT is on release) |
+| Sub retention | JE Dr Creditors / Cr Retention Payable, or (on release) Dr Cost / Cr Unbilled Retention Payable |
+| Sub advance recovery | Debit Note (purchase return) against their advance invoice + set-off JE |
+| Backcharges | JE Dr Creditors / Cr Backcharge Recovery **or** a **Tax Invoice to the subcontractor** (linked Customer) set off against their bill |
+| Retention release | JE (VAT on invoice) or retention tax invoice / subcontractor retention invoice (VAT on release) |
 
-Retention accounts are Receivable / Payable types, so balances are tracked per client and subcontractor in ERPNext's own ledgers and ageing.
+Settings: *Advance Handling*, *Retention VAT Timing* (per project override), *Delay Damages Treatment*,
+*Backcharge Treatment*, *Submit Invoices Automatically* (if your ZATCA app rejects an invoice it stays a draft and
+the valuation is not blocked), *Credit Note Reason Field* (auto-detected), *Check ZATCA Readiness* (seller/buyer VAT
+numbers and national addresses). The **Advance and Retention Ledger** report ties advance and retention per project
+and party back to the documents and the General Ledger.
 
 ## Roles
 
@@ -153,7 +168,7 @@ Retention accounts are Receivable / Payable types, so balances are tracked per c
 ## Reports
 
 Portfolio Health · Project Cost Status · Construct S-Curve · Cash Flow Forecast · Valuation Register · Retention Register ·
-Subcontract Liability · Plant Utilisation · Manpower and Saudisation · HSE Statistics · Guarantee Register
+Subcontract Liability · Advance and Retention Ledger · Plant Utilisation · Manpower and Saudisation · HSE Statistics · Guarantee Register
 
 ## Development
 

@@ -6,6 +6,8 @@ frappe.ui.form.on("Construct Sub Valuation", {
 	fetch_lines: load,
 	refresh(frm) {
 		if (frm.doc.purchase_invoice) frm.add_custom_button(__("Purchase Invoice"), () => frappe.set_route("Form", "Purchase Invoice", frm.doc.purchase_invoice), __("View"));
+		if (frm.doc.backcharge_invoice) frm.add_custom_button(__("Backcharge Tax Invoice"), () => frappe.set_route("Form", "Sales Invoice", frm.doc.backcharge_invoice), __("View"));
+		if (frm.doc.advance_debit_note) frm.add_custom_button(__("Advance Debit Note"), () => frappe.set_route("Form", "Purchase Invoice", frm.doc.advance_debit_note), __("View"));
 	},
 });
 

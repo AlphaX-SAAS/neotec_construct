@@ -26,6 +26,17 @@ frappe.ui.form.on("Construct Settings", {
 			frm.reload_doc();
 		});
 	},
+	check_zatca(frm) {
+		frm.call({ method: "check_zatca", doc: frm.doc, freeze: true }).then((r) => {
+			const m = r.message || {};
+			const issues = (m.issues || []).map((i) => `<li>${frappe.utils.escape_html(i)}</li>`).join("");
+			frappe.msgprint({ title: __("ZATCA Readiness"), indicator: issues ? "orange" : "green", message:
+				`<p><b>${__("ZATCA app")}:</b> ${frappe.utils.escape_html(m.app || __("none detected"))}<br>
+				<b>${__("Credit note reason field")}:</b> ${frappe.utils.escape_html(m.reason_field || __("none - the reason goes into Remarks"))}</p>` +
+				(issues ? `<p>${__("Fix before invoicing")}:</p><ul>${issues}</ul>` : `<p>${__("Company and settings look ready.")}</p>`) });
+			frm.reload_doc();
+		});
+	},
 	test_ai(frm) {
 		frm.call({ method: "test_ai", doc: frm.doc, freeze: true }).then((r) => frappe.msgprint(__("Provider replied: {0}", [r.message])));
 	},

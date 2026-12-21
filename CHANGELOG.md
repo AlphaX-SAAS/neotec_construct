@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.2.0 — 2026-12-21
+
+### ZATCA-compatible accounting
+- **Advance Tax Invoice** (Project button) with VAT on the advance; each valuation recovers it with a **credit note**
+  against that invoice and an automatic set-off entry. Replaces the negative "Deduct on Invoice" line (migrated).
+- **Delay damages** as a journal entry (outside VAT) or a **credit note** against the valuation invoice.
+- **Backcharges** as a journal entry or a **tax invoice to the subcontractor** (Customer linked by Party Link),
+  set off against their purchase invoice.
+- **Retention VAT timing**: On Invoice (default) or On Release (invoice net of retention, retention tax invoice at
+  release), set in Construct Settings and overridable per project until the first valuation.
+- Subcontractor advance invoices and debit-note recovery; retention release invoices for both sides.
+- **Reverse with Credit Note** on a valuation: no cancelling of cleared invoices; debit notes reinstate recovered advance.
+- No negative lines on any standard tax invoice; credit/debit notes always reference the original invoice and carry
+  a reason in the field your ZATCA app reads (auto-detected, overridable).
+- **ZATCA readiness check** (company/client VAT numbers, national address, VAT template) on Settings and Project;
+  optional strict mode blocks the invoice, otherwise it stays a draft with warnings.
+- Safe auto-submit: if the ZATCA app rejects an invoice it stays a draft and the valuation still certifies.
+- Invoices tagged with a **Construction Purpose** (Works Valuation, Advance, Advance Recovery, Delay Damages,
+  Retention Release, Backcharge, Reversal).
+- New report **Advance and Retention Ledger** with GL difference column.
+- Demo data uses the advance tax invoice flow and gives demo clients a national address.
+
 ## 2.1.1 — 2026-12-21
 
 ### Fixed

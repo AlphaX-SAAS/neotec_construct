@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,51 +9,51 @@
   "project",
   "section_code",
   "line_no",
-  "cb_11",
+  "cb_13",
   "line_type",
   "uom",
   "item",
   "source",
   "variation",
-  "sb_14",
+  "sb_16",
   "description",
-  "cb_12",
+  "cb_14",
   "description_ar",
-  "sb_15",
+  "sb_17",
   "qty",
   "rate",
   "amount",
-  "cb_13",
+  "cb_15",
   "original_qty",
   "vo_qty_change",
-  "sb_16",
+  "sb_18",
   "planned_start",
   "planned_end",
-  "cb_14",
+  "cb_16",
   "curve",
-  "tab_17",
+  "tab_19",
   "buildup",
   "overhead_pct",
   "profit_pct",
   "make_material_request",
-  "sb_18",
+  "sb_20",
   "budget_rate",
   "budget_amount",
   "suggested_rate",
   "planned_margin",
-  "cb_15",
+  "cb_17",
   "material_budget",
   "labour_budget",
   "plant_budget",
   "subcontract_budget",
   "overhead_budget",
-  "tab_19",
+  "tab_21",
   "executed_qty",
   "pct_complete",
   "valued_qty",
   "valued_amount",
   "earned_value",
-  "cb_16",
+  "cb_18",
   "actual_cost",
   "committed_cost",
   "subcontracted_qty",
@@ -96,7 +96,7 @@
    "bold": 1
   },
   {
-   "fieldname": "cb_11",
+   "fieldname": "cb_13",
    "fieldtype": "Column Break"
   },
   {
@@ -136,7 +136,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_14",
+   "fieldname": "sb_16",
    "fieldtype": "Section Break"
   },
   {
@@ -147,7 +147,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_12",
+   "fieldname": "cb_14",
    "fieldtype": "Column Break"
   },
   {
@@ -156,7 +156,7 @@
    "label": "Description (Arabic)"
   },
   {
-   "fieldname": "sb_15",
+   "fieldname": "sb_17",
    "fieldtype": "Section Break",
    "label": "Quantity & Rate"
   },
@@ -182,7 +182,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_13",
+   "fieldname": "cb_15",
    "fieldtype": "Column Break"
   },
   {
@@ -200,7 +200,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_16",
+   "fieldname": "sb_18",
    "fieldtype": "Section Break",
    "label": "Programme"
   },
@@ -215,7 +215,7 @@
    "label": "Planned Finish"
   },
   {
-   "fieldname": "cb_14",
+   "fieldname": "cb_16",
    "fieldtype": "Column Break"
   },
   {
@@ -226,7 +226,7 @@
    "default": "Linear"
   },
   {
-   "fieldname": "tab_17",
+   "fieldname": "tab_19",
    "fieldtype": "Tab Break",
    "label": "Rate Build-up"
   },
@@ -253,7 +253,7 @@
    "label": "Request Materials"
   },
   {
-   "fieldname": "sb_18",
+   "fieldname": "sb_20",
    "fieldtype": "Section Break",
    "label": "Budget"
   },
@@ -286,7 +286,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_15",
+   "fieldname": "cb_17",
    "fieldtype": "Column Break"
   },
   {
@@ -325,7 +325,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "tab_19",
+   "fieldname": "tab_21",
    "fieldtype": "Tab Break",
    "label": "Progress & Cost"
   },
@@ -368,7 +368,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_16",
+   "fieldname": "cb_18",
    "fieldtype": "Column Break"
   },
   {
@@ -419,7 +419,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct BOQ Line",

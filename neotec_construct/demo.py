@@ -130,7 +130,7 @@ RBG_LINES = [
 # =========================================================================== access control
 DEMO_ROLE = "Construct Demo Manager"
 MASTER_DOCTYPES = ("UOM", "Item Group", "Supplier Group", "Account", "Sales Taxes and Charges Template",
-                   "Purchase Taxes and Charges Template", "Item", "Customer", "Supplier")
+                   "Purchase Taxes and Charges Template", "Item", "Customer", "Supplier", "Address")
 
 
 def _settings():
@@ -465,6 +465,24 @@ def _customers():
 			if frappe.get_meta("Customer").has_field("customer_name_in_arabic"):
 				doc["customer_name_in_arabic"] = ar
 			_insert(doc)
+		_demo_address("Customer", name)
+
+
+def _demo_address(link_doctype, link_name):
+	"""Saudi national address so ZATCA apps accept the demo tax invoices."""
+	if frappe.db.exists("Dynamic Link", {"link_doctype": link_doctype, "link_name": link_name, "parenttype": "Address"}):
+		return
+	doc = {"doctype": "Address", "address_title": link_name, "address_type": "Billing", "address_line1": "King Fahd Road",
+	       "address_line2": "Al Olaya District", "city": "Riyadh", "state": "Riyadh Region", "pincode": "12211",
+	       "country": "Saudi Arabia" if frappe.db.exists("Country", "Saudi Arabia") else None, "is_primary_address": 1,
+	       "links": [{"link_doctype": link_doctype, "link_name": link_name}]}
+	meta = frappe.get_meta("Address")
+	for f in meta.fields:
+		if "building" in f.fieldname and f.fieldtype in ("Data", "Int"):
+			doc[f.fieldname] = "7235"
+		elif "district" in f.fieldname and f.fieldtype == "Data":
+			doc[f.fieldname] = "Al Olaya"
+	_insert(doc)
 
 
 def _suppliers():
@@ -716,6 +734,22 @@ def _p1_advance(ctx):
 	paid_to = _cash_account(ctx.company)
 	if not paid_to:
 		frappe.throw(_("Set a default bank or cash account on the company to record the advance."))
+	from neotec_construct.utils import accounting
+	if accounting.advance_mode() == accounting.ZATCA_MODE:
+		# advance tax invoice (VAT on the advance), then the client's payment against it
+		name = accounting.make_advance_invoice(ctx.p1, posting_date=str(add_days(ctx.p1_start, 12)))
+		inv = frappe.get_doc("Sales Invoice", name)
+		if inv.docstatus == 0:
+			inv.flags.ignore_permissions = True
+			inv.submit()
+		from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+		pe = get_payment_entry("Sales Invoice", inv.name, bank_account=paid_to)
+		pe.posting_date = pe.reference_date = add_days(ctx.p1_start, 15)
+		pe.reference_no = "ADV-NKV-001"
+		pe.flags.ignore_permissions = True
+		pe.insert()
+		pe.submit()
+		return
 	debtors = frappe.get_cached_value("Company", ctx.company, "default_receivable_account")
 	pe = frappe.get_doc({
 		"doctype": "Payment Entry", "payment_type": "Receive", "company": ctx.company, "posting_date": add_days(ctx.p1_start, 15),
@@ -758,7 +792,12 @@ def _p1_valuations(ctx):
 	if first.sales_invoice and frappe.db.get_value("Sales Invoice", first.sales_invoice, "docstatus") == 0:
 		si = frappe.get_doc("Sales Invoice", first.sales_invoice)
 		si.flags.ignore_permissions = True
-		si.submit()  # posts the retention journal through the hook
+		si.submit()  # retention journal and advance-recovery credit note follow through the hooks
+		for cn in frappe.get_all("Sales Invoice", filters={"construct_valuation": first.name, "docstatus": 0}, pluck="name"):
+			note = frappe.get_doc("Sales Invoice", cn)
+			note.flags.ignore_permissions = True
+			note.submit()  # submitting the credit note posts the set-off against the valuation invoice
+		si.reload()
 		paid_to = _cash_account(ctx.company)
 		if paid_to:
 			from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry

@@ -7,6 +7,21 @@ frappe.ui.form.on("Construct Valuation", {
 		}
 		if (frm.doc.sales_invoice) frm.add_custom_button(__("Sales Invoice"), () => frappe.set_route("Form", "Sales Invoice", frm.doc.sales_invoice), __("View"));
 		if (frm.doc.retention_entry) frm.add_custom_button(__("Retention Entry"), () => frappe.set_route("Form", "Journal Entry", frm.doc.retention_entry), __("View"));
+		if (frm.doc.docstatus === 1) {
+			frm.add_custom_button(__("All Invoices and Credit Notes"), () => frappe.set_route("List", "Sales Invoice", { construct_valuation: frm.doc.name }), __("View"));
+		}
+		if (frm.doc.docstatus === 1 && frm.doc.sales_invoice && !frm.doc.reversal_credit_note) {
+			frappe.db.get_value("Sales Invoice", frm.doc.sales_invoice, "docstatus").then(({ message }) => {
+				if (message && message.docstatus === 1) {
+					frm.add_custom_button(__("Reverse with Credit Note"), () => frappe.confirm(
+						__("Create a credit note for the whole tax invoice (and debit notes reinstating any advance recovered)? Submit them, then cancel this valuation."),
+						() => frm.call("make_reversal").then((r) => {
+							frappe.msgprint(__("Drafts created: {0}", [(r.message || []).join(", ")]));
+							frm.reload_doc();
+						})), __("Actions"));
+				}
+			});
+		}
 		if (frm.doc.docstatus === 1) statement(frm);
 	},
 	fetch_lines: (frm) => fetch(frm, 0),

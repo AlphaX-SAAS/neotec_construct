@@ -457,3 +457,22 @@ def next_working_day(d: date, weekend=(4, 5)) -> date:
 
 def ceil_int(v) -> int:
 	return int(math.ceil(flt0(v)))
+
+
+# --------------------------------------------------------------------------- VAT across invoice + credit notes
+def period_vat_base(gross_this, retention_this=0, advance_this=0, ld_this=0, retention_on_release=False,
+                    advance_by_credit_note=False, ld_by_credit_note=False) -> float:
+	"""Net taxable value of one valuation period, across its tax invoice and credit notes.
+
+	* VAT on release: the invoice is raised net of retention (retention is taxed when released).
+	* Advance tax invoice mode: the advance was taxed when invoiced, so its recovery is credited (VAT reversed).
+	* Delay damages by credit note: they reduce the consideration and so the VAT.
+	"""
+	base = flt0(gross_this)
+	if retention_on_release:
+		base -= flt0(retention_this)
+	if advance_by_credit_note:
+		base -= flt0(advance_this)
+	if ld_by_credit_note:
+		base -= flt0(ld_this)
+	return r2(base)

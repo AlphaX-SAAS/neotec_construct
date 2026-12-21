@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,22 +9,22 @@
   "ncr_no",
   "title",
   "raised_on",
-  "cb_48",
+  "cb_50",
   "responsible",
   "subcontract",
   "supplier",
-  "cb_49",
+  "cb_51",
   "boq_line",
   "location",
   "status",
-  "sb_45",
+  "sb_47",
   "description",
   "photo",
-  "sb_46",
+  "sb_48",
   "disposition",
   "root_cause",
   "corrective_action",
-  "cb_50",
+  "cb_52",
   "rework_cost",
   "backcharge_amount",
   "backcharged_in",
@@ -64,7 +64,7 @@
    "default": "Today"
   },
   {
-   "fieldname": "cb_48",
+   "fieldname": "cb_50",
    "fieldtype": "Column Break"
   },
   {
@@ -90,7 +90,7 @@
    "depends_on": "eval:doc.responsible=='Supplier'"
   },
   {
-   "fieldname": "cb_49",
+   "fieldname": "cb_51",
    "fieldtype": "Column Break"
   },
   {
@@ -114,7 +114,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_45",
+   "fieldname": "sb_47",
    "fieldtype": "Section Break",
    "label": "Non-conformance"
   },
@@ -130,7 +130,7 @@
    "label": "Photo"
   },
   {
-   "fieldname": "sb_46",
+   "fieldname": "sb_48",
    "fieldtype": "Section Break",
    "label": "Disposition"
   },
@@ -151,7 +151,7 @@
    "label": "Corrective / Preventive Action"
   },
   {
-   "fieldname": "cb_50",
+   "fieldname": "cb_52",
    "fieldtype": "Column Break"
   },
   {
@@ -198,7 +198,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct NCR",

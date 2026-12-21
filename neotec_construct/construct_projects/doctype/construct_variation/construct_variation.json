@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -10,24 +10,24 @@
   "vo_no",
   "title",
   "title_ar",
-  "cb_17",
+  "cb_19",
   "origin",
   "rfi",
   "client_ref",
   "instruction_date",
-  "cb_18",
+  "cb_20",
   "client_status",
   "approval_date",
   "approved_by_client",
-  "sb_20",
+  "sb_22",
   "lines",
-  "sb_21",
+  "sb_23",
   "value_change",
   "cost_change",
-  "cb_19",
+  "cb_21",
   "margin_change",
   "time_extension_days",
-  "sb_22",
+  "sb_24",
   "justification",
   "currency",
   "amended_from"
@@ -70,7 +70,7 @@
    "label": "Title (Arabic)"
   },
   {
-   "fieldname": "cb_17",
+   "fieldname": "cb_19",
    "fieldtype": "Column Break"
   },
   {
@@ -97,7 +97,7 @@
    "label": "Instruction Date"
   },
   {
-   "fieldname": "cb_18",
+   "fieldname": "cb_20",
    "fieldtype": "Column Break"
   },
   {
@@ -121,7 +121,7 @@
    "label": "Approved By (Client)"
   },
   {
-   "fieldname": "sb_20",
+   "fieldname": "sb_22",
    "fieldtype": "Section Break",
    "label": "Changes"
   },
@@ -133,7 +133,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_21",
+   "fieldname": "sb_23",
    "fieldtype": "Section Break",
    "label": "Impact"
   },
@@ -155,7 +155,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_19",
+   "fieldname": "cb_21",
    "fieldtype": "Column Break"
   },
   {
@@ -172,7 +172,7 @@
    "label": "Time Extension (days)"
   },
   {
-   "fieldname": "sb_22",
+   "fieldname": "sb_24",
    "fieldtype": "Section Break",
    "label": "Justification",
    "collapsible": 1
@@ -201,7 +201,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct Variation",

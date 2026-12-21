@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,22 +9,22 @@
   "project",
   "category",
   "severity",
-  "cb_38",
+  "cb_40",
   "observed_on",
   "location",
   "subcontract",
-  "cb_39",
+  "cb_41",
   "lost_time",
   "lost_days",
   "recordable",
-  "sb_39",
+  "sb_41",
   "description",
   "photo",
   "immediate_action",
-  "sb_40",
+  "sb_42",
   "root_cause",
   "corrective_action",
-  "cb_40",
+  "cb_42",
   "action_owner",
   "due_date",
   "status",
@@ -69,7 +69,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_38",
+   "fieldname": "cb_40",
    "fieldtype": "Column Break"
   },
   {
@@ -91,7 +91,7 @@
    "options": "Construct Subcontract"
   },
   {
-   "fieldname": "cb_39",
+   "fieldname": "cb_41",
    "fieldtype": "Column Break"
   },
   {
@@ -111,7 +111,7 @@
    "label": "Recordable Incident"
   },
   {
-   "fieldname": "sb_39",
+   "fieldname": "sb_41",
    "fieldtype": "Section Break",
    "label": "What Happened"
   },
@@ -132,7 +132,7 @@
    "label": "Immediate Action"
   },
   {
-   "fieldname": "sb_40",
+   "fieldname": "sb_42",
    "fieldtype": "Section Break",
    "label": "Close-out"
   },
@@ -148,7 +148,7 @@
    "label": "Corrective Action"
   },
   {
-   "fieldname": "cb_40",
+   "fieldname": "cb_42",
    "fieldtype": "Column Break"
   },
   {
@@ -180,7 +180,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct HSE Observation",

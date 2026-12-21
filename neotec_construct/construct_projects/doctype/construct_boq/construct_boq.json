@@ -1,23 +1,23 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "project",
   "project_title",
   "currency",
-  "cb_9",
+  "cb_11",
   "status",
   "approved_on",
   "approved_by",
-  "sb_12",
+  "sb_14",
   "sections",
-  "sb_13",
+  "sb_15",
   "contract_total",
   "budget_total",
-  "cb_10",
+  "cb_12",
   "margin_total",
   "margin_pct",
   "line_count"
@@ -49,7 +49,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_9",
+   "fieldname": "cb_11",
    "fieldtype": "Column Break"
   },
   {
@@ -78,7 +78,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_12",
+   "fieldname": "sb_14",
    "fieldtype": "Section Break",
    "label": "Sections"
   },
@@ -89,7 +89,7 @@
    "options": "Construct BOQ Section"
   },
   {
-   "fieldname": "sb_13",
+   "fieldname": "sb_15",
    "fieldtype": "Section Break",
    "label": "Totals"
   },
@@ -111,7 +111,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_10",
+   "fieldname": "cb_12",
    "fieldtype": "Column Break"
   },
   {
@@ -138,7 +138,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct BOQ",

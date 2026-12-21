@@ -1,65 +1,65 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "tab_27",
+  "tab_29",
   "project",
   "project_title",
-  "cb_26",
+  "cb_28",
   "diary_date",
   "shift",
-  "cb_27",
+  "cb_29",
   "prepared_by",
-  "sb_28",
+  "sb_30",
   "weather",
   "temp_max",
   "temp_min",
-  "cb_28",
+  "cb_30",
   "humidity",
   "wind_kmh",
   "weather_lost_hours",
   "weather_source",
-  "sb_29",
+  "sb_31",
   "work_summary",
   "planned_tomorrow",
   "ai_summary",
-  "tab_30",
+  "tab_32",
   "labour",
   "total_headcount",
   "saudi_headcount",
-  "cb_29",
+  "cb_31",
   "saudisation_pct",
   "man_hours",
   "labour_cost",
-  "tab_31",
+  "tab_33",
   "plant",
   "plant_hours",
-  "tab_32",
+  "tab_34",
   "progress",
   "valued_progress",
-  "tab_33",
+  "tab_35",
   "photos",
-  "tab_34",
+  "tab_36",
   "toolbox_talk_topic",
   "toolbox_attendees",
   "permits_issued",
-  "cb_30",
+  "cb_32",
   "incidents",
   "near_misses",
   "hse_remarks",
-  "sb_35",
+  "sb_37",
   "visitors",
   "instructions_received",
-  "cb_31",
+  "cb_33",
   "delays_issues",
   "amended_from"
  ],
  "fields": [
   {
-   "fieldname": "tab_27",
+   "fieldname": "tab_29",
    "fieldtype": "Tab Break",
    "label": "Day"
   },
@@ -81,7 +81,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_26",
+   "fieldname": "cb_28",
    "fieldtype": "Column Break"
   },
   {
@@ -102,7 +102,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_27",
+   "fieldname": "cb_29",
    "fieldtype": "Column Break"
   },
   {
@@ -114,7 +114,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_28",
+   "fieldname": "sb_30",
    "fieldtype": "Section Break",
    "label": "Weather"
   },
@@ -135,7 +135,7 @@
    "label": "Min °C"
   },
   {
-   "fieldname": "cb_28",
+   "fieldname": "cb_30",
    "fieldtype": "Column Break"
   },
   {
@@ -160,7 +160,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_29",
+   "fieldname": "sb_31",
    "fieldtype": "Section Break",
    "label": "Narrative"
   },
@@ -182,7 +182,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "tab_30",
+   "fieldname": "tab_32",
    "fieldtype": "Tab Break",
    "label": "Labour"
   },
@@ -206,7 +206,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_29",
+   "fieldname": "cb_31",
    "fieldtype": "Column Break"
   },
   {
@@ -229,7 +229,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "tab_31",
+   "fieldname": "tab_33",
    "fieldtype": "Tab Break",
    "label": "Plant"
   },
@@ -246,7 +246,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "tab_32",
+   "fieldname": "tab_34",
    "fieldtype": "Tab Break",
    "label": "Progress"
   },
@@ -264,7 +264,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "tab_33",
+   "fieldname": "tab_35",
    "fieldtype": "Tab Break",
    "label": "Photos"
   },
@@ -275,7 +275,7 @@
    "options": "Construct Diary Photo"
   },
   {
-   "fieldname": "tab_34",
+   "fieldname": "tab_36",
    "fieldtype": "Tab Break",
    "label": "HSE & Notes"
   },
@@ -295,7 +295,7 @@
    "label": "Permits to Work Issued"
   },
   {
-   "fieldname": "cb_30",
+   "fieldname": "cb_32",
    "fieldtype": "Column Break"
   },
   {
@@ -314,7 +314,7 @@
    "label": "HSE Remarks"
   },
   {
-   "fieldname": "sb_35",
+   "fieldname": "sb_37",
    "fieldtype": "Section Break",
    "label": "Site Log"
   },
@@ -329,7 +329,7 @@
    "label": "Instructions Received"
   },
   {
-   "fieldname": "cb_31",
+   "fieldname": "cb_33",
    "fieldtype": "Column Break"
   },
   {
@@ -348,7 +348,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Site Management",
  "name": "Construct Site Diary",

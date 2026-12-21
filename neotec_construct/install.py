@@ -52,13 +52,28 @@ def custom_fields():
 			{"fieldname": "construct_cost_type", "label": "Construction Cost Type", "fieldtype": "Select",
 			 "options": cost_types, "insert_after": "construct_boq_line", "depends_on": "construct_boq_line"},
 		]
-	fields["Sales Invoice"] = [{"fieldname": "construct_valuation", "label": "Construct Valuation", "fieldtype": "Link",
-	                            "options": "Construct Valuation", "insert_after": "project", "read_only": 1, "no_copy": 1}]
+	purposes = "\nWorks Valuation\nAdvance\nAdvance Recovery\nDelay Damages\nRetention Release\nBackcharge\nReversal"
+	fields["Sales Invoice"] = [
+		{"fieldname": "construct_valuation", "label": "Construct Valuation", "fieldtype": "Link",
+		 "options": "Construct Valuation", "insert_after": "project", "read_only": 1, "no_copy": 1},
+		{"fieldname": "construct_purpose", "label": "Construction Purpose", "fieldtype": "Select", "options": purposes,
+		 "insert_after": "construct_valuation", "read_only": 1, "no_copy": 1, "in_standard_filter": 1},
+		{"fieldname": "construct_sub_valuation", "label": "Subcontract Valuation", "fieldtype": "Link",
+		 "options": "Construct Sub Valuation", "insert_after": "construct_purpose", "read_only": 1, "no_copy": 1},
+		{"fieldname": "construct_retention_release", "label": "Retention Release", "fieldtype": "Link",
+		 "options": "Construct Retention Release", "insert_after": "construct_sub_valuation", "read_only": 1, "no_copy": 1},
+	]
 	fields["Purchase Invoice"] = [
 		{"fieldname": "construct_sub_valuation", "label": "Subcontract Valuation", "fieldtype": "Link",
 		 "options": "Construct Sub Valuation", "insert_after": "project", "read_only": 1, "no_copy": 1},
 		{"fieldname": "construct_plant_hire", "label": "Plant Hire", "fieldtype": "Link", "options": "Construct Plant Hire",
 		 "insert_after": "construct_sub_valuation", "read_only": 1, "no_copy": 1},
+		{"fieldname": "construct_purpose", "label": "Construction Purpose", "fieldtype": "Select", "options": purposes,
+		 "insert_after": "construct_plant_hire", "read_only": 1, "no_copy": 1, "in_standard_filter": 1},
+		{"fieldname": "construct_subcontract", "label": "Subcontract", "fieldtype": "Link", "options": "Construct Subcontract",
+		 "insert_after": "construct_purpose", "read_only": 1, "no_copy": 1},
+		{"fieldname": "construct_retention_release", "label": "Retention Release", "fieldtype": "Link",
+		 "options": "Construct Retention Release", "insert_after": "construct_subcontract", "read_only": 1, "no_copy": 1},
 	]
 	fields["Journal Entry"] = [
 		{"fieldname": "construct_source_doctype", "label": "Construct Source Type", "fieldtype": "Link", "options": "DocType",
@@ -217,7 +232,15 @@ def create_accounting_defaults(company: str, force=False):
 	put("works_item", _item("NC-WORKS", "Construction Works (Valuation)", 1, 0))
 	put("subcontract_item", _item("NC-SUBCONTRACT", "Subcontract Works", 0, 1))
 	put("plant_hire_item", _item("NC-PLANT-HIRE", "Plant and Equipment Hire", 0, 1))
-	put("advance_item", _item("NC-ADVANCE-RECOVERY", "Advance Payment Recovery", 1, 1))
+	put("advance_item", _item("NC-ADVANCE-RECOVERY", "Advance Payment", 1, 1))
+	put("retention_item", _item("NC-RETENTION", "Retention Release", 1, 1))
+	put("backcharge_item", _item("NC-BACKCHARGE", "Backcharge for Rework / Services", 1, 0))
+	put("unbilled_retention_account", _account(company, "Unbilled Retention Receivable", _group(company, "Asset", debtors)))
+	put("unbilled_retention_payable_account", _account(company, "Unbilled Retention Payable", _group(company, "Liability", creditors)))
+	from neotec_construct.utils.zatca import detect
+	z = detect()
+	put("zatca_app", z["app"] or "")
+	put("credit_note_reason_field", z["reason_field"] or "")
 	s.flags.ignore_permissions = True
 	s.save()
 	return created

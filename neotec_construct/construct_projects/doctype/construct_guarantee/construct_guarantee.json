@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -10,25 +10,25 @@
   "guarantee_type",
   "direction",
   "subcontract",
-  "cb_20",
+  "cb_22",
   "bank",
   "guarantee_no",
   "amount",
   "currency",
-  "cb_21",
+  "cb_23",
   "issue_date",
   "expiry_date",
   "claim_expiry_date",
   "status",
-  "sb_23",
+  "sb_25",
   "margin_amount",
   "commission_pct",
   "annual_commission",
-  "cb_22",
+  "cb_24",
   "reducible_to",
   "days_to_expiry",
   "released_on",
-  "sb_24",
+  "sb_26",
   "history",
   "remarks"
  ],
@@ -77,7 +77,7 @@
    "depends_on": "eval:doc.direction=='Received from Subcontractor'"
   },
   {
-   "fieldname": "cb_20",
+   "fieldname": "cb_22",
    "fieldtype": "Column Break"
   },
   {
@@ -108,7 +108,7 @@
    "options": "Currency"
   },
   {
-   "fieldname": "cb_21",
+   "fieldname": "cb_23",
    "fieldtype": "Column Break"
   },
   {
@@ -139,7 +139,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_23",
+   "fieldname": "sb_25",
    "fieldtype": "Section Break",
    "label": "Costs & Tracking"
   },
@@ -163,7 +163,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_22",
+   "fieldname": "cb_24",
    "fieldtype": "Column Break"
   },
   {
@@ -187,7 +187,7 @@
    "label": "Released On"
   },
   {
-   "fieldname": "sb_24",
+   "fieldname": "sb_26",
    "fieldtype": "Section Break",
    "label": "History"
   },
@@ -205,7 +205,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct Guarantee",

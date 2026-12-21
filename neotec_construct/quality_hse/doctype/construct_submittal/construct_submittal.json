@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,25 +9,25 @@
   "submittal_no",
   "revision",
   "previous_revision",
-  "cb_44",
+  "cb_46",
   "submittal_type",
   "title",
   "spec_section",
   "boq_line",
   "supplier",
-  "cb_45",
+  "cb_47",
   "status",
   "submitted_on",
   "required_by",
-  "sb_43",
+  "sb_45",
   "consultant_code",
   "reviewed_on",
-  "cb_46",
+  "cb_48",
   "review_comments",
-  "sb_44",
+  "sb_46",
   "needed_on_site",
   "lead_time_days",
-  "cb_47",
+  "cb_49",
   "order_by",
   "procurement_risk"
  ],
@@ -66,7 +66,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_44",
+   "fieldname": "cb_46",
    "fieldtype": "Column Break"
   },
   {
@@ -103,7 +103,7 @@
    "options": "Supplier"
   },
   {
-   "fieldname": "cb_45",
+   "fieldname": "cb_47",
    "fieldtype": "Column Break"
   },
   {
@@ -126,7 +126,7 @@
    "label": "Review Due"
   },
   {
-   "fieldname": "sb_43",
+   "fieldname": "sb_45",
    "fieldtype": "Section Break",
    "label": "Review"
   },
@@ -142,7 +142,7 @@
    "label": "Reviewed On"
   },
   {
-   "fieldname": "cb_46",
+   "fieldname": "cb_48",
    "fieldtype": "Column Break"
   },
   {
@@ -151,7 +151,7 @@
    "label": "Comments"
   },
   {
-   "fieldname": "sb_44",
+   "fieldname": "sb_46",
    "fieldtype": "Section Break",
    "label": "Procurement Planning"
   },
@@ -166,7 +166,7 @@
    "label": "Procurement Lead Time (days)"
   },
   {
-   "fieldname": "cb_47",
+   "fieldname": "cb_49",
    "fieldtype": "Column Break"
   },
   {
@@ -183,7 +183,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct Submittal",

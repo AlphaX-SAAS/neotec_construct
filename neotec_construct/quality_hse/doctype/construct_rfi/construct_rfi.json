@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,21 +9,21 @@
   "rfi_no",
   "subject",
   "discipline",
-  "cb_41",
+  "cb_43",
   "raised_to",
   "priority",
   "boq_line",
-  "cb_42",
+  "cb_44",
   "raised_by",
   "raised_on",
   "required_by",
   "status",
-  "sb_41",
+  "sb_43",
   "question",
-  "sb_42",
+  "sb_44",
   "response",
   "responded_on",
-  "cb_43",
+  "cb_45",
   "cost_impact",
   "time_impact",
   "variation",
@@ -63,7 +63,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_41",
+   "fieldname": "cb_43",
    "fieldtype": "Column Break"
   },
   {
@@ -88,7 +88,7 @@
    "options": "Construct BOQ Line"
   },
   {
-   "fieldname": "cb_42",
+   "fieldname": "cb_44",
    "fieldtype": "Column Break"
   },
   {
@@ -120,7 +120,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_41",
+   "fieldname": "sb_43",
    "fieldtype": "Section Break",
    "label": "Question"
   },
@@ -131,7 +131,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_42",
+   "fieldname": "sb_44",
    "fieldtype": "Section Break",
    "label": "Response"
   },
@@ -146,7 +146,7 @@
    "label": "Responded On"
   },
   {
-   "fieldname": "cb_43",
+   "fieldname": "cb_45",
    "fieldtype": "Column Break"
   },
   {
@@ -183,7 +183,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct RFI",

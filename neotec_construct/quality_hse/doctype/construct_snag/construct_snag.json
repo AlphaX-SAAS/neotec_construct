@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,19 +9,19 @@
   "project",
   "location",
   "trade",
-  "cb_51",
+  "cb_53",
   "responsible",
   "subcontract",
   "priority",
-  "cb_52",
+  "cb_54",
   "status",
   "due_date",
   "fixed_on",
   "verified_on",
-  "sb_47",
+  "sb_49",
   "description",
   "photo_before",
-  "cb_53",
+  "cb_55",
   "photo_after"
  ],
  "fields": [
@@ -59,7 +59,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_51",
+   "fieldname": "cb_53",
    "fieldtype": "Column Break"
   },
   {
@@ -85,7 +85,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_52",
+   "fieldname": "cb_54",
    "fieldtype": "Column Break"
   },
   {
@@ -117,7 +117,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_47",
+   "fieldname": "sb_49",
    "fieldtype": "Section Break",
    "label": "Snag"
   },
@@ -133,7 +133,7 @@
    "label": "Photo (Before)"
   },
   {
-   "fieldname": "cb_53",
+   "fieldname": "cb_55",
    "fieldtype": "Column Break"
   },
   {
@@ -143,7 +143,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-21 06:45:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct Snag",

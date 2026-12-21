@@ -49,6 +49,21 @@ frappe.ui.form.on("Project", {
 			frappe.msgprint({ title: __("Weekly Narrative"), wide: true, message: `<div style="white-space:pre-wrap">${frappe.utils.escape_html(r.message || "")}</div>` })),
 			__("Construction"));
 		if (frm.doc.nc_boq) frm.add_custom_button(__("BOQ"), () => frappe.set_route("Form", "Construct BOQ", frm.doc.nc_boq), __("Construction"));
+		const adv_left = flt(frm.doc.nc_advance_amount) - flt(frm.doc.nc_advance_invoiced);
+		if (adv_left > 0.01) {
+			frm.add_custom_button(__("Advance Tax Invoice"), () => frappe.prompt([
+				{ fieldname: "amount", fieldtype: "Currency", label: __("Advance (excl. VAT)"), default: adv_left, reqd: 1 },
+				{ fieldname: "posting_date", fieldtype: "Date", label: __("Invoice Date"), default: frappe.datetime.get_today(), reqd: 1 },
+			], (v) => frappe.call({ method: "neotec_construct.utils.accounting.make_advance_invoice",
+				args: { project: frm.doc.name, amount: v.amount, posting_date: v.posting_date }, freeze: true })
+				.then((r) => r.message && frappe.set_route("Form", "Sales Invoice", r.message)), __("Advance Tax Invoice")), __("Create"));
+		}
+		frm.add_custom_button(__("ZATCA Check"), () => frappe.call({ method: "neotec_construct.utils.zatca.check_readiness",
+			args: { project: frm.doc.name } }).then((r) => {
+			const issues = ((r.message || {}).issues || []).map((i) => `<li>${frappe.utils.escape_html(i)}</li>`).join("");
+			frappe.msgprint({ title: __("ZATCA Readiness"), indicator: issues ? "orange" : "green",
+				message: issues ? `<ul>${issues}</ul>` : __("Company, client and settings are ready for tax invoices.") });
+		}), __("Construction"));
 		[["Site Diary", "Construct Site Diary"], ["Valuation", "Construct Valuation"], ["Variation", "Construct Variation"],
 		 ["Subcontract", "Construct Subcontract"], ["Plant Hire", "Construct Plant Hire"], ["RFI", "Construct RFI"],
 		 ["NCR", "Construct NCR"], ["Snag", "Construct Snag"], ["Guarantee", "Construct Guarantee"],

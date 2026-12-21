@@ -53,6 +53,7 @@ def validate(doc, method=None):
 		_set(doc, "stage", "Tendering")
 	_apply_template(doc, before)
 	_validate_stage(doc, before)
+	_lock_retention_timing(doc, before)
 	_dates(doc)
 	_values(doc)
 	_validate_team(doc)
@@ -128,6 +129,13 @@ def apply_value_based_terms(doc, save=True):
 	if changed and save:
 		doc.flags.ignore_permissions = True
 		doc.save()
+
+
+def _lock_retention_timing(doc, before):
+	if not before or (before.get(F("retention_vat_timing")) or "") == (_get(doc, "retention_vat_timing") or ""):
+		return
+	if frappe.db.exists("Construct Valuation", {"project": doc.name, "docstatus": 1}):
+		frappe.throw(_("Retention VAT timing cannot change after the first valuation is submitted."))
 
 
 def _validate_stage(doc, before):
