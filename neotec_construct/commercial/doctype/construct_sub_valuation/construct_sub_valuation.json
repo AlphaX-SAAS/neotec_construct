@@ -1,59 +1,65 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "subcontract",
   "project",
   "supplier",
-  "cb_76",
+  "cb_67",
   "valuation_no",
   "period_to",
   "valuation_date",
-  "cb_77",
+  "cb_68",
   "status",
   "currency",
-  "sb_66",
+  "sb_60",
   "fetch_lines",
   "lines",
-  "sb_67",
+  "sb_61",
   "include_backcharges",
   "backcharges_cum",
-  "cb_78",
+  "cb_69",
   "other_deductions_cum",
   "deduction_notes",
-  "sb_56",
+  "sb_50",
   "prev_gross",
   "prev_retention",
   "prev_advance",
   "prev_deductions",
   "prev_net",
-  "cb_65",
+  "cb_56",
   "gross_this",
   "retention_this",
   "advance_this",
   "deductions_this",
   "due_this",
-  "cb_66",
+  "cb_57",
   "gross_cum",
   "retention_cum",
   "advance_cum",
   "deductions_cum",
   "net_cum",
-  "sb_57",
+  "sb_51",
   "vat_pct",
   "vat_amount",
-  "cb_67",
+  "cb_58",
   "total_payable",
   "advance_carried",
-  "cb_68",
+  "cb_59",
   "pct_valued",
-  "sb_68",
+  "sb_62",
+  "retention_timing",
+  "backcharge_this",
+  "backcharge_vat",
   "purchase_invoice",
+  "advance_debit_note",
+  "backcharge_invoice",
+  "cb_70",
   "retention_entry",
-  "cb_79",
+  "reconciliation_entry",
   "outstanding",
   "amended_from"
  ],
@@ -71,10 +77,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "fetch_from": "subcontract.project",
    "read_only": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "supplier",
@@ -86,7 +93,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_76",
+   "fieldname": "cb_67",
    "fieldtype": "Column Break"
   },
   {
@@ -110,7 +117,7 @@
    "default": "Today"
   },
   {
-   "fieldname": "cb_77",
+   "fieldname": "cb_68",
    "fieldtype": "Column Break"
   },
   {
@@ -133,7 +140,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "sb_66",
+   "fieldname": "sb_60",
    "fieldtype": "Section Break",
    "label": "Measured Work"
   },
@@ -149,7 +156,7 @@
    "options": "Construct Sub Valuation Line"
   },
   {
-   "fieldname": "sb_67",
+   "fieldname": "sb_61",
    "fieldtype": "Section Break",
    "label": "Deductions"
   },
@@ -168,7 +175,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_78",
+   "fieldname": "cb_69",
    "fieldtype": "Column Break"
   },
   {
@@ -183,7 +190,7 @@
    "label": "Deduction Notes"
   },
   {
-   "fieldname": "sb_56",
+   "fieldname": "sb_50",
    "fieldtype": "Section Break",
    "label": "Statement"
   },
@@ -228,7 +235,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_65",
+   "fieldname": "cb_56",
    "fieldtype": "Column Break"
   },
   {
@@ -274,7 +281,7 @@
    "bold": 1
   },
   {
-   "fieldname": "cb_66",
+   "fieldname": "cb_57",
    "fieldtype": "Column Break"
   },
   {
@@ -318,7 +325,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_57",
+   "fieldname": "sb_51",
    "fieldtype": "Section Break",
    "label": "Tax & Payable"
   },
@@ -337,7 +344,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_67",
+   "fieldname": "cb_58",
    "fieldtype": "Column Break"
   },
   {
@@ -358,7 +365,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_68",
+   "fieldname": "cb_59",
    "fieldtype": "Column Break"
   },
   {
@@ -369,9 +376,32 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_68",
+   "fieldname": "sb_62",
    "fieldtype": "Section Break",
    "label": "Accounting"
+  },
+  {
+   "fieldname": "retention_timing",
+   "fieldtype": "Data",
+   "label": "Retention VAT Timing",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "backcharge_this",
+   "fieldtype": "Currency",
+   "label": "Backcharges This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "backcharge_vat",
+   "fieldtype": "Currency",
+   "label": "VAT on Backcharge Invoice",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "purchase_invoice",
@@ -383,6 +413,28 @@
    "no_copy": 1
   },
   {
+   "fieldname": "advance_debit_note",
+   "fieldtype": "Link",
+   "label": "Advance Recovery Debit Note",
+   "options": "Purchase Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "backcharge_invoice",
+   "fieldtype": "Link",
+   "label": "Backcharge Tax Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_70",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "retention_entry",
    "fieldtype": "Link",
    "label": "Retention / Deduction Entry",
@@ -392,8 +444,13 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_79",
-   "fieldtype": "Column Break"
+   "fieldname": "reconciliation_entry",
+   "fieldtype": "Link",
+   "label": "Set-off Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "outstanding",
@@ -415,7 +472,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Commercial",
  "name": "Construct Sub Valuation",

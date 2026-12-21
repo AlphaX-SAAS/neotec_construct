@@ -5,7 +5,7 @@ from __future__ import annotations
 import frappe
 from frappe.utils import flt, now_datetime
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 
 
 def rollup_boq(boq: str):
@@ -42,15 +42,15 @@ def rollup_boq(boq: str):
 	project = frappe.db.get_value("Construct BOQ", boq, "project")
 	if not project:
 		return
-	approved = flt(frappe.db.get_value("Construct Project", project, "approved_variations"))
+	approved = flt(common.project_value(project, "approved_variations"))
 	orig = maths.r2(original)
 	revised = maths.r2(orig + approved)
-	frappe.db.set_value("Construct Project", project, {
+	common.set_project(project, {
 		"original_value": orig,
 		"revised_value": revised,
 		"budget_cost": maths.r2(budget),
 		"planned_margin_pct": round(maths.percent(revised - budget, revised), 2) if revised else 0,
-	}, update_modified=False)
+	})
 
 
 def project_variation_totals(project: str):
@@ -59,10 +59,10 @@ def project_variation_totals(project: str):
 	pending = flt(frappe.db.sql(
 		"""select sum(value_change) from `tabConstruct Variation`
 		where project=%s and docstatus=0 and client_status in ('Draft','Submitted to Client')""", project)[0][0])
-	frappe.db.set_value("Construct Project", project, {
+	common.set_project(project, {
 		"approved_variations": maths.r2(approved), "pending_variations": maths.r2(pending),
 		"last_refreshed": now_datetime(),
-	}, update_modified=False)
-	boq = frappe.db.get_value("Construct Project", project, "boq")
+	})
+	boq = common.project_value(project, "boq")
 	if boq:
 		rollup_boq(boq)

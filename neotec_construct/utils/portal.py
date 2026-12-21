@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import frappe
 
+from neotec_construct.utils import common
+
 
 def user_customers(user: str | None = None) -> list[str]:
 	user = user or frappe.session.user
@@ -21,7 +23,7 @@ def user_customers(user: str | None = None) -> list[str]:
 
 def require_project(name: str):
 	customers = user_customers()
-	project = frappe.db.get_value("Construct Project", name, ["name", "customer"], as_dict=True)
+	project = common.project_row(name, ["name", "customer"])
 	if not project or project.customer not in customers:
 		raise frappe.PermissionError
 	return project

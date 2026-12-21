@@ -1,30 +1,30 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "template_name",
   "contract_form",
   "measurement_basis",
-  "cb_7",
+  "cb_9",
   "payment_days",
   "defects_months",
   "vat_pct",
-  "sb_8",
+  "sb_11",
   "retention_pct",
   "retention_cap_pct",
   "performance_bond_pct",
-  "cb_8",
+  "cb_10",
   "advance_pct",
   "advance_rate_pct",
   "advance_start_pct",
   "advance_full_by_pct",
-  "sb_9",
+  "sb_12",
   "ld_pct_per_day",
   "ld_cap_pct",
-  "sb_10",
+  "sb_13",
   "notes"
  ],
  "fields": [
@@ -50,7 +50,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_7",
+   "fieldname": "cb_9",
    "fieldtype": "Column Break"
   },
   {
@@ -72,7 +72,7 @@
    "default": "15"
   },
   {
-   "fieldname": "sb_8",
+   "fieldname": "sb_11",
    "fieldtype": "Section Break",
    "label": "Retention & Advance"
   },
@@ -95,7 +95,7 @@
    "default": "5"
   },
   {
-   "fieldname": "cb_8",
+   "fieldname": "cb_10",
    "fieldtype": "Column Break"
   },
   {
@@ -123,7 +123,7 @@
    "default": "80"
   },
   {
-   "fieldname": "sb_9",
+   "fieldname": "sb_12",
    "fieldtype": "Section Break",
    "label": "Delay Damages"
   },
@@ -141,7 +141,7 @@
    "default": "10"
   },
   {
-   "fieldname": "sb_10",
+   "fieldname": "sb_13",
    "fieldtype": "Section Break",
    "label": "Notes"
   },
@@ -152,7 +152,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Setup",
  "name": "Construct Contract Template",

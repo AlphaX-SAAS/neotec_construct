@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -19,39 +19,65 @@
   "backcharge_account",
   "sb_2",
   "advance_mode",
-  "advance_item",
+  "retention_vat_timing",
   "cb_2",
+  "ld_treatment",
+  "backcharge_treatment",
+  "sb_3",
+  "advance_item",
   "customer_advance_account",
   "supplier_advance_account",
-  "sb_3",
+  "cb_3",
+  "retention_item",
+  "unbilled_retention_account",
+  "unbilled_retention_payable_account",
+  "backcharge_item",
+  "sb_4",
+  "zatca_app",
+  "credit_note_reason_field",
+  "cb_4",
+  "zatca_strict",
+  "check_zatca",
+  "sb_5",
   "auto_submit_invoices",
   "create_cost_center",
   "create_defaults",
-  "sb_4",
+  "sb_6",
   "allow_progress_over_boq",
   "include_diary_labour_cost",
   "auto_weather",
-  "cb_3",
+  "cb_5",
   "weekend",
   "remind_missing_diary",
-  "sb_5",
+  "sb_7",
   "guarantee_alert_days",
   "rfi_default_days",
-  "cb_4",
+  "cb_6",
   "block_close_with_open_snags",
   "late_notice_days",
-  "sb_6",
+  "sb_8",
   "ai_enabled",
   "ai_provider",
   "ai_base_url",
-  "cb_5",
+  "cb_7",
   "ai_model",
   "ai_api_key",
   "ai_language",
   "test_ai",
-  "sb_7",
+  "sb_9",
   "report_logo",
-  "footer_text"
+  "footer_text",
+  "sb_10",
+  "demo_help",
+  "demo_loaded_on",
+  "demo_record_count",
+  "cb_demo",
+  "demo_locked",
+  "go_live_on",
+  "locked_by",
+  "load_demo",
+  "remove_demo",
+  "lock_go_live"
  ],
  "fields": [
   {
@@ -126,43 +152,131 @@
   {
    "fieldname": "sb_2",
    "fieldtype": "Section Break",
-   "label": "Advance Payments"
+   "label": "Advance, Retention and Deductions (VAT treatment)"
   },
   {
    "fieldname": "advance_mode",
    "fieldtype": "Select",
    "label": "Advance Handling",
-   "options": "Allocate Advance Payments\nDeduct on Invoice",
-   "default": "Allocate Advance Payments",
-   "description": "Deduct on Invoice reduces each invoice and its VAT base by the advance recovered (prepayment adjustment)."
+   "options": "Advance Tax Invoice (ZATCA)\nAllocate Advance Payments",
+   "default": "Advance Tax Invoice (ZATCA)",
+   "description": "Advance Tax Invoice: VAT is charged when the advance is invoiced and each valuation recovers it with a credit note against that invoice (no negative lines). Allocate: advance Payment Entries are set off against each invoice."
   },
   {
-   "fieldname": "advance_item",
-   "fieldtype": "Link",
-   "label": "Advance Recovery Item",
-   "options": "Item",
-   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+   "fieldname": "retention_vat_timing",
+   "fieldtype": "Select",
+   "label": "Retention VAT Timing (default)",
+   "options": "On Invoice\nOn Release",
+   "default": "On Invoice",
+   "description": "On Invoice: VAT on the full gross; retention moves to Retention Receivable. On Release: invoice net of retention; retention is invoiced with VAT when released. A project can override this before its first valuation."
   },
   {
    "fieldname": "cb_2",
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "ld_treatment",
+   "fieldtype": "Select",
+   "label": "Delay Damages Treatment",
+   "options": "Journal Entry (outside VAT)\nCredit Note (reduces VAT)",
+   "default": "Journal Entry (outside VAT)"
+  },
+  {
+   "fieldname": "backcharge_treatment",
+   "fieldtype": "Select",
+   "label": "Backcharge Treatment",
+   "options": "Journal Entry (outside VAT)\nTax Invoice to Subcontractor",
+   "default": "Journal Entry (outside VAT)",
+   "description": "Tax Invoice raises a ZATCA sales invoice to the subcontractor (linked customer) and nets it against their bill."
+  },
+  {
+   "fieldname": "sb_3",
+   "fieldtype": "Section Break",
+   "label": "Advance and Retention Accounts",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "advance_item",
+   "fieldtype": "Link",
+   "label": "Advance Item",
+   "options": "Item"
+  },
+  {
    "fieldname": "customer_advance_account",
    "fieldtype": "Link",
    "label": "Customer Advance Account (Liability)",
-   "options": "Account",
-   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+   "options": "Account"
   },
   {
    "fieldname": "supplier_advance_account",
    "fieldtype": "Link",
    "label": "Supplier Advance Account (Asset)",
-   "options": "Account",
-   "depends_on": "eval:doc.advance_mode=='Deduct on Invoice'"
+   "options": "Account"
   },
   {
-   "fieldname": "sb_3",
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "retention_item",
+   "fieldtype": "Link",
+   "label": "Retention Release Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "unbilled_retention_account",
+   "fieldtype": "Link",
+   "label": "Unbilled Retention Receivable (Asset)",
+   "options": "Account",
+   "description": "Used with VAT on release."
+  },
+  {
+   "fieldname": "unbilled_retention_payable_account",
+   "fieldtype": "Link",
+   "label": "Unbilled Retention Payable (Liability)",
+   "options": "Account",
+   "description": "Used with VAT on release."
+  },
+  {
+   "fieldname": "backcharge_item",
+   "fieldtype": "Link",
+   "label": "Backcharge Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sb_4",
+   "fieldtype": "Section Break",
+   "label": "ZATCA Integration"
+  },
+  {
+   "fieldname": "zatca_app",
+   "fieldtype": "Data",
+   "label": "Detected ZATCA App",
+   "read_only": 1
+  },
+  {
+   "fieldname": "credit_note_reason_field",
+   "fieldtype": "Data",
+   "label": "Credit Note Reason Field",
+   "description": "Sales Invoice field your ZATCA app reads for the credit/debit note reason. Detected automatically; override if needed."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "zatca_strict",
+   "fieldtype": "Check",
+   "label": "Block Valuations That Fail the ZATCA Check",
+   "description": "When off, problems are shown as warnings and the invoice is left as a draft for review."
+  },
+  {
+   "fieldname": "check_zatca",
+   "fieldtype": "Button",
+   "label": "Check ZATCA Readiness"
+  },
+  {
+   "fieldname": "sb_5",
    "fieldtype": "Section Break",
    "label": "Posting"
   },
@@ -184,7 +298,7 @@
    "label": "Create Default Accounts and Items"
   },
   {
-   "fieldname": "sb_4",
+   "fieldname": "sb_6",
    "fieldtype": "Section Break",
    "label": "Site"
   },
@@ -207,7 +321,7 @@
    "description": "Uses the project's coordinates (Open-Meteo, no key needed)."
   },
   {
-   "fieldname": "cb_3",
+   "fieldname": "cb_5",
    "fieldtype": "Column Break"
   },
   {
@@ -224,7 +338,7 @@
    "default": "1"
   },
   {
-   "fieldname": "sb_5",
+   "fieldname": "sb_7",
    "fieldtype": "Section Break",
    "label": "Alerts & Controls"
   },
@@ -241,7 +355,7 @@
    "default": "7"
   },
   {
-   "fieldname": "cb_4",
+   "fieldname": "cb_6",
    "fieldtype": "Column Break"
   },
   {
@@ -258,7 +372,7 @@
    "description": "FIDIC 20.2 style notice window for delay events."
   },
   {
-   "fieldname": "sb_6",
+   "fieldname": "sb_8",
    "fieldtype": "Section Break",
    "label": "Neotec AI",
    "collapsible": 1
@@ -284,7 +398,7 @@
    "depends_on": "ai_enabled"
   },
   {
-   "fieldname": "cb_5",
+   "fieldname": "cb_7",
    "fieldtype": "Column Break"
   },
   {
@@ -314,7 +428,7 @@
    "depends_on": "ai_enabled"
   },
   {
-   "fieldname": "sb_7",
+   "fieldname": "sb_9",
    "fieldtype": "Section Break",
    "label": "Branding",
    "collapsible": 1
@@ -328,10 +442,86 @@
    "fieldname": "footer_text",
    "fieldtype": "Small Text",
    "label": "Print Footer"
+  },
+  {
+   "fieldname": "sb_10",
+   "fieldtype": "Section Break",
+   "label": "Demo Data (pre-sales only)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "demo_help",
+   "fieldtype": "HTML",
+   "label": "Demo Help",
+   "options": "<div class='text-muted small'>Demo data shows the full cycle to a prospective customer. Only users with the <b>Construct Demo Manager</b> role see these tools. Click <b>Lock for Go-Live</b> before the customer starts live work: it removes the demo data, disables the role and cannot be undone from the screen.</div>"
+  },
+  {
+   "fieldname": "demo_loaded_on",
+   "fieldtype": "Datetime",
+   "label": "Demo Data Loaded On",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "demo_record_count",
+   "fieldtype": "Int",
+   "label": "Demo Records on Site",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "cb_demo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "demo_locked",
+   "fieldtype": "Check",
+   "label": "Locked for Go-Live",
+   "read_only": 1,
+   "permlevel": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "go_live_on",
+   "fieldtype": "Datetime",
+   "label": "Locked On",
+   "read_only": 1,
+   "permlevel": 1,
+   "depends_on": "demo_locked"
+  },
+  {
+   "fieldname": "locked_by",
+   "fieldtype": "Link",
+   "label": "Locked By",
+   "options": "User",
+   "read_only": 1,
+   "permlevel": 1,
+   "depends_on": "demo_locked"
+  },
+  {
+   "fieldname": "load_demo",
+   "fieldtype": "Button",
+   "label": "Load Demo Data",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked"
+  },
+  {
+   "fieldname": "remove_demo",
+   "fieldtype": "Button",
+   "label": "Remove Demo Data",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked && doc.demo_record_count"
+  },
+  {
+   "fieldname": "lock_go_live",
+   "fieldtype": "Button",
+   "label": "Lock for Go-Live",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked"
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Setup",
  "name": "Construct Settings",
@@ -370,6 +560,28 @@
    "read": 1,
    "report": 1,
    "print": 1
+  },
+  {
+   "role": "Construct Demo Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Construct Demo Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1
+  },
+  {
+   "role": "Construct Manager",
+   "permlevel": 1,
+   "read": 1
   }
  ],
  "sort_field": "modified",

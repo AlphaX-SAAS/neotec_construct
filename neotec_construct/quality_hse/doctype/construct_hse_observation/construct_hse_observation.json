@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,22 +9,22 @@
   "project",
   "category",
   "severity",
-  "cb_49",
+  "cb_40",
   "observed_on",
   "location",
   "subcontract",
-  "cb_50",
+  "cb_41",
   "lost_time",
   "lost_days",
   "recordable",
-  "sb_47",
+  "sb_41",
   "description",
   "photo",
   "immediate_action",
-  "sb_48",
+  "sb_42",
   "root_cause",
   "corrective_action",
-  "cb_51",
+  "cb_42",
   "action_owner",
   "due_date",
   "status",
@@ -44,10 +44,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "category",
@@ -68,7 +69,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_49",
+   "fieldname": "cb_40",
    "fieldtype": "Column Break"
   },
   {
@@ -90,7 +91,7 @@
    "options": "Construct Subcontract"
   },
   {
-   "fieldname": "cb_50",
+   "fieldname": "cb_41",
    "fieldtype": "Column Break"
   },
   {
@@ -110,7 +111,7 @@
    "label": "Recordable Incident"
   },
   {
-   "fieldname": "sb_47",
+   "fieldname": "sb_41",
    "fieldtype": "Section Break",
    "label": "What Happened"
   },
@@ -131,7 +132,7 @@
    "label": "Immediate Action"
   },
   {
-   "fieldname": "sb_48",
+   "fieldname": "sb_42",
    "fieldtype": "Section Break",
    "label": "Close-out"
   },
@@ -147,7 +148,7 @@
    "label": "Corrective Action"
   },
   {
-   "fieldname": "cb_51",
+   "fieldname": "cb_42",
    "fieldtype": "Column Break"
   },
   {
@@ -179,7 +180,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct HSE Observation",

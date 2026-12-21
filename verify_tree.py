@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Structural guard for Neotec Construct. Run before every push:
 
-    python verify_tree.py
+    python verify_tree.py          # check
+    python verify_tree.py --bump   # stamp every JSON with now, so sites re-import them
 
 Checks DocType JSON integrity, links, controllers, hooks paths, whitelisted methods
 called from JavaScript, reports, print formats, workspace links and translations.
@@ -218,7 +219,7 @@ for js in APP.glob("*/report/*/*.json"):
 	for ext in (".py", ".js"):
 		if not js.with_suffix(ext).exists():
 			err(f"report {d['name']}: missing {ext}")
-	if d["ref_doctype"] not in doctypes:
+	if d["ref_doctype"] not in doctypes and d["ref_doctype"] not in EXTERNAL:
 		err(f"report {d['name']}: ref_doctype {d['ref_doctype']}")
 for js in APP.glob("*/print_format/*/*.json"):
 	d = json.loads(js.read_text())
@@ -228,7 +229,7 @@ for js in APP.glob("*/workspace/*/*.json"):
 	d = json.loads(js.read_text())
 	for l in d["links"]:
 		if l["type"] == "Link":
-			ok = l["link_to"] in (reports if l["link_type"] == "Report" else doctypes)
+			ok = l["link_to"] in (reports if l["link_type"] == "Report" else set(doctypes) | EXTERNAL)
 			if not ok:
 				err(f"workspace link {l['link_to']} ({l['link_type']}) not found")
 	cards = {p.parent.name for p in APP.glob("*/number_card/*/*.json")}
@@ -237,14 +238,86 @@ for js in APP.glob("*/workspace/*/*.json"):
 			err(f"workspace number card {c['number_card_name']} missing")
 for js in APP.glob("*/number_card/*/*.json"):
 	d = json.loads(js.read_text())
-	if d["document_type"] not in doctypes:
+	if d["document_type"] not in doctypes and d["document_type"] not in EXTERNAL:
 		err(f"number card {d['name']}: unknown doctype")
+
+# ----------------------------------------------------------------- standard Project custom fields
+sys.path.insert(0, str(ROOT))
+from neotec_construct import project_fields as pf  # noqa: E402
+
+PROJECT_STANDARD = {"name", "project_name", "customer", "company", "cost_center", "expected_start_date", "expected_end_date",
+                    "percent_complete", "percent_complete_method", "project_type", "status", "notes", "actual_start_date",
+                    "actual_end_date"}
+project_custom = {pf.PREFIX + f["key"] for f in pf.FIELDS}
+logical = set(pf.STANDARD) | set(pf.CUSTOM)
+if "Construct Project" in doctypes:
+	err("Construct Project DocType must not exist: construction data lives on the standard Project")
+for name, (d, js) in doctypes.items():
+	for f in d["fields"]:
+		ff = f.get("fetch_from") or ""
+		if ff.startswith("project.") and f.get("options") != "Project":
+			src = next((x for x in d["fields"] if x["fieldname"] == "project"), {})
+			if src.get("options") == "Project" and ff.split(".", 1)[1] not in PROJECT_STANDARD | project_custom:
+				err(f"{name}.{f['fieldname']}: fetch_from {ff} is not a Project field")
+		if f.get("options") == "Project" and f["fieldtype"] == "Link" and "nc_is_construction" not in (f.get("link_filters") or ""):
+			warnings.append(f"{name}.{f['fieldname']}: Project link without the construction filter")
+for f in pf.FIELDS:
+	if f["fieldtype"] in ("Link", "Table") and f.get("options") not in doctypes and f.get("options") != "Currency":
+		err(f"project field nc_{f['key']}: unknown target {f.get('options')}")
+	if f["fieldtype"] == "Currency" and f.get("options") != "nc_currency":
+		err(f"project field nc_{f['key']}: currency fields must use nc_currency")
+key_patterns = [r"project_value\([^,]+,\s*\"(\w+)\"\)", r"extend_project_time"]
+for py in APP.rglob("*.py"):
+	src = py.read_text()
+	for k in re.findall(r"project_value\([^,()]+,\s*\"(\w+)\"\)", src):
+		if k not in logical:
+			err(f"{py.relative_to(ROOT)}: project_value key '{k}' unknown")
+	for block in re.findall(r"project_row\([^\[\)]*\[([^\]]*)\]", src):
+		for k in re.findall(r"\"(\w+)\"", block):
+			if k not in logical:
+				err(f"{py.relative_to(ROOT)}: project_row key '{k}' unknown")
+	for block in re.findall(r"set_project\([^{]*\{(.*?)\}\)", src, flags=re.S):
+		for k in re.findall(r"\"(\w+)\":", block):
+			if k not in logical:
+				err(f"{py.relative_to(ROOT)}: set_project key '{k}' unknown")
+	for block in re.findall(r"construction_projects\((.*?)\)\]?\s*(?:\n|:)", src, flags=re.S):
+		for k in re.findall(r"\"(\w+)\"", block):
+			if k not in logical and k not in ("in", "not in", "!=", "Cancelled", "Closed", "Execution", "Mobilising",
+			                                  "Suspended", "Substantial Completion", "Defects Period", "Tendering"):
+				err(f"{py.relative_to(ROOT)}: construction_projects key '{k}' unknown")
+for f in list(APP.rglob("*.js")) + list(APP.rglob("*.json")) + list(APP.rglob("*.html")):
+	for n in set(re.findall(r"\bnc_[a-z_]+", f.read_text())):
+		if n not in project_custom and n not in ("nc_table", "nc_gallery", "nc_thumb", "nc_cockpit"):
+			err(f"{f.relative_to(ROOT)}: unknown project field {n}")
 
 # ----------------------------------------------------------------- translations
 keys = [r[0] for r in csv.reader((APP / "translations" / "ar.csv").open(encoding="utf-8")) if r]
 dups = {k for k in keys if keys.count(k) > 1}
 if dups:
 	err(f"translations: duplicate keys {dups}")
+
+# ----------------------------------------------------------------- release timestamps
+# Frappe re-imports workspaces, number cards, reports, pages and print formats only when "modified" changes.
+# Every release must therefore carry JSON timestamps no older than its CHANGELOG date.
+release = re.search(r"^## [\d.]+ — (\d{4}-\d{2}-\d{2})", (ROOT / "CHANGELOG.md").read_text(), flags=re.M)
+if "--bump" in sys.argv:
+	from datetime import datetime
+	stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.000000")
+	for jf in APP.rglob("*.json"):
+		txt = jf.read_text()
+		new = re.sub(r'"modified": "[^"]+"', f'"modified": "{stamp}"', txt, count=1)
+		if new != txt:
+			jf.write_text(new)
+	print(f"bumped JSON timestamps to {stamp}")
+elif release:
+	stale = []
+	for jf in APP.rglob("*.json"):
+		m = re.search(r'"modified": "(\d{4}-\d{2}-\d{2})', jf.read_text())
+		if m and m.group(1) < release.group(1):
+			stale.append(jf.relative_to(ROOT))
+	if stale:
+		err(f"{len(stale)} JSON file(s) older than release {release.group(1)} - sites will not re-import them; "
+		    f"run: python verify_tree.py --bump (e.g. {stale[0]})")
 
 for w in warnings:
 	print("WARN ", w)

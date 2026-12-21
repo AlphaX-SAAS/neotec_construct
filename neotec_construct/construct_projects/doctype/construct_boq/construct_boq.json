@@ -1,23 +1,23 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "project",
   "project_title",
   "currency",
-  "cb_20",
+  "cb_11",
   "status",
   "approved_on",
   "approved_by",
-  "sb_20",
+  "sb_14",
   "sections",
-  "sb_21",
+  "sb_15",
   "contract_total",
   "budget_total",
-  "cb_21",
+  "cb_12",
   "margin_total",
   "margin_pct",
   "line_count"
@@ -27,16 +27,17 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "unique": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "project_title",
    "fieldtype": "Data",
    "label": "Project Title",
-   "fetch_from": "project.project_title",
+   "fetch_from": "project.project_name",
    "read_only": 1
   },
   {
@@ -44,11 +45,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "read_only": 1
   },
   {
-   "fieldname": "cb_20",
+   "fieldname": "cb_11",
    "fieldtype": "Column Break"
   },
   {
@@ -77,7 +78,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_20",
+   "fieldname": "sb_14",
    "fieldtype": "Section Break",
    "label": "Sections"
   },
@@ -88,7 +89,7 @@
    "options": "Construct BOQ Section"
   },
   {
-   "fieldname": "sb_21",
+   "fieldname": "sb_15",
    "fieldtype": "Section Break",
    "label": "Totals"
   },
@@ -110,7 +111,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_21",
+   "fieldname": "cb_12",
    "fieldtype": "Column Break"
   },
   {
@@ -137,7 +138,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct BOQ",

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -10,24 +10,24 @@
   "vo_no",
   "title",
   "title_ar",
-  "cb_28",
+  "cb_19",
   "origin",
   "rfi",
   "client_ref",
   "instruction_date",
-  "cb_29",
+  "cb_20",
   "client_status",
   "approval_date",
   "approved_by_client",
-  "sb_28",
+  "sb_22",
   "lines",
-  "sb_29",
+  "sb_23",
   "value_change",
   "cost_change",
-  "cb_30",
+  "cb_21",
   "margin_change",
   "time_extension_days",
-  "sb_30",
+  "sb_24",
   "justification",
   "currency",
   "amended_from"
@@ -37,16 +37,17 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "project_title",
    "fieldtype": "Data",
    "label": "Project Title",
-   "fetch_from": "project.project_title",
+   "fetch_from": "project.project_name",
    "read_only": 1
   },
   {
@@ -69,7 +70,7 @@
    "label": "Title (Arabic)"
   },
   {
-   "fieldname": "cb_28",
+   "fieldname": "cb_19",
    "fieldtype": "Column Break"
   },
   {
@@ -96,7 +97,7 @@
    "label": "Instruction Date"
   },
   {
-   "fieldname": "cb_29",
+   "fieldname": "cb_20",
    "fieldtype": "Column Break"
   },
   {
@@ -120,7 +121,7 @@
    "label": "Approved By (Client)"
   },
   {
-   "fieldname": "sb_28",
+   "fieldname": "sb_22",
    "fieldtype": "Section Break",
    "label": "Changes"
   },
@@ -132,7 +133,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_29",
+   "fieldname": "sb_23",
    "fieldtype": "Section Break",
    "label": "Impact"
   },
@@ -154,7 +155,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_30",
+   "fieldname": "cb_21",
    "fieldtype": "Column Break"
   },
   {
@@ -171,7 +172,7 @@
    "label": "Time Extension (days)"
   },
   {
-   "fieldname": "sb_30",
+   "fieldname": "sb_24",
    "fieldtype": "Section Break",
    "label": "Justification",
    "collapsible": 1
@@ -186,7 +187,7 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "hidden": 1
   },
   {
@@ -200,7 +201,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Construct Variation",

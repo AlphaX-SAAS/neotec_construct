@@ -7,7 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt, getdate
 
 from neotec_construct.construct_projects.doctype.construct_boq.construct_boq import is_locked, section_codes
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 from neotec_construct.utils.boq import rollup_boq
 
 LOCKED_FIELDS = ("qty", "rate", "uom", "line_no", "section_code")
@@ -87,7 +87,7 @@ class ConstructBOQLine(Document):
 	@frappe.whitelist()
 	def make_material_request(self):
 		"""Material Request for build-up materials not requested yet (needs an Item on each row)."""
-		project = frappe.db.get_value("Construct Project", self.project, ["company", "erp_project", "cost_center"], as_dict=True)
+		project = common.project_row(self.project, ["company", "cost_center"])
 		mr = frappe.new_doc("Material Request")
 		mr.material_request_type = "Purchase"
 		mr.company = project.company
@@ -100,7 +100,7 @@ class ConstructBOQLine(Document):
 				continue
 			mr.append("items", {
 				"item_code": r.item, "qty": pending, "uom": r.uom or frappe.get_cached_value("Item", r.item, "stock_uom"),
-				"schedule_date": mr.schedule_date, "project": project.erp_project, "cost_center": project.cost_center,
+				"schedule_date": mr.schedule_date, "project": project.name, "cost_center": project.cost_center,
 				"construct_boq_line": self.name, "construct_cost_type": "Material",
 				"description": f"{self.line_no}: {r.resource}",
 			})

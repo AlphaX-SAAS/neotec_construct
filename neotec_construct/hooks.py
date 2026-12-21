@@ -4,7 +4,7 @@ app_name = "neotec_construct"
 app_title = "Neotec Construct"
 app_publisher = "Neotec"
 app_description = (
-	"Construction contracting on ERPNext for KSA/GCC: BOQs with rate build-ups, variations, delay events, "
+	"Construction contracting on the standard ERPNext Project for KSA/GCC: BOQs with rate build-ups, variations, delay events, "
 	"bank guarantees, site diaries with weather and Saudisation, plant hire, HSE, RFIs, submittals, NCRs, snags, "
 	"client valuations and subcontract valuations with retention, advance recovery and delay damages, earned value, "
 	"cash-flow forecast, project health scoring and AI narratives."
@@ -29,6 +29,7 @@ web_include_css = "/assets/neotec_construct/css/construct_portal.css"
 
 _tag_js = "public/js/cost_tagging.js"
 doctype_js = {
+	"Project": "public/js/project.js",
 	"Material Request": _tag_js,
 	"Purchase Order": _tag_js,
 	"Purchase Receipt": _tag_js,
@@ -54,7 +55,7 @@ portal_menu_items = [
 
 _perm = "neotec_construct.utils.permissions"
 PROJECT_SCOPED = (
-	"Construct Project", "Construct BOQ", "Construct BOQ Line", "Construct Variation", "Construct Guarantee",
+	"Project", "Construct BOQ", "Construct BOQ Line", "Construct Variation", "Construct Guarantee",
 	"Construct Delay Event", "Construct Site Diary", "Construct Plant Hire", "Construct HSE Observation",
 	"Construct RFI", "Construct Submittal", "Construct NCR", "Construct Snag", "Construct Valuation",
 	"Construct Subcontract", "Construct Sub Valuation", "Construct Retention Release",
@@ -63,8 +64,14 @@ permission_query_conditions = {dt: f"{_perm}.query_conditions" for dt in PROJECT
 has_permission = {dt: f"{_perm}.has_permission" for dt in PROJECT_SCOPED}
 
 _acc = "neotec_construct.utils.accounting"
+_prj = "neotec_construct.project_hooks"
 _tag = "neotec_construct.utils.tagging"
 doc_events = {
+	"Project": {
+		"validate": f"{_prj}.validate",
+		"on_update": f"{_prj}.on_update",
+		"on_trash": f"{_prj}.on_trash",
+	},
 	"Sales Invoice": {
 		"on_submit": f"{_acc}.on_invoice_submit",
 		"before_cancel": f"{_acc}.before_invoice_cancel",

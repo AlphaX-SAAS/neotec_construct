@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,62 +9,68 @@
   "project_title",
   "customer",
   "company",
-  "cb_69",
+  "cb_60",
   "valuation_no",
   "period_from",
   "period_to",
   "valuation_date",
-  "cb_70",
+  "cb_61",
   "measurement_basis",
   "status",
   "currency",
-  "sb_58",
+  "sb_52",
   "fetch_lines",
   "lines",
   "materials_on_site",
-  "sb_59",
+  "sb_53",
   "apply_delay_damages",
   "days_late",
   "delay_damages_cum",
-  "cb_71",
+  "cb_62",
   "other_deductions_cum",
   "deduction_notes",
-  "sb_56",
+  "sb_50",
   "prev_gross",
   "prev_retention",
   "prev_advance",
   "prev_deductions",
   "prev_net",
-  "cb_65",
+  "cb_56",
   "gross_this",
   "retention_this",
   "advance_this",
   "deductions_this",
   "due_this",
-  "cb_66",
+  "cb_57",
   "gross_cum",
   "retention_cum",
   "advance_cum",
   "deductions_cum",
   "net_cum",
-  "sb_57",
+  "sb_51",
   "vat_pct",
   "vat_amount",
-  "cb_67",
+  "cb_58",
   "total_payable",
   "advance_carried",
-  "cb_68",
+  "cb_59",
   "pct_valued",
-  "sb_60",
+  "sb_54",
   "applied_on",
   "certified_on",
-  "cb_72",
+  "cb_63",
   "certifier",
   "certificate_ref",
-  "sb_61",
+  "sb_55",
+  "retention_timing",
+  "ld_this",
   "sales_invoice",
+  "advance_credit_note",
+  "ld_credit_note",
+  "cb_64",
   "retention_entry",
-  "cb_73",
+  "reconciliation_entry",
+  "reversal_credit_note",
   "outstanding",
   "amended_from"
  ],
@@ -73,16 +79,17 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "project_title",
    "fieldtype": "Data",
    "label": "Project Title",
-   "fetch_from": "project.project_title",
+   "fetch_from": "project.project_name",
    "read_only": 1
   },
   {
@@ -103,7 +110,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_69",
+   "fieldname": "cb_60",
    "fieldtype": "Column Break"
   },
   {
@@ -135,14 +142,14 @@
    "default": "Today"
   },
   {
-   "fieldname": "cb_70",
+   "fieldname": "cb_61",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "measurement_basis",
    "fieldtype": "Data",
    "label": "Measurement Basis",
-   "fetch_from": "project.measurement_basis",
+   "fetch_from": "project.nc_measurement_basis",
    "read_only": 1
   },
   {
@@ -162,11 +169,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "read_only": 1
   },
   {
-   "fieldname": "sb_58",
+   "fieldname": "sb_52",
    "fieldtype": "Section Break",
    "label": "Measured Work"
   },
@@ -188,7 +195,7 @@
    "options": "currency"
   },
   {
-   "fieldname": "sb_59",
+   "fieldname": "sb_53",
    "fieldtype": "Section Break",
    "label": "Deductions"
   },
@@ -213,7 +220,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_71",
+   "fieldname": "cb_62",
    "fieldtype": "Column Break"
   },
   {
@@ -228,7 +235,7 @@
    "label": "Deduction Notes"
   },
   {
-   "fieldname": "sb_56",
+   "fieldname": "sb_50",
    "fieldtype": "Section Break",
    "label": "Statement"
   },
@@ -273,7 +280,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_65",
+   "fieldname": "cb_56",
    "fieldtype": "Column Break"
   },
   {
@@ -319,7 +326,7 @@
    "bold": 1
   },
   {
-   "fieldname": "cb_66",
+   "fieldname": "cb_57",
    "fieldtype": "Column Break"
   },
   {
@@ -363,7 +370,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_57",
+   "fieldname": "sb_51",
    "fieldtype": "Section Break",
    "label": "Tax & Payable"
   },
@@ -382,7 +389,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_67",
+   "fieldname": "cb_58",
    "fieldtype": "Column Break"
   },
   {
@@ -403,7 +410,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_68",
+   "fieldname": "cb_59",
    "fieldtype": "Column Break"
   },
   {
@@ -414,7 +421,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_60",
+   "fieldname": "sb_54",
    "fieldtype": "Section Break",
    "label": "Certification",
    "collapsible": 1
@@ -430,7 +437,7 @@
    "label": "Certified On"
   },
   {
-   "fieldname": "cb_72",
+   "fieldname": "cb_63",
    "fieldtype": "Column Break"
   },
   {
@@ -444,18 +451,55 @@
    "label": "Certificate Ref."
   },
   {
-   "fieldname": "sb_61",
+   "fieldname": "sb_55",
    "fieldtype": "Section Break",
    "label": "Accounting"
   },
   {
+   "fieldname": "retention_timing",
+   "fieldtype": "Data",
+   "label": "Retention VAT Timing",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "ld_this",
+   "fieldtype": "Currency",
+   "label": "Delay Damages This Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "sales_invoice",
    "fieldtype": "Link",
-   "label": "Sales Invoice",
+   "label": "Tax Invoice",
    "options": "Sales Invoice",
    "read_only": 1,
    "allow_on_submit": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "advance_credit_note",
+   "fieldtype": "Link",
+   "label": "Advance Recovery Credit Note",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "ld_credit_note",
+   "fieldtype": "Link",
+   "label": "Delay Damages Credit Note",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_64",
+   "fieldtype": "Column Break"
   },
   {
    "fieldname": "retention_entry",
@@ -467,8 +511,22 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_73",
-   "fieldtype": "Column Break"
+   "fieldname": "reconciliation_entry",
+   "fieldtype": "Link",
+   "label": "Credit Note Set-off Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reversal_credit_note",
+   "fieldtype": "Link",
+   "label": "Reversal Credit Note",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
   },
   {
    "fieldname": "outstanding",
@@ -490,7 +548,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Commercial",
  "name": "Construct Valuation",

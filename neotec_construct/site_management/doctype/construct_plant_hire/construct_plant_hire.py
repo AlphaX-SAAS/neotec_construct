@@ -20,7 +20,7 @@ class ConstructPlantHire(Document):
 		if self.boq_line and frappe.db.get_value("Construct BOQ Line", self.boq_line, "project") != self.project:
 			frappe.throw(_("The BOQ line belongs to another project."))
 		if not self.currency:
-			self.currency = frappe.db.get_value("Construct Project", self.project, "currency")
+			self.currency = common.project_value(self.project, "currency")
 		self.status = "Off Hired" if self.off_hire_date else "On Hire"
 
 	def on_submit(self):
@@ -77,7 +77,7 @@ class ConstructPlantHire(Document):
 		calc = self.preview_charge(upto)
 		if calc["total"] <= 0:
 			frappe.throw(_("The charge for this period is zero."))
-		project = common.project_row(self.project, ["company", "erp_project", "cost_center"])
+		project = common.project_row(self.project, ["company", "cost_center"])
 		item = common.require_setting("plant_hire_item", "Plant Hire Item")
 		pi = frappe.new_doc("Purchase Invoice")
 		pi.supplier = self.supplier
@@ -85,12 +85,12 @@ class ConstructPlantHire(Document):
 		pi.posting_date = nowdate()
 		pi.bill_date = calc["to"]
 		pi.currency = self.currency or pi.currency
-		pi.project = project.erp_project
+		pi.project = project.name
 		pi.construct_plant_hire = self.name
 		desc = f"{self.plant_type} {self.plate_no or ''} {calc['from']} → {calc['to']} ({calc['qty']} {calc['uom']})"
 		pi.append("items", {
 			"item_code": item, "qty": 1, "rate": calc["total"], "description": desc,
-			"project": project.erp_project, "cost_center": project.cost_center,
+			"project": project.name, "cost_center": project.cost_center,
 			"construct_boq_line": self.boq_line, "construct_cost_type": "Plant",
 		})
 		tmpl = common.setting("purchase_taxes_template")

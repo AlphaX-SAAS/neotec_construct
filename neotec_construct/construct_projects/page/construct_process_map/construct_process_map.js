@@ -43,8 +43,8 @@ const NCPM_LANES = [
 const NCPM_NODES = [
 	{ id: "start", lane: 0, row: 1, kind: "start", title: "Tender won / contract awarded" },
 	{ id: "s1", lane: 1, row: 2, kind: "step", n: 1, title: "Project set-up", ar: "تأسيس المشروع",
-		desc: "Contract template, ERPNext project & cost center (NC-01)",
-		links: [["Project", "Construct Project"], ["Contract Template", "Construct Contract Template"]] },
+		desc: "Standard ERPNext Project ticked as Construction Contract, template, cost center (NC-01)",
+		links: [["Project", "Project"], ["Contract Template", "Construct Contract Template"]] },
 	{ id: "s2", lane: 1, row: 3, kind: "step", n: 2, title: "BOQ & rate build-up", ar: "جدول الكميات وتحليل الأسعار",
 		desc: "Sections, lines, resources per unit, budget",
 		links: [["BOQ", "Construct BOQ"], ["BOQ Line", "Construct BOQ Line"]] },
@@ -104,7 +104,7 @@ const NCPM_EDGES = [
 ];
 
 const NCPM_OUTPUTS = [
-	{ lane: 1, title: "Contract", items: [["Project & ERPNext project", "Construct Project"], ["Approved BOQ", "Construct BOQ"]] },
+	{ lane: 1, title: "Contract", items: [["Construction projects", "Project"], ["Approved BOQ", "Construct BOQ"]] },
 	{ lane: 2, title: "Mobilisation", items: [["Bank guarantees", "Construct Guarantee"], ["Subcontracts", "Construct Subcontract"]] },
 	{ lane: 3, title: "Site records", items: [["Daily site reports", "Construct Site Diary"], ["Plant utilisation", "report:Construct Plant Utilisation"]] },
 	{ lane: 4, title: "Quality & HSE", items: [["RFI / NCR logs", "Construct NCR"], ["HSE statistics", "report:Construct HSE Statistics"]] },
@@ -117,8 +117,8 @@ function ncpm_href(target, project, create) {
 	if (target.startsWith("report:")) return `/app/query-report/${encodeURIComponent(target.slice(7))}` + (project ? `?project=${encodeURIComponent(project)}` : "");
 	const slug = frappe.router.slug(target);
 	if (create) return `/app/${slug}/new`;
-	const filter = project && target.startsWith("Construct ") && target !== "Construct Contract Template" && target !== "Construct Project"
-		? `?project=${encodeURIComponent(project)}` : project && target === "Construct Project" ? `/${encodeURIComponent(project)}` : "";
+	if (target === "Project") return project ? `/app/project/${encodeURIComponent(project)}` : "/app/project?nc_is_construction=1";
+	const filter = project && target.startsWith("Construct ") && target !== "Construct Contract Template" ? `?project=${encodeURIComponent(project)}` : "";
 	return `/app/${slug}${filter}`;
 }
 
@@ -127,11 +127,15 @@ class NCProcessMap {
 		this.page = page;
 		this.status = {};
 		this.field = page.add_field({ fieldname: "project", label: __("Project (optional)"), fieldtype: "Link",
-			options: "Construct Project", change: () => this.load() });
+			options: "Project", get_query: () => ({ filters: { nc_is_construction: 1 } }), change: () => this.load() });
 		page.set_secondary_action(__("Redraw"), () => this.render());
 		page.add_inner_button(__("Cockpit"), () => frappe.set_route("construct-cockpit", { project: this.field.get_value() || undefined }));
-		if (frappe.user.has_role("System Manager")) {
-			page.add_menu_item(__("Load Demo Data"), () => neotec_construct.load_demo());
+		if (neotec_construct.demo_status) {
+			neotec_construct.demo_status().then((st) => {
+				if (!st || !st.can_use) return;  // pre-sales role only, never on a live site
+				page.add_menu_item(__("Load Demo Data"), () => neotec_construct.load_demo());
+				page.add_menu_item(__("Remove Demo Data"), () => neotec_construct.remove_demo());
+			});
 		}
 		this.render();
 		$(window).off("resize.ncpm").on("resize.ncpm", frappe.utils.debounce(() => this.draw_edges(), 120));
@@ -218,7 +222,8 @@ class NCProcessMap {
 		$(this.page.body).find(".ncpm-add").on("click", (e) => {
 			const dt = $(e.currentTarget).attr("data-dt");
 			const p = this.field.get_value();
-			const meta_has_project = dt.startsWith("Construct ") && !["Construct Project", "Construct Contract Template", "Construct Sub Valuation"].includes(dt);
+			if (dt === "Project") return frappe.new_doc("Project", { nc_is_construction: 1, project_type: "Construction" });
+			const meta_has_project = dt.startsWith("Construct ") && !["Construct Contract Template", "Construct Sub Valuation"].includes(dt);
 			frappe.new_doc(dt, p && meta_has_project ? { project: p } : {});
 		});
 		setTimeout(() => this.draw_edges(), 50);

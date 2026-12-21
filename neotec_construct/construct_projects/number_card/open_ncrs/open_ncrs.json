@@ -1,7 +1,7 @@
 {
  "aggregate_function_based_on": "",
  "color": "#0f2a44",
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "docstatus": 0,
  "doctype": "Number Card",
  "document_type": "Construct NCR",
@@ -12,7 +12,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Open NCRs",
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Construct Projects",
  "name": "Open NCRs",

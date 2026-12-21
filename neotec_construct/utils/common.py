@@ -6,6 +6,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, getdate
 
+from neotec_construct import project_fields as pf
 from neotec_construct.utils import maths
 
 SETTINGS = "Construct Settings"
@@ -37,12 +38,59 @@ def next_number(doctype: str, field: str, filters: dict) -> int:
 	return cint(value) + 1
 
 
-def project_row(project: str, fields=None):
-	fields = fields or ["*"]
-	row = frappe.db.get_value("Construct Project", project, fields, as_dict=True)
+# --------------------------------------------------------------------------- the standard Project
+ALL_KEYS = tuple(list(pf.STANDARD) + [k for k in pf.CUSTOM])
+
+
+def project_row(project: str, fields=None, require_construction=True):
+	"""Read an ERPNext Project as a dict keyed by logical names (``retention_pct``, ``stage``, ...)."""
+	keys = list(fields or ALL_KEYS)
+	if "name" not in keys:
+		keys.append("name")
+	if "is_construction" not in keys:
+		keys.append("is_construction")
+	raw = frappe.db.get_value("Project", project, [pf.field(k) for k in keys], as_dict=True)
+	row = frappe._dict({k: raw.get(pf.field(k)) for k in keys}) if raw else None
 	if not row:
-		frappe.throw(_("Construct Project {0} not found").format(project))
+		frappe.throw(_("Project {0} not found").format(project))
+	if require_construction and not cint(row.is_construction):
+		frappe.throw(_("Project {0} is not marked as a Construction Contract.").format(project),
+		             title=_("Not a Construction Project"))
+	if "currency" in keys and not row.get("currency") and row.get("company"):
+		row.currency = frappe.get_cached_value("Company", row.company, "default_currency")
 	return row
+
+
+def set_project(project: str, values: dict, update_modified=False):
+	"""Write logical-name values straight to the Project row (no controller run)."""
+	frappe.db.set_value("Project", project, {pf.field(k): v for k, v in values.items()}, update_modified=update_modified)
+
+
+def project_value(project: str, key: str):
+	return frappe.db.get_value("Project", project, pf.field(key))
+
+
+def construction_projects(filters: dict | None = None, fields=("name",), order_by="modified desc", limit=None) -> list:
+	"""Construction projects with logical-name filters and fields."""
+	f = {pf.field("is_construction"): 1}
+	for k, v in (filters or {}).items():
+		f[pf.field(k)] = v
+	rows = frappe.get_all("Project", filters=f, fields=[pf.field(k) for k in fields], order_by=order_by, limit=limit)
+	return [frappe._dict({k: r.get(pf.field(k)) for k in fields}) for r in rows]
+
+
+def extend_project_time(project: str, days: int):
+	"""Add (or remove) granted extension days; the Project hook recomputes the revised completion date."""
+	if not days:
+		return
+	doc = frappe.get_doc("Project", project)
+	doc.set(pf.field("extension_days"), cint(doc.get(pf.field("extension_days"))) + int(days))
+	doc.flags.ignore_permissions = True
+	doc.save()
+
+
+def is_construction(project: str | None) -> bool:
+	return bool(project) and bool(cint(frappe.db.get_value("Project", project, pf.field("is_construction"))))
 
 
 def contract_value(project) -> float:
@@ -64,7 +112,9 @@ def weekend_days() -> tuple[int, ...]:
 
 
 def ensure_editable_project(project: str):
-	stage = frappe.db.get_value("Construct Project", project, "stage")
+	if not is_construction(project):
+		frappe.throw(_("Project {0} is not marked as a Construction Contract.").format(project))
+	stage = project_value(project, "stage")
 	if stage in ("Closed", "Cancelled"):
 		frappe.throw(_("Project {0} is {1}; no further transactions are allowed.").format(project, _(stage)))
 
@@ -77,7 +127,7 @@ def boq_line_rows(names, fields):
 
 
 def team_users(project: str, alerts_only=True) -> list[str]:
-	filters = {"parent": project, "parenttype": "Construct Project"}
+	filters = {"parent": project, "parenttype": "Project", "parentfield": pf.field("team")}
 	if alerts_only:
 		filters["receives_alerts"] = 1
 	return [r.user for r in frappe.get_all("Construct Project Member", filters=filters, fields=["user"])]

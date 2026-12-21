@@ -5,13 +5,13 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 
 
 def execute(filters=None):
 	f = frappe._dict(filters or {})
-	boq = frappe.db.get_value("Construct Project", f.project, "boq")
-	cur = frappe.db.get_value("Construct Project", f.project, "currency")
+	boq = common.project_value(f.project, "boq")
+	cur = common.project_value(f.project, "currency")
 	cols = [
 		{"fieldname": "line_no", "label": _("Item"), "fieldtype": "Data", "width": 80},
 		{"fieldname": "name", "label": _("BOQ Line"), "fieldtype": "Link", "options": "Construct BOQ Line", "width": 140},

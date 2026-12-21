@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,22 +9,22 @@
   "ncr_no",
   "title",
   "raised_on",
-  "cb_59",
+  "cb_50",
   "responsible",
   "subcontract",
   "supplier",
-  "cb_60",
+  "cb_51",
   "boq_line",
   "location",
   "status",
-  "sb_53",
+  "sb_47",
   "description",
   "photo",
-  "sb_54",
+  "sb_48",
   "disposition",
   "root_cause",
   "corrective_action",
-  "cb_61",
+  "cb_52",
   "rework_cost",
   "backcharge_amount",
   "backcharged_in",
@@ -37,10 +37,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "ncr_no",
@@ -63,7 +64,7 @@
    "default": "Today"
   },
   {
-   "fieldname": "cb_59",
+   "fieldname": "cb_50",
    "fieldtype": "Column Break"
   },
   {
@@ -89,7 +90,7 @@
    "depends_on": "eval:doc.responsible=='Supplier'"
   },
   {
-   "fieldname": "cb_60",
+   "fieldname": "cb_51",
    "fieldtype": "Column Break"
   },
   {
@@ -113,7 +114,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_53",
+   "fieldname": "sb_47",
    "fieldtype": "Section Break",
    "label": "Non-conformance"
   },
@@ -129,7 +130,7 @@
    "label": "Photo"
   },
   {
-   "fieldname": "sb_54",
+   "fieldname": "sb_48",
    "fieldtype": "Section Break",
    "label": "Disposition"
   },
@@ -150,7 +151,7 @@
    "label": "Corrective / Preventive Action"
   },
   {
-   "fieldname": "cb_61",
+   "fieldname": "cb_52",
    "fieldtype": "Column Break"
   },
   {
@@ -192,12 +193,12 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "hidden": 1
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Quality HSE",
  "name": "Construct NCR",

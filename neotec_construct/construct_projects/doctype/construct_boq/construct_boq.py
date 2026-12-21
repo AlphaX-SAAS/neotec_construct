@@ -50,7 +50,8 @@ class ConstructBOQ(Document):
 		self.approved_on = now_datetime()
 		self.approved_by = frappe.session.user
 		self.save()
-		frappe.get_doc("Construct Project", self.project).apply_value_based_terms()
+		from neotec_construct.project_hooks import apply_value_based_terms
+		apply_value_based_terms(self.project)
 		return self.status
 
 	@frappe.whitelist()

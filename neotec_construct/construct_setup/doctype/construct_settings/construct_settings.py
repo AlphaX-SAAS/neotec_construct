@@ -6,11 +6,15 @@ from frappe import _
 from frappe.model.document import Document
 
 ACCOUNT_FIELDS = ("retention_receivable_account", "retention_payable_account", "ld_account", "backcharge_account",
-                  "customer_advance_account", "supplier_advance_account")
+                  "customer_advance_account", "supplier_advance_account", "unbilled_retention_account",
+                  "unbilled_retention_payable_account")
 
 
 class ConstructSettings(Document):
 	def validate(self):
+		before = self.get_doc_before_save()
+		if before and before.demo_locked and not self.demo_locked:
+			frappe.throw(_("The go-live lock cannot be removed here. Ask the server administrator."), frappe.PermissionError)
 		if self.company:
 			for f in ACCOUNT_FIELDS:
 				acc = self.get(f)
@@ -34,6 +38,16 @@ class ConstructSettings(Document):
 			frappe.throw(_("Choose the default company first."))
 		created = create_accounting_defaults(company, force=True)
 		return created
+
+	@frappe.whitelist()
+	def check_zatca(self):
+		from neotec_construct.utils.zatca import check_readiness, detect
+		d = detect()
+		if d["app"] and d["app"] != self.zatca_app:
+			self.db_set("zatca_app", d["app"])
+		if d["reason_field"] and not self.credit_note_reason_field:
+			self.db_set("credit_note_reason_field", d["reason_field"])
+		return check_readiness()
 
 	@frappe.whitelist()
 	def test_ai(self):

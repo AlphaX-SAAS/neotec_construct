@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -10,37 +10,37 @@
   "plant_type",
   "plate_no",
   "ownership",
-  "cb_43",
+  "cb_34",
   "supplier",
   "asset",
   "boq_line",
-  "cb_44",
+  "cb_35",
   "status",
   "on_hire_date",
   "off_hire_date",
-  "sb_44",
+  "sb_38",
   "basis",
   "rate",
   "currency",
-  "cb_45",
+  "cb_36",
   "min_hours_per_day",
   "hours_per_day",
-  "cb_46",
+  "cb_37",
   "mobilisation_charge",
   "demobilisation_charge",
-  "sb_45",
+  "sb_39",
   "days_on_hire",
   "hours_worked",
   "idle_hours",
-  "cb_47",
+  "cb_38",
   "breakdown_hours",
   "utilisation_pct",
   "last_used_on",
-  "cb_48",
+  "cb_39",
   "fuel_litres",
   "billed_to",
   "billed_amount",
-  "sb_46",
+  "sb_40",
   "billing",
   "amended_from"
  ],
@@ -58,10 +58,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "plant_type",
@@ -83,7 +84,7 @@
    "default": "Hired"
   },
   {
-   "fieldname": "cb_43",
+   "fieldname": "cb_34",
    "fieldtype": "Column Break"
   },
   {
@@ -109,7 +110,7 @@
    "options": "Construct BOQ Line"
   },
   {
-   "fieldname": "cb_44",
+   "fieldname": "cb_35",
    "fieldtype": "Column Break"
   },
   {
@@ -137,7 +138,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_44",
+   "fieldname": "sb_38",
    "fieldtype": "Section Break",
    "label": "Rates"
   },
@@ -163,7 +164,7 @@
    "options": "Currency"
   },
   {
-   "fieldname": "cb_45",
+   "fieldname": "cb_36",
    "fieldtype": "Column Break"
   },
   {
@@ -179,7 +180,7 @@
    "default": "10"
   },
   {
-   "fieldname": "cb_46",
+   "fieldname": "cb_37",
    "fieldtype": "Column Break"
   },
   {
@@ -195,7 +196,7 @@
    "options": "currency"
   },
   {
-   "fieldname": "sb_45",
+   "fieldname": "sb_39",
    "fieldtype": "Section Break",
    "label": "Usage (from Site Diaries)"
   },
@@ -221,7 +222,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_47",
+   "fieldname": "cb_38",
    "fieldtype": "Column Break"
   },
   {
@@ -247,7 +248,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_48",
+   "fieldname": "cb_39",
    "fieldtype": "Column Break"
   },
   {
@@ -273,7 +274,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_46",
+   "fieldname": "sb_40",
    "fieldtype": "Section Break",
    "label": "Billing History"
   },
@@ -297,7 +298,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Site Management",
  "name": "Construct Plant Hire",

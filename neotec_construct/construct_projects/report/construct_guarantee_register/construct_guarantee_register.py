@@ -15,7 +15,7 @@ def execute(filters=None):
 	                      "margin_amount", "annual_commission"], order_by="expiry_date asc")
 	cols = [
 		{"fieldname": "name", "label": _("Guarantee"), "fieldtype": "Link", "options": "Construct Guarantee", "width": 130},
-		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Construct Project", "width": 130},
+		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Project", "width": 130},
 		{"fieldname": "guarantee_type", "label": _("Type"), "fieldtype": "Data", "width": 170},
 		{"fieldname": "direction", "label": _("Direction"), "fieldtype": "Data", "width": 150},
 		{"fieldname": "bank", "label": _("Bank"), "fieldtype": "Data", "width": 130},

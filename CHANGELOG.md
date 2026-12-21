@@ -1,5 +1,68 @@
 # Changelog
 
+## 2.2.0 — 2026-12-21
+
+### ZATCA-compatible accounting
+- **Advance Tax Invoice** (Project button) with VAT on the advance; each valuation recovers it with a **credit note**
+  against that invoice and an automatic set-off entry. Replaces the negative "Deduct on Invoice" line (migrated).
+- **Delay damages** as a journal entry (outside VAT) or a **credit note** against the valuation invoice.
+- **Backcharges** as a journal entry or a **tax invoice to the subcontractor** (Customer linked by Party Link),
+  set off against their purchase invoice.
+- **Retention VAT timing**: On Invoice (default) or On Release (invoice net of retention, retention tax invoice at
+  release), set in Construct Settings and overridable per project until the first valuation.
+- Subcontractor advance invoices and debit-note recovery; retention release invoices for both sides.
+- **Reverse with Credit Note** on a valuation: no cancelling of cleared invoices; debit notes reinstate recovered advance.
+- No negative lines on any standard tax invoice; credit/debit notes always reference the original invoice and carry
+  a reason in the field your ZATCA app reads (auto-detected, overridable).
+- **ZATCA readiness check** (company/client VAT numbers, national address, VAT template) on Settings and Project;
+  optional strict mode blocks the invoice, otherwise it stays a draft with warnings.
+- Safe auto-submit: if the ZATCA app rejects an invoice it stays a draft and the valuation still certifies.
+- Invoices tagged with a **Construction Purpose** (Works Valuation, Advance, Advance Recovery, Delay Damages,
+  Retention Release, Backcharge, Reversal).
+- New report **Advance and Retention Ledger** with GL difference column.
+- Demo data uses the advance tax invoice flow and gives demo clients a national address.
+
+## 2.1.1 — 2026-12-21
+
+### Fixed
+- "DocType Construct Project not found" on the Neotec Construct workspace after upgrading to 2.x. The workspace,
+  number cards and reports kept their 1.x copies because their JSON timestamps had not changed, so Frappe skipped
+  re-importing them. All shipped JSON now carries a new timestamp.
+- New patch `v2_1.repair_stale_references`: force re-imports the app's workspace, number cards, reports, pages and
+  print formats; deletes number cards and charts built on the removed DocType; repoints private workspace copies,
+  shortcuts, custom reports and saved filters to the standard Project.
+- `verify_tree.py` now fails a release whose JSON timestamps are older than the CHANGELOG date
+  (`python verify_tree.py --bump` stamps them).
+
+## 2.1.0 — 2026-12-21
+
+### Added
+- **Construct Demo Manager** role: the only role that can load or remove demo data (System Manager alone no longer can).
+- **Construct Demo Record** log: every record the demo creates is logged; removal deletes exactly those records.
+- Remove Demo Data now also removes the demo masters (option to keep them); masters already used by live data are
+  never force-deleted and are reported as kept.
+- **Lock for Go-Live** (Construct Settings → Demo Data): removes demo data, strips and disables the demo role and
+  permanently locks the demo tools; confirmation by typing GO LIVE; recorded on the settings timeline.
+- Demo tools hidden everywhere once locked or for users without the role; red banner on demo projects.
+- Emergency unlock for the server administrator only: `bench execute neotec_construct.demo.unlock_demo_tools`.
+
+## 2.0.0 — 2026-12-21
+
+### Changed (breaking)
+- The separate **Construct Project** DocType is gone. Construction projects are now the **standard ERPNext Project**
+  with a *Construction Contract* tick; their data lives in `nc_` custom fields on a new **Construction** tab.
+  Commencement, contract completion, % complete, client, company, cost center and status use the standard fields.
+- Every Construct DocType links to `Project` (filtered to construction projects); no second linked project is created.
+- Project controller logic moved to `project_hooks.py` (Project doc_events); stage, refresh, cockpit and process map
+  buttons appear on the Project form.
+- Project, Customer and Supplier dashboards list the construction documents.
+- Construct Manager can create and edit Projects; Quantity Surveyor can edit them.
+
+### Added
+- Migration patch for v1.x sites: copies every old project onto its ERPNext Project, repoints all links, team and
+  milestone rows, comments, attachments and notifications, then removes the old DocType.
+- `verify_tree.py` checks every project key used in code, JS, JSON and print formats against the Project field list.
+
 ## 1.1.0 — 2026-12-15
 
 ### Added

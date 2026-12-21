@@ -1,7 +1,7 @@
 {
  "actions": [],
  "allow_rename": 0,
- "creation": "2026-12-15 08:00:00.000000",
+ "creation": "2026-12-21 06:45:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,26 +9,27 @@
   "project",
   "supplier",
   "title",
-  "cb_74",
+  "cb_65",
   "start_date",
   "end_date",
   "status",
   "currency",
-  "sb_62",
+  "sb_56",
   "scope",
-  "sb_63",
+  "sb_57",
   "lines",
   "contract_value",
-  "sb_64",
+  "advance_invoice",
+  "sb_58",
   "retention_pct",
   "retention_cap_pct",
   "payment_days",
-  "cb_75",
+  "cb_66",
   "advance_amount",
   "advance_rate_pct",
   "advance_start_pct",
   "advance_full_by_pct",
-  "sb_65",
+  "sb_59",
   "valued_to_date",
   "pct_valued",
   "amended_from"
@@ -47,10 +48,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "supplier",
@@ -69,7 +71,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_74",
+   "fieldname": "cb_65",
    "fieldtype": "Column Break"
   },
   {
@@ -98,11 +100,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "read_only": 1
   },
   {
-   "fieldname": "sb_62",
+   "fieldname": "sb_56",
    "fieldtype": "Section Break",
    "label": "Scope"
   },
@@ -112,7 +114,7 @@
    "label": "Scope of Work"
   },
   {
-   "fieldname": "sb_63",
+   "fieldname": "sb_57",
    "fieldtype": "Section Break",
    "label": "Priced Items"
   },
@@ -133,7 +135,16 @@
    "bold": 1
   },
   {
-   "fieldname": "sb_64",
+   "fieldname": "advance_invoice",
+   "fieldtype": "Link",
+   "label": "Advance Invoice (from Subcontractor)",
+   "options": "Purchase Invoice",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sb_58",
    "fieldtype": "Section Break",
    "label": "Terms"
   },
@@ -156,7 +167,7 @@
    "default": "60"
   },
   {
-   "fieldname": "cb_75",
+   "fieldname": "cb_66",
    "fieldtype": "Column Break"
   },
   {
@@ -181,7 +192,7 @@
    "label": "Fully Recovered by %"
   },
   {
-   "fieldname": "sb_65",
+   "fieldname": "sb_59",
    "fieldtype": "Section Break",
    "label": "Progress"
   },
@@ -213,7 +224,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-15 08:00:00.000000",
+ "modified": "2026-12-21 09:45:53.000000",
  "modified_by": "Administrator",
  "module": "Commercial",
  "name": "Construct Subcontract",
