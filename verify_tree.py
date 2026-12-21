@@ -296,6 +296,33 @@ dups = {k for k in keys if keys.count(k) > 1}
 if dups:
 	err(f"translations: duplicate keys {dups}")
 
+# ----------------------------------------------------------------- SQL aliases vs MariaDB reserved words
+MARIADB_RESERVED = set("""accessible add all alter analyze and as asc asensitive before between bigint binary blob both by call
+cascade case change char character check collate column condition constraint continue convert create cross current_date
+current_role current_time current_timestamp current_user cursor database databases day_hour day_microsecond day_minute
+day_second dec decimal declare default delayed delete delete_domain_id desc describe deterministic distinct distinctrow div
+do_domain_ids double drop dual each else elseif enclosed escaped except exists exit explain false fetch float float4 float8
+for force foreign from fulltext general grant group having high_priority hour_microsecond hour_minute hour_second if
+ignore ignore_domain_ids ignore_server_ids in index infile inner inout insensitive insert int int1 int2 int3 int4 int8
+integer intersect interval into is iterate join key keys kill leading leave left like limit linear lines load localtime
+localtimestamp lock long longblob longtext loop low_priority master_heartbeat_period master_ssl_verify_server_cert match
+maxvalue mediumblob mediumint mediumtext middleint minute_microsecond minute_second mod modifies natural not
+no_write_to_binlog null numeric offset on optimize option optionally or order out outer outfile over page_checksum
+parse_vcol_expr partition position precision primary procedure purge range read reads read_write real recursive ref_system_id
+references regexp release rename repeat replace require resignal restrict return returning revoke right rlike rows row_number
+schema schemas second_microsecond select sensitive separator set show signal slow smallint spatial specific sql
+sql_big_result sql_calc_found_rows sqlexception sqlstate sqlwarning sql_small_result ssl starting stats_auto_recalc
+stats_persistent stats_sample_pages straight_join table terminated then tinyblob tinyint tinytext to trailing trigger true
+undo union unique unlock unsigned update usage use using utc_date utc_time utc_timestamp values varbinary varchar
+varcharacter varying when where while window with write xor year_month zerofill""".split())
+for py in APP.rglob("*.py"):
+	src = py.read_text()
+	for block in re.findall(r'(?:"""|\")\s*(select .*?)(?:"""|\")', src, flags=re.S | re.I):
+		for alias in re.findall(r"\)\s+(?:as\s+)?([a-z_]+)\s*(?:,|\n|\s+from\b)", block, flags=re.I) + \
+				re.findall(r"\bas\s+([a-z_]+)\b", block, flags=re.I):
+			if alias.lower() in MARIADB_RESERVED:
+				err(f"{py.relative_to(ROOT)}: SQL alias '{alias}' is a MariaDB reserved word")
+
 # ----------------------------------------------------------------- release timestamps
 # Frappe re-imports workspaces, number cards, reports, pages and print formats only when "modified" changes.
 # Every release must therefore carry JSON timestamps no older than its CHANGELOG date.

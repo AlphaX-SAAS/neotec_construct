@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 — 2026-12-21
+
+### Fixed
+- Opening a Construct BOQ failed with "You have an error in your SQL syntax ... near 'lines'": the section summary used
+  `lines` as a column alias, which is a reserved word in MariaDB. Renamed to `line_count`.
+- `verify_tree.py` now rejects any SQL column alias that is a MariaDB reserved word.
+
 ## 2.2.0 — 2026-12-21
 
 ### ZATCA-compatible accounting
