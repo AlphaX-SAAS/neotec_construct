@@ -2,6 +2,6 @@
 
 frappe.query_reports["Construct Plant Utilisation"] = {
 	filters: [
-		{fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Construct Project"},
+		{fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Project", get_query: () => ({ filters: { nc_is_construction: 1 } })},
 	],
 };

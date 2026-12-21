@@ -51,7 +51,18 @@
   "test_ai",
   "sb_7",
   "report_logo",
-  "footer_text"
+  "footer_text",
+  "sb_8",
+  "demo_help",
+  "demo_loaded_on",
+  "demo_record_count",
+  "cb_demo",
+  "demo_locked",
+  "go_live_on",
+  "locked_by",
+  "load_demo",
+  "remove_demo",
+  "lock_go_live"
  ],
  "fields": [
   {
@@ -328,6 +339,82 @@
    "fieldname": "footer_text",
    "fieldtype": "Small Text",
    "label": "Print Footer"
+  },
+  {
+   "fieldname": "sb_8",
+   "fieldtype": "Section Break",
+   "label": "Demo Data (pre-sales only)",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "demo_help",
+   "fieldtype": "HTML",
+   "label": "Demo Help",
+   "options": "<div class='text-muted small'>Demo data shows the full cycle to a prospective customer. Only users with the <b>Construct Demo Manager</b> role see these tools. Click <b>Lock for Go-Live</b> before the customer starts live work: it removes the demo data, disables the role and cannot be undone from the screen.</div>"
+  },
+  {
+   "fieldname": "demo_loaded_on",
+   "fieldtype": "Datetime",
+   "label": "Demo Data Loaded On",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "demo_record_count",
+   "fieldtype": "Int",
+   "label": "Demo Records on Site",
+   "read_only": 1,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "cb_demo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "demo_locked",
+   "fieldtype": "Check",
+   "label": "Locked for Go-Live",
+   "read_only": 1,
+   "permlevel": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "go_live_on",
+   "fieldtype": "Datetime",
+   "label": "Locked On",
+   "read_only": 1,
+   "permlevel": 1,
+   "depends_on": "demo_locked"
+  },
+  {
+   "fieldname": "locked_by",
+   "fieldtype": "Link",
+   "label": "Locked By",
+   "options": "User",
+   "read_only": 1,
+   "permlevel": 1,
+   "depends_on": "demo_locked"
+  },
+  {
+   "fieldname": "load_demo",
+   "fieldtype": "Button",
+   "label": "Load Demo Data",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked"
+  },
+  {
+   "fieldname": "remove_demo",
+   "fieldtype": "Button",
+   "label": "Remove Demo Data",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked && doc.demo_record_count"
+  },
+  {
+   "fieldname": "lock_go_live",
+   "fieldtype": "Button",
+   "label": "Lock for Go-Live",
+   "permlevel": 1,
+   "depends_on": "eval:!doc.demo_locked"
   }
  ],
  "links": [],
@@ -370,6 +457,28 @@
    "read": 1,
    "report": 1,
    "print": 1
+  },
+  {
+   "role": "Construct Demo Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Construct Demo Manager",
+   "permlevel": 1,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1
+  },
+  {
+   "role": "Construct Manager",
+   "permlevel": 1,
+   "read": 1
   }
  ],
  "sort_field": "modified",

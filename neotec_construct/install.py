@@ -6,6 +6,8 @@ import frappe
 from frappe import _
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
+from neotec_construct import project_fields as pf
+
 ROLES = ("Construct Manager", "Quantity Surveyor", "Site Engineer", "HSE Officer", "QA/QC Engineer")
 
 READ_MASTERS = ("Customer", "Supplier", "Item", "UOM", "Project", "Company", "Cost Center", "Account", "Currency",
@@ -64,8 +66,7 @@ def custom_fields():
 		{"fieldname": "construct_source_name", "label": "Construct Source", "fieldtype": "Dynamic Link",
 		 "options": "construct_source_doctype", "insert_after": "construct_source_doctype", "read_only": 1, "no_copy": 1},
 	]
-	fields["Project"] = [{"fieldname": "construct_project", "label": "Construct Project", "fieldtype": "Link",
-	                      "options": "Construct Project", "insert_after": "project_name", "read_only": 1, "no_copy": 1}]
+	fields["Project"] = pf.custom_field_defs()
 	return fields
 
 
@@ -94,10 +95,20 @@ def after_migrate():
 	frappe.db.commit()
 
 
+DEMO_ROLE = "Construct Demo Manager"
+
+
 def ensure_roles():
 	for role in ROLES:
 		if not frappe.db.exists("Role", role):
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)
+	# pre-sales role: assigned to nobody by default; stays disabled once the site is locked for go-live
+	locked = frappe.db.get_single_value("Construct Settings", "demo_locked") if frappe.db.table_exists("Singles") else 0
+	if not frappe.db.exists("Role", DEMO_ROLE):
+		frappe.get_doc({"doctype": "Role", "role_name": DEMO_ROLE, "desk_access": 1, "disabled": 1 if locked else 0}).insert(
+			ignore_permissions=True)
+	elif locked:
+		frappe.db.set_value("Role", DEMO_ROLE, "disabled", 1)
 
 
 def grant_master_read():
@@ -112,6 +123,25 @@ def grant_master_read():
 					add_permission(dt, role, 0)
 				except Exception:
 					frappe.log_error(title=f"Neotec Construct: read permission on {dt} for {role}")
+	grant_project_rights()
+
+
+# roles that create and run construction projects on the standard Project
+PROJECT_RIGHTS = {"Construct Manager": ("write", "create"), "Quantity Surveyor": ("write",)}
+
+
+def grant_project_rights():
+	from frappe.permissions import update_permission_property
+	for role, rights in PROJECT_RIGHTS.items():
+		perm = frappe.db.get_value("Custom DocPerm", {"parent": "Project", "role": role, "permlevel": 0}, "name")
+		if not perm:
+			continue
+		for right in rights:
+			if not frappe.db.get_value("Custom DocPerm", perm, right):
+				try:
+					update_permission_property("Project", role, 0, right, 1)
+				except Exception:
+					frappe.log_error(title=f"Neotec Construct: {right} on Project for {role}")
 
 
 def seed_trades():

@@ -9,22 +9,22 @@
   "project",
   "title",
   "cause",
-  "cb_34",
+  "cb_23",
   "event_start",
   "event_end",
   "notice_date",
   "late_notice",
-  "cb_35",
+  "cb_24",
   "status",
   "critical_path",
-  "sb_33",
+  "sb_25",
   "days_claimed",
   "days_granted",
-  "cb_36",
+  "cb_25",
   "cost_claimed",
   "cost_granted",
   "currency",
-  "sb_34",
+  "sb_26",
   "description",
   "amended_from"
  ],
@@ -42,10 +42,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "title",
@@ -63,7 +64,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_34",
+   "fieldname": "cb_23",
    "fieldtype": "Column Break"
   },
   {
@@ -89,7 +90,7 @@
    "read_only": 1
   },
   {
-   "fieldname": "cb_35",
+   "fieldname": "cb_24",
    "fieldtype": "Column Break"
   },
   {
@@ -107,7 +108,7 @@
    "label": "On Critical Path"
   },
   {
-   "fieldname": "sb_33",
+   "fieldname": "sb_25",
    "fieldtype": "Section Break",
    "label": "Entitlement"
   },
@@ -122,7 +123,7 @@
    "label": "Days Granted"
   },
   {
-   "fieldname": "cb_36",
+   "fieldname": "cb_25",
    "fieldtype": "Column Break"
   },
   {
@@ -142,11 +143,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "hidden": 1
   },
   {
-   "fieldname": "sb_34",
+   "fieldname": "sb_26",
    "fieldtype": "Section Break",
    "label": "Details"
   },

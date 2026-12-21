@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.1.0 — 2026-12-21
+
+### Added
+- **Construct Demo Manager** role: the only role that can load or remove demo data (System Manager alone no longer can).
+- **Construct Demo Record** log: every record the demo creates is logged; removal deletes exactly those records.
+- Remove Demo Data now also removes the demo masters (option to keep them); masters already used by live data are
+  never force-deleted and are reported as kept.
+- **Lock for Go-Live** (Construct Settings → Demo Data): removes demo data, strips and disables the demo role and
+  permanently locks the demo tools; confirmation by typing GO LIVE; recorded on the settings timeline.
+- Demo tools hidden everywhere once locked or for users without the role; red banner on demo projects.
+- Emergency unlock for the server administrator only: `bench execute neotec_construct.demo.unlock_demo_tools`.
+
+## 2.0.0 — 2026-12-21
+
+### Changed (breaking)
+- The separate **Construct Project** DocType is gone. Construction projects are now the **standard ERPNext Project**
+  with a *Construction Contract* tick; their data lives in `nc_` custom fields on a new **Construction** tab.
+  Commencement, contract completion, % complete, client, company, cost center and status use the standard fields.
+- Every Construct DocType links to `Project` (filtered to construction projects); no second linked project is created.
+- Project controller logic moved to `project_hooks.py` (Project doc_events); stage, refresh, cockpit and process map
+  buttons appear on the Project form.
+- Project, Customer and Supplier dashboards list the construction documents.
+- Construct Manager can create and edit Projects; Quantity Surveyor can edit them.
+
+### Added
+- Migration patch for v1.x sites: copies every old project onto its ERPNext Project, repoints all links, team and
+  milestone rows, comments, attachments and notifications, then removes the old DocType.
+- `verify_tree.py` checks every project key used in code, JS, JSON and print formats against the Project field list.
+
 ## 1.1.0 — 2026-12-15
 
 ### Added

@@ -28,7 +28,7 @@ class ConstructSiteDiary(Document):
 		common.ensure_editable_project(self.project)
 		if getdate(self.diary_date) > getdate(nowdate()):
 			frappe.throw(_("A site diary cannot be written for a future date."))
-		start = frappe.db.get_value("Construct Project", self.project, "start_date")
+		start = common.project_value(self.project, "start_date")
 		if start and getdate(self.diary_date) < getdate(start):
 			frappe.msgprint(_("This date is before the project's commencement date."), indicator="orange")
 		if frappe.db.exists("Construct Site Diary", {"project": self.project, "diary_date": self.diary_date,

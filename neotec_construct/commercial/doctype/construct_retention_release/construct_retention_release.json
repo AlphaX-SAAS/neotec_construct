@@ -9,17 +9,17 @@
   "project",
   "company",
   "side",
-  "cb_80",
+  "cb_69",
   "customer",
   "supplier",
   "release_stage",
-  "cb_81",
+  "cb_70",
   "posting_date",
   "currency",
-  "sb_69",
+  "sb_61",
   "balance_held",
   "release_pct",
-  "cb_82",
+  "cb_71",
   "release_amount",
   "journal_entry",
   "remarks",
@@ -39,10 +39,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "company",
@@ -62,7 +63,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_80",
+   "fieldname": "cb_69",
    "fieldtype": "Column Break"
   },
   {
@@ -90,7 +91,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "cb_81",
+   "fieldname": "cb_70",
    "fieldtype": "Column Break"
   },
   {
@@ -105,11 +106,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "read_only": 1
   },
   {
-   "fieldname": "sb_69",
+   "fieldname": "sb_61",
    "fieldtype": "Section Break",
    "label": "Amounts"
   },
@@ -128,7 +129,7 @@
    "default": "50"
   },
   {
-   "fieldname": "cb_82",
+   "fieldname": "cb_71",
    "fieldtype": "Column Break"
   },
   {

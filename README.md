@@ -10,7 +10,7 @@ BOQ & rate build-ups · Variations & EOT · Bank guarantees · Site diaries with
 RFIs, submittals, NCRs, snags & HSE · Client & subcontract valuations with retention, advance recovery, delay damages & VAT ·
 Earned value, S-curves, cash-flow forecast · Project health score · Neotec AI narratives · Client portal
 
-![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-1.1.0-0f2a44)
+![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF) ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-2F9E44) ![Version](https://img.shields.io/badge/version-2.1.0-0f2a44)
 
 Neotec · support@neotec.ai
 
@@ -22,7 +22,7 @@ Neotec · support@neotec.ai
 
 | Area | Highlights |
 |---|---|
-| **Projects & contracts** | Contract templates (FIDIC Red 2017, KSA public works, private lump sum), stage control Tendering → Mobilising → Execution → Substantial Completion → Defects Period → Closed, automatic ERPNext Project + Cost Center + draft BOQ, team & milestones |
+| **Projects & contracts** | Contract templates (FIDIC Red 2017, KSA public works, private lump sum), runs on the **standard ERPNext Project** (tick *Construction Contract*), stage control Tendering → Mobilising → Execution → Substantial Completion → Defects Period → Closed, automatic Cost Center + draft BOQ, team & milestones |
 | **BOQ** | Sections by discipline, natural item numbering (A.2 < A.10), paste from Excel, approval lock, rate build-up per line (material / labour / plant / subcontract / overhead with wastage), suggested sell rate, Material Requests from build-up materials |
 | **Variations & time** | New lines or quantity changes, value / cost / margin impact, time extension, raised from RFIs; Delay Events with cause, 28-day notice check, days & cost granted → revised completion |
 | **Guarantees** | Bid, performance, advance-payment, retention and warranty bonds; expiry alerts (30/14/7/3/1 days), extension log, bank commission, advance guarantee "reducible to" figure |
@@ -44,20 +44,44 @@ to retention release, with decisions (BOQ approved? change or delay? engineer ce
 Each step opens or creates the right document, and NC codes show the rule the server enforces. Choose a project to see
 which steps are done, where the project is now, and live counts for each step.
 
-## Demo data
+## Demo data (pre-sales only)
 
-Construct Settings → **Demo → Load Demo Data** (System Manager), or
-`bench --site <site> execute neotec_construct.demo.load_demo_data`. It creates masters (UOMs, items, customers,
-subcontractors, accounts, 15% VAT templates) and two projects: `DEMO-NKV` in execution with five months of history and
-`DEMO-RBG` at tender stage. **Remove Demo Data** cancels and deletes the demo projects and their transactions and keeps
-the masters. Needs a company with default receivable, payable and bank/cash accounts.
+Demo data is for showing the product to a prospective customer, and it is locked behind its own role.
+
+| Control | What it does |
+|---|---|
+| **Construct Demo Manager** role | The only role that sees and runs the demo tools (Construct Settings → *Demo Data*, Process Map menu). System Manager alone cannot. Assigned to nobody on install: give it to your pre-sales user. |
+| **Load Demo Data** | Masters (UOMs, item groups, 12 bilingual materials, customers with VAT numbers, subcontractors, plant supplier, revenue/cost/VAT accounts, 15% VAT templates, labour rates) and two projects: `DEMO-NKV` in execution with five months of history, `DEMO-RBG` at tender stage. Demo projects show a red *Demonstration data* banner. |
+| **Construct Demo Record** | Log of every record the demo created, so removal takes away exactly what the demo added and nothing else. |
+| **Remove Demo Data** | Cancels and deletes the demo projects and everything posted for them, then the demo masters (optionally kept). A master the customer has started using is never force-deleted; it is listed as kept with the reason. |
+| **Lock for Go-Live** | Removes the demo data (optional), takes the role away from every user, disables it and locks the tools. The lock cannot be undone from the screen; type *GO LIVE* to confirm. |
+
+Emergency unlock (server administrator only): `bench --site <site> execute neotec_construct.demo.unlock_demo_tools`.
+The company needs default receivable, payable and bank/cash accounts before loading.
+
+## One project record: the standard ERPNext Project
+
+There is no separate construction project DocType. A construction job is an ordinary ERPNext **Project** with
+**Construction Contract** ticked; everything Neotec Construct needs sits on a **Construction** tab of the Project
+form as custom fields prefixed `nc_`, and every Construct document links to `Project` directly.
+
+| On the Project | Field |
+|---|---|
+| Title, client, company, cost center | standard `project_name`, `customer`, `company`, `cost_center` |
+| Commencement / contract completion | standard `expected_start_date` / `expected_end_date` |
+| Physical progress | standard `percent_complete` (method set to Manual) |
+| Status | standard `status`, kept in step with the construction stage |
+| Everything else (stage, contract template, values, retention, advance, delay damages, site, health, team, milestones, BOQ) | `nc_*` custom fields, listed in `neotec_construct/project_fields.py` |
+
+Projects without the tick behave exactly as plain ERPNext projects. Upgrading from v1.x moves existing records
+automatically (patch `v2_0.move_to_standard_project`).
 
 ## Modules and DocTypes (33)
 
 | Module | DocTypes |
 |---|---|
-| Construct Setup | Construct Settings · Construct Labour Trade · Construct Contract Template |
-| Construct Projects | Construct Project (+ Member, Milestone) · Construct BOQ (+ Section) · Construct BOQ Line (+ Rate Buildup) · Construct Variation (+ Line) · Construct Guarantee · Construct Delay Event |
+| Construct Setup | Construct Settings · Construct Labour Trade · Construct Contract Template · Construct Demo Record |
+| Construct Projects | Project Member and Project Milestone (child tables on the standard Project) · Construct BOQ (+ Section) · Construct BOQ Line (+ Rate Buildup) · Construct Variation (+ Line) · Construct Guarantee · Construct Delay Event |
 | Site Management | Construct Site Diary (+ Labour, Plant, Progress, Photo) · Construct Plant Hire (+ Billing) |
 | Quality HSE | Construct HSE Observation · Construct RFI · Construct Submittal · Construct NCR · Construct Snag |
 | Commercial | Construct Valuation (+ Line) · Construct Subcontract (+ Line) · Construct Sub Valuation (+ Line) · Construct Retention Release |
@@ -92,7 +116,7 @@ it also creates the retention, advance, delay-damages and backcharge accounts an
 
 ## How a project runs
 
-1. Create a **Construct Project** with a contract template → ERPNext Project, Cost Center and draft BOQ are created.
+1. Create a standard **Project**, tick **Construction Contract**, set client, Expected Start / End and a contract template → Cost Center and draft BOQ are created.
 2. Build the **BOQ** (paste from Excel), add rate build-ups, **Approve** → quantities and rates are frozen.
 3. Move to **Execution**. Site engineers submit **Site Diaries** daily; quantities done update BOQ progress.
 4. Tag purchases, stock issues and journals to **BOQ lines**; hire plant through **Plant Hire**; let packages as **Subcontracts**.
@@ -124,6 +148,7 @@ Retention accounts are Receivable / Payable types, so balances are tracked per c
 | Site Engineer | Site diaries, RFIs, NCRs, snags, delay events — only on projects where they are in the team |
 | HSE Officer | HSE observations; team projects only |
 | QA/QC Engineer | RFIs, submittals, NCRs, snags; team projects only |
+| Construct Demo Manager | Load and remove demo data, lock for go-live. Pre-sales only; disabled by the go-live lock |
 
 ## Reports
 

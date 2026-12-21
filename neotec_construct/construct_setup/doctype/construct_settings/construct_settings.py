@@ -11,6 +11,9 @@ ACCOUNT_FIELDS = ("retention_receivable_account", "retention_payable_account", "
 
 class ConstructSettings(Document):
 	def validate(self):
+		before = self.get_doc_before_save()
+		if before and before.demo_locked and not self.demo_locked:
+			frappe.throw(_("The go-live lock cannot be removed here. Ask the server administrator."), frappe.PermissionError)
 		if self.company:
 			for f in ACCOUNT_FIELDS:
 				acc = self.get(f)

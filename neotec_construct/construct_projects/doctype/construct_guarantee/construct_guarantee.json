@@ -10,25 +10,25 @@
   "guarantee_type",
   "direction",
   "subcontract",
-  "cb_31",
+  "cb_20",
   "bank",
   "guarantee_no",
   "amount",
   "currency",
-  "cb_32",
+  "cb_21",
   "issue_date",
   "expiry_date",
   "claim_expiry_date",
   "status",
-  "sb_31",
+  "sb_23",
   "margin_amount",
   "commission_pct",
   "annual_commission",
-  "cb_33",
+  "cb_22",
   "reducible_to",
   "days_to_expiry",
   "released_on",
-  "sb_32",
+  "sb_24",
   "history",
   "remarks"
  ],
@@ -46,10 +46,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "guarantee_type",
@@ -76,7 +77,7 @@
    "depends_on": "eval:doc.direction=='Received from Subcontractor'"
   },
   {
-   "fieldname": "cb_31",
+   "fieldname": "cb_20",
    "fieldtype": "Column Break"
   },
   {
@@ -107,7 +108,7 @@
    "options": "Currency"
   },
   {
-   "fieldname": "cb_32",
+   "fieldname": "cb_21",
    "fieldtype": "Column Break"
   },
   {
@@ -138,7 +139,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_31",
+   "fieldname": "sb_23",
    "fieldtype": "Section Break",
    "label": "Costs & Tracking"
   },
@@ -162,7 +163,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_33",
+   "fieldname": "cb_22",
    "fieldtype": "Column Break"
   },
   {
@@ -186,7 +187,7 @@
    "label": "Released On"
   },
   {
-   "fieldname": "sb_32",
+   "fieldname": "sb_24",
    "fieldtype": "Section Break",
    "label": "History"
   },

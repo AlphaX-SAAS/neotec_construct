@@ -9,26 +9,26 @@
   "project",
   "supplier",
   "title",
-  "cb_74",
+  "cb_63",
   "start_date",
   "end_date",
   "status",
   "currency",
-  "sb_62",
+  "sb_54",
   "scope",
-  "sb_63",
+  "sb_55",
   "lines",
   "contract_value",
-  "sb_64",
+  "sb_56",
   "retention_pct",
   "retention_cap_pct",
   "payment_days",
-  "cb_75",
+  "cb_64",
   "advance_amount",
   "advance_rate_pct",
   "advance_start_pct",
   "advance_full_by_pct",
-  "sb_65",
+  "sb_57",
   "valued_to_date",
   "pct_valued",
   "amended_from"
@@ -47,10 +47,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "supplier",
@@ -69,7 +70,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_74",
+   "fieldname": "cb_63",
    "fieldtype": "Column Break"
   },
   {
@@ -98,11 +99,11 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "project.currency",
+   "fetch_from": "project.nc_currency",
    "read_only": 1
   },
   {
-   "fieldname": "sb_62",
+   "fieldname": "sb_54",
    "fieldtype": "Section Break",
    "label": "Scope"
   },
@@ -112,7 +113,7 @@
    "label": "Scope of Work"
   },
   {
-   "fieldname": "sb_63",
+   "fieldname": "sb_55",
    "fieldtype": "Section Break",
    "label": "Priced Items"
   },
@@ -133,7 +134,7 @@
    "bold": 1
   },
   {
-   "fieldname": "sb_64",
+   "fieldname": "sb_56",
    "fieldtype": "Section Break",
    "label": "Terms"
   },
@@ -156,7 +157,7 @@
    "default": "60"
   },
   {
-   "fieldname": "cb_75",
+   "fieldname": "cb_64",
    "fieldtype": "Column Break"
   },
   {
@@ -181,7 +182,7 @@
    "label": "Fully Recovered by %"
   },
   {
-   "fieldname": "sb_65",
+   "fieldname": "sb_57",
    "fieldtype": "Section Break",
    "label": "Progress"
   },

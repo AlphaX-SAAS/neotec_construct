@@ -5,11 +5,11 @@ from __future__ import annotations
 import frappe
 from frappe.utils import flt
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 
 
 def boq_sections(project: str):
-	boq = frappe.db.get_value("Construct Project", project, "boq")
+	boq = common.project_value(project, "boq")
 	if not boq:
 		return {}
 	return {s.section_code: s for s in frappe.get_all("Construct BOQ Section", filters={"parent": boq, "parenttype": "Construct BOQ"},
@@ -26,9 +26,9 @@ def company_block(company: str):
 
 
 def project_block(project: str):
-	return frappe.db.get_value("Construct Project", project, ["project_title", "project_title_ar", "project_code", "customer",
+	return common.project_row(project, ["project_title", "project_title_ar", "project_code", "customer",
 	                                                          "consultant", "contract_ref", "currency", "revised_value",
-	                                                          "original_value", "approved_variations", "city"], as_dict=True)
+	                                                          "original_value", "approved_variations", "city"])
 
 
 def amount_in_words_ar(amount, currency="SAR"):

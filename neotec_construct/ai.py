@@ -104,7 +104,7 @@ def fallback_diary(f: dict) -> str:
 
 # --------------------------------------------------------------------------- weekly project narrative
 def project_facts(project: str) -> dict:
-	p = frappe.get_doc("Construct Project", project)
+	p = common.project_row(project)
 	since = add_days(nowdate(), -7)
 	diaries = frappe.db.sql("""select sum(total_headcount) heads, sum(man_hours) mh, sum(valued_progress) value, count(*) n,
 			sum(weather_lost_hours) lost, sum(incidents) inc
@@ -127,7 +127,7 @@ def project_facts(project: str) -> dict:
 
 @frappe.whitelist()
 def project_narrative(project: str) -> str:
-	frappe.has_permission("Construct Project", "read", project, throw=True)
+	frappe.has_permission("Project", "read", project, throw=True)
 	f = project_facts(project)
 	if enabled():
 		return complete("Write a weekly management narrative (progress, cost, programme, quality/HSE, top 3 actions). "

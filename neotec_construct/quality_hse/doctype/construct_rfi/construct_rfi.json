@@ -9,21 +9,21 @@
   "rfi_no",
   "subject",
   "discipline",
-  "cb_52",
+  "cb_41",
   "raised_to",
   "priority",
   "boq_line",
-  "cb_53",
+  "cb_42",
   "raised_by",
   "raised_on",
   "required_by",
   "status",
-  "sb_49",
+  "sb_41",
   "question",
-  "sb_50",
+  "sb_42",
   "response",
   "responded_on",
-  "cb_54",
+  "cb_43",
   "cost_impact",
   "time_impact",
   "variation",
@@ -35,10 +35,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "rfi_no",
@@ -62,7 +63,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_52",
+   "fieldname": "cb_41",
    "fieldtype": "Column Break"
   },
   {
@@ -87,7 +88,7 @@
    "options": "Construct BOQ Line"
   },
   {
-   "fieldname": "cb_53",
+   "fieldname": "cb_42",
    "fieldtype": "Column Break"
   },
   {
@@ -119,7 +120,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "sb_49",
+   "fieldname": "sb_41",
    "fieldtype": "Section Break",
    "label": "Question"
   },
@@ -130,7 +131,7 @@
    "reqd": 1
   },
   {
-   "fieldname": "sb_50",
+   "fieldname": "sb_42",
    "fieldtype": "Section Break",
    "label": "Response"
   },
@@ -145,7 +146,7 @@
    "label": "Responded On"
   },
   {
-   "fieldname": "cb_54",
+   "fieldname": "cb_43",
    "fieldtype": "Column Break"
   },
   {

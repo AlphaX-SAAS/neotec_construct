@@ -6,7 +6,7 @@ import frappe
 
 UNRESTRICTED = {"System Manager", "Construct Manager", "Quantity Surveyor", "Accounts Manager", "Accounts User", "Administrator"}
 SITE_ROLES = {"Site Engineer", "HSE Officer", "QA/QC Engineer"}
-PROJECT_FIELD = {"Construct Project": "name", "Construct BOQ": "project", "Construct Sub Valuation": "project"}
+PROJECT_FIELD = {"Project": "name", "Construct BOQ": "project", "Construct Sub Valuation": "project"}
 
 
 def _restricted(user: str) -> bool:
@@ -17,7 +17,7 @@ def _restricted(user: str) -> bool:
 
 
 def user_projects(user: str) -> list[str]:
-	return frappe.get_all("Construct Project Member", filters={"user": user, "parenttype": "Construct Project"},
+	return frappe.get_all("Construct Project Member", filters={"user": user, "parenttype": "Project", "parentfield": "nc_team"},
 	                      pluck="parent", distinct=True)
 
 
@@ -27,9 +27,9 @@ def query_conditions(user=None, doctype=None, **kwargs):
 		return ""
 	field = PROJECT_FIELD.get(doctype, "project")
 	projects = user_projects(user)
-	if not projects:
-		return "1=0"
-	values = ", ".join(frappe.db.escape(p) for p in projects)
+	values = ", ".join(frappe.db.escape(p) for p in projects) or "''"
+	if doctype == "Project":  # non-construction projects keep ERPNext's own rules
+		return f"(ifnull(`tabProject`.`nc_is_construction`, 0) = 0 or `tabProject`.`name` in ({values}))"
 	return f"`tab{doctype}`.`{field}` in ({values})"
 
 
@@ -37,7 +37,9 @@ def has_permission(doc, ptype=None, user=None, **kwargs):
 	user = user or frappe.session.user
 	if not _restricted(user):
 		return True
-	if doc.doctype == "Construct Project":
+	if doc.doctype == "Project":
+		if not doc.get("nc_is_construction"):
+			return True
 		project = doc.name
 	else:
 		project = doc.get("project")

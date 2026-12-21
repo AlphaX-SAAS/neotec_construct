@@ -110,12 +110,9 @@ class ConstructVariation(Document):
 		frappe.db.after_commit.add(lambda: project_variation_totals(self.project))
 
 	def _boq(self):
-		return frappe.db.get_value("Construct Project", self.project, "boq")
+		return common.project_value(self.project, "boq")
 
 	def _extend_time(self, days: int):
 		if not days:
 			return
-		p = frappe.get_doc("Construct Project", self.project)
-		p.extension_days = cint(p.extension_days) + days
-		p.flags.ignore_permissions = True
-		p.save()
+		common.extend_project_time(self.project, days)

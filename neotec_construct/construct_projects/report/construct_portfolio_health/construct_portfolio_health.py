@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 
 
 def execute(filters=None):
@@ -13,15 +13,15 @@ def execute(filters=None):
 	cond = {"stage": ("not in", ("Closed", "Cancelled"))}
 	if f.company:
 		cond["company"] = f.company
-	rows = frappe.get_all("Construct Project", filters=cond, fields=["name", "project_title", "customer", "stage", "health_score",
-	                      "health_band", "pct_complete", "pct_planned", "spi", "cpi", "revised_value", "budget_cost", "eac",
-	                      "valued_to_date", "pending_variations", "revised_completion_date", "currency", "health_drivers"],
-	                      order_by="health_score asc")
+	rows = common.construction_projects(cond, fields=(
+		"name", "project_title", "customer", "stage", "health_score", "health_band", "pct_complete", "pct_planned", "spi", "cpi",
+		"revised_value", "budget_cost", "eac", "valued_to_date", "pending_variations", "revised_completion_date", "currency",
+		"health_drivers"), order_by="nc_health_score asc")
 	for r in rows:
 		r.eac_variance = maths.r2(flt(r.budget_cost) - flt(r.eac))
 		r.forecast_margin_pct = round(maths.percent(flt(r.revised_value) - flt(r.eac), r.revised_value), 2) if flt(r.revised_value) else 0
 	cols = [
-		{"fieldname": "name", "label": _("Project"), "fieldtype": "Link", "options": "Construct Project", "width": 130},
+		{"fieldname": "name", "label": _("Project"), "fieldtype": "Link", "options": "Project", "width": 130},
 		{"fieldname": "project_title", "label": _("Title"), "fieldtype": "Data", "width": 180},
 		{"fieldname": "stage", "label": _("Stage"), "fieldtype": "Data", "width": 110},
 		{"fieldname": "health_score", "label": _("Health"), "fieldtype": "Float", "precision": 0, "width": 70},

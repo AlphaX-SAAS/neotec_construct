@@ -141,7 +141,7 @@ class ConstructValuation(Document):
 	def _update_project(self):
 		latest = self.previous() if self.docstatus == 2 else None
 		gross = flt(latest.gross_cum) if latest else (flt(self.gross_cum) if self.docstatus == 1 else 0)
-		frappe.db.set_value("Construct Project", self.project, "valued_to_date", gross, update_modified=False)
+		common.set_project(self.project, {"valued_to_date": gross})
 
 	# ------------------------------------------------------------------ form actions
 	@frappe.whitelist()

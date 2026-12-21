@@ -15,24 +15,24 @@ def execute(filters=None):
 	cond, params = "", {"accounts": tuple(a for a in (rec, pay) if a)}
 	if f.project:
 		cond = " and g.project = %(erp)s"
-		params["erp"] = frappe.db.get_value("Construct Project", f.project, "erp_project")
-	data = frappe.db.sql(f"""select g.project erp_project, g.account, g.party_type, g.party, sum(g.debit) debit, sum(g.credit) credit,
+		params["erp"] = f.project
+	data = frappe.db.sql(f"""select g.project project, g.account, g.party_type, g.party, sum(g.debit) debit, sum(g.credit) credit,
 			sum(g.debit - g.credit) balance, g.account_currency currency
 		from `tabGL Entry` g where g.is_cancelled = 0 and g.account in %(accounts)s {cond}
 		group by g.project, g.account, g.party_type, g.party having abs(sum(g.debit - g.credit)) > 0.005""", params, as_dict=True)
-	names = {r.erp_project for r in data if r.erp_project}
-	cp = {r.erp_project: r for r in frappe.get_all("Construct Project", filters={"erp_project": ("in", list(names) or [""])},
-	                                                 fields=["name", "project_title", "erp_project", "stage", "defects_end_date"])}
+	names = {r.project for r in data if r.project}
+	cp = {r.name: r for r in common.construction_projects({"name": ("in", list(names) or [""])},
+	                                                       fields=("name", "project_title", "stage", "defects_end_date"))}
 	rows = []
 	for r in data:
-		p = cp.get(r.erp_project) or frappe._dict()
+		p = cp.get(r.project) or frappe._dict()
 		side = _("Held by client") if r.account == rec else _("Held from subcontractor")
 		rows.append({"project": p.get("name"), "project_title": p.get("project_title"), "stage": p.get("stage"),
 		             "defects_end_date": p.get("defects_end_date"), "side": side, "party_type": r.party_type, "party": r.party,
 		             "booked": r.debit if r.account == rec else r.credit, "released": r.credit if r.account == rec else r.debit,
 		             "balance": abs(r.balance), "currency": r.currency})
 	cols = [
-		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Construct Project", "width": 140},
+		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Project", "width": 140},
 		{"fieldname": "project_title", "label": _("Title"), "fieldtype": "Data", "width": 180},
 		{"fieldname": "stage", "label": _("Stage"), "fieldtype": "Data", "width": 120},
 		{"fieldname": "side", "label": _("Retention"), "fieldtype": "Data", "width": 160},

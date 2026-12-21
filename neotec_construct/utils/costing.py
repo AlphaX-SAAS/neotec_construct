@@ -78,14 +78,14 @@ def refresh_lines(boq: str):
 		}, update_modified=False)
 
 
-def project_gl_cost(erp_project: str, upto=None) -> float:
-	if not erp_project:
+def project_gl_cost(project: str, upto=None) -> float:
+	if not project:
 		return 0.0
 	cond = " and g.posting_date <= %(upto)s" if upto else ""
 	return flt(frappe.db.sql(f"""select sum(g.debit - g.credit) from `tabGL Entry` g
 		join `tabAccount` a on a.name = g.account
 		where g.is_cancelled = 0 and a.root_type = 'Expense' and g.project = %(p)s {cond}""",
-	                         {"p": erp_project, "upto": upto})[0][0])
+	                         {"p": project, "upto": upto})[0][0])
 
 
 def planned_value(project, on=None) -> float:
@@ -130,13 +130,13 @@ def health_inputs(project) -> maths.HealthInputs:
 
 
 def refresh_project(name: str):
-	project = frappe.get_doc("Construct Project", name)
+	project = common.project_row(name)
 	if not project.boq:
 		return
 	refresh_lines(project.boq)
 	agg = frappe.db.sql("""select sum(budget_amount) bac, sum(earned_value) ev, sum(committed_cost) committed,
 			sum(actual_cost) tagged from `tabConstruct BOQ Line` where boq=%s""", project.boq, as_dict=True)[0]
-	gl = project_gl_cost(project.erp_project)
+	gl = project_gl_cost(project.name)
 	ac = max(gl, flt(agg.tagged))
 	pv = planned_value(project)
 	evm = maths.earned_value(agg.bac, pv, agg.ev, ac)
@@ -150,14 +150,12 @@ def refresh_project(name: str):
 	project.update(values)
 	h = maths.health_score(health_inputs(project))
 	values.update({"health_score": h["score"], "health_band": h["band"], "health_drivers": "\n".join(h["drivers"])})
-	frappe.db.set_value("Construct Project", name, values, update_modified=False)
-	if project.erp_project and frappe.db.exists("Project", project.erp_project):
-		frappe.db.set_value("Project", project.erp_project, "percent_complete", values["pct_complete"], update_modified=False)
+	common.set_project(name, values)  # pct_complete is the standard Project "% Completed"
 	return values
 
 
 def refresh_all_active():
-	for name in frappe.get_all("Construct Project", filters={"stage": ("in", ACTIVE_STAGES)}, pluck="name"):
+	for name in [p.name for p in common.construction_projects({"stage": ("in", ACTIVE_STAGES)})]:
 		try:
 			refresh_project(name)
 			frappe.db.commit()
@@ -166,14 +164,14 @@ def refresh_all_active():
 			frappe.log_error(title=f"Neotec Construct: refresh failed for {name}")
 
 
-def monthly_cost(erp_project: str) -> dict:
+def monthly_cost(project: str) -> dict:
 	"""Expense posted per month-end (for S-curves)."""
 	out = {}
-	if not erp_project:
+	if not project:
 		return out
 	for r in frappe.db.sql("""select last_day(g.posting_date) m, sum(g.debit - g.credit) v from `tabGL Entry` g
 		join `tabAccount` a on a.name = g.account
-		where g.is_cancelled = 0 and a.root_type = 'Expense' and g.project = %s group by m""", erp_project, as_dict=True):
+		where g.is_cancelled = 0 and a.root_type = 'Expense' and g.project = %s group by m""", project, as_dict=True):
 		out[getdate(r.m)] = flt(r.v)
 	return out
 

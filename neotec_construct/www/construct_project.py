@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 
+from neotec_construct.utils import common
 from neotec_construct.utils.portal import require_project
 
 no_cache = 1
@@ -11,14 +12,14 @@ def get_context(context):
 	if frappe.session.user == "Guest" or not name:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	require_project(name)
-	p = frappe.db.get_value("Construct Project", name, ["name", "project_title", "project_title_ar", "stage", "pct_complete",
+	p = common.project_row(name, ["name", "project_title", "project_title_ar", "stage", "pct_complete",
 	                        "pct_planned", "start_date", "revised_completion_date", "extension_days", "revised_value",
-	                        "valued_to_date", "currency", "city"], as_dict=True)
+	                        "valued_to_date", "currency", "city"])
 	context.p = p
 	context.valuations = frappe.get_all("Construct Valuation", filters={"project": name, "docstatus": 1},
 	                                    fields=["valuation_no", "period_to", "gross_this", "total_payable", "status", "outstanding"],
 	                                    order_by="valuation_no desc", ignore_permissions=True)
-	context.milestones = frappe.get_all("Construct Project Milestone", filters={"parent": name, "parenttype": "Construct Project"},
+	context.milestones = frappe.get_all("Construct Project Milestone", filters={"parent": name, "parenttype": "Project", "parentfield": "nc_milestones"},
 	                                    fields=["milestone", "planned_date", "forecast_date", "actual_date", "status"],
 	                                    order_by="idx", ignore_permissions=True)
 	context.photos = frappe.db.sql("""select ph.image, ph.caption, d.diary_date from `tabConstruct Diary Photo` ph

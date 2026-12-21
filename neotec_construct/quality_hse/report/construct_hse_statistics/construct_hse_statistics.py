@@ -5,12 +5,12 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 
 
 def execute(filters=None):
 	f = frappe._dict(filters or {})
-	projects = [f.project] if f.project else frappe.get_all("Construct Project", filters={"stage": ("not in", ("Cancelled",))}, pluck="name")
+	projects = [f.project] if f.project else [p.name for p in common.construction_projects({"stage": ("not in", ("Cancelled",))})]
 	rows = []
 	for p in projects:
 		mh = flt(frappe.db.sql("""select sum(man_hours) from `tabConstruct Site Diary` where project=%s and docstatus=1
@@ -25,7 +25,7 @@ def execute(filters=None):
 		             "ltifr": maths.ltifr(lti, mh), "trir": maths.trir(rec, mh),
 		             "open_actions": frappe.db.count("Construct HSE Observation", {"project": p, "status": ("!=", "Closed")})})
 	rows = [r for r in rows if r["man_hours"] or r["incidents"] or r["near_misses"] or r["unsafe"]]
-	cols = [{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Construct Project", "width": 150}] + [
+	cols = [{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Project", "width": 150}] + [
 		{"fieldname": k, "label": l, "fieldtype": t, "width": 100} for k, l, t in (
 			("man_hours", _("Man-hours"), "Float"), ("incidents", _("Incidents"), "Int"), ("near_misses", _("Near Misses"), "Int"),
 			("unsafe", _("Unsafe Acts/Cond."), "Int"), ("good", _("Good Practice"), "Int"), ("lti", _("LTI"), "Int"),

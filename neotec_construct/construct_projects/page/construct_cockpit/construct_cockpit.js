@@ -16,10 +16,11 @@ class NCCockpit {
 	constructor(page, wrapper) {
 		this.page = page;
 		this.$body = $(`<div class="nc-cockpit"><div class="text-muted" style="padding:40px;text-align:center">${__("Choose a project")}</div></div>`).appendTo(page.main);
-		this.field = page.add_field({ fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Construct Project",
+		this.field = page.add_field({ fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Project",
+			get_query: () => ({ filters: { nc_is_construction: 1 } }),
 			change: () => this.load() });
 		page.set_primary_action(__("Refresh Figures"), () => this.refresh_figures(), "refresh");
-		page.add_inner_button(__("Open Project"), () => this.project && frappe.set_route("Form", "Construct Project", this.project));
+		page.add_inner_button(__("Open Project"), () => this.project && frappe.set_route("Form", "Project", this.project));
 		page.add_inner_button(__("Weekly Narrative"), () => this.narrative());
 		page.add_inner_button(__("Process Map"), () => frappe.set_route("construct-process-map", { project: this.project || undefined }));
 		const p = frappe.route_options && frappe.route_options.project;
@@ -39,7 +40,7 @@ class NCCockpit {
 
 	refresh_figures() {
 		if (!this.project) return;
-		frappe.call({ method: "run_doc_method", args: { dt: "Construct Project", dn: this.project, method: "refresh_figures" }, freeze: true })
+		frappe.call({ method: "neotec_construct.project_hooks.refresh_figures", args: { project: this.project }, freeze: true })
 			.then(() => this.load());
 	}
 

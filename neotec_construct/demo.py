@@ -7,12 +7,12 @@ cost and revenue accounts, 15% VAT templates) and two demo projects:
 * DEMO-RBG  Riyadh Business Gate - Tower B Fit-out (Tendering, draft BOQ)
 
 Every transaction goes through the real controllers, so the demo also proves the rules.
-Run from the Process Map / Settings menu, or:
+Access: only users with the **Construct Demo Manager** role (not System Manager by default), and only until
+the site is locked for go-live. Every record the demo creates is logged in Construct Demo Record, so removal
+takes away exactly what the demo added. Lock for Go-Live removes the data, disables the role and blocks the
+tools permanently (unlock only from the bench console as Administrator).
 
-    bench --site <site> execute neotec_construct.demo.load_demo_data
-    bench --site <site> execute neotec_construct.demo.remove_demo_data
-
-Idempotent: masters are matched by name, projects by code (DEMO-...). Removal keeps the masters.
+Idempotent: masters are matched by name, projects by code (DEMO-...).
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, nowdate
 
+from neotec_construct import project_fields as pf
 from neotec_construct.utils import common
 
 P1, P2 = "DEMO-NKV", "DEMO-RBG"
@@ -126,60 +127,186 @@ RBG_LINES = [
 ]
 
 
+# =========================================================================== access control
+DEMO_ROLE = "Construct Demo Manager"
+MASTER_DOCTYPES = ("UOM", "Item Group", "Supplier Group", "Account", "Sales Taxes and Charges Template",
+                   "Purchase Taxes and Charges Template", "Item", "Customer", "Supplier")
+
+
+def _settings():
+	return frappe.get_single("Construct Settings")
+
+
+def can_use_demo(user: str | None = None) -> bool:
+	user = user or frappe.session.user
+	if frappe.db.get_single_value("Construct Settings", "demo_locked"):
+		return False
+	return user == "Administrator" or DEMO_ROLE in frappe.get_roles(user)
+
+
+def _guard():
+	"""Demo tools need the Construct Demo Manager role and an unlocked site. System Manager alone is not enough."""
+	if frappe.db.get_single_value("Construct Settings", "demo_locked"):
+		frappe.throw(_("Demo tools are locked: this site went live on {0}.").format(
+			frappe.utils.format_datetime(frappe.db.get_single_value("Construct Settings", "go_live_on"))),
+			frappe.PermissionError, title=_("Live Site"))
+	if frappe.session.user != "Administrator" and DEMO_ROLE not in frappe.get_roles():
+		frappe.throw(_("Only users with the {0} role can use demo data.").format(frappe.bold(DEMO_ROLE)), frappe.PermissionError)
+
+
+def _log(doc, kind=None):
+	run = frappe.flags.nc_demo_run
+	if not run or doc.doctype == "Construct Demo Record":
+		return
+	kind = kind or ("Master" if doc.doctype in MASTER_DOCTYPES else "Project" if doc.doctype == "Project" else "Transaction")
+	frappe.get_doc({"doctype": "Construct Demo Record", "run_id": run, "ref_doctype": doc.doctype, "ref_name": doc.name,
+	                "kind": kind, "created_on": frappe.utils.now_datetime()}).insert(ignore_permissions=True)
+
+
+def _update_counter():
+	count = frappe.db.count("Construct Demo Record")
+	frappe.db.set_single_value("Construct Settings", "demo_record_count", count)
+	return count
+
+
+@frappe.whitelist()
+def demo_status():
+	s = _settings()
+	return {"can_use": can_use_demo(), "locked": bool(s.demo_locked), "records": frappe.db.count("Construct Demo Record"),
+	        "loaded_on": s.demo_loaded_on, "go_live_on": s.go_live_on, "locked_by": s.locked_by,
+	        "projects": frappe.get_all("Project", filters={pf.field("project_code"): ("like", "DEMO-%")}, pluck="name")}
+
+
 # =========================================================================== entry points
 @frappe.whitelist()
 def load_demo_data():
-	frappe.only_for("System Manager")
+	_guard()
 	frappe.flags.mute_emails = True
+	frappe.flags.nc_demo_run = frappe.generate_hash(length=10)
 	ctx = frappe._dict(steps=[])
 	run = lambda name, fn: _step(ctx, name, fn)  # noqa: E731
-	run("Company and settings", lambda: _company(ctx))
-	if not ctx.company:
-		return {"steps": ctx.steps}
-	run("Units of measure and item groups", _uoms_and_groups)
-	run("Accounts (revenue, cost, retention, VAT)", lambda: _accounts(ctx))
-	run("VAT 15% templates", lambda: _vat_templates(ctx))
-	run("Items (materials and services)", lambda: _items(ctx))
-	run("Customers", _customers)
-	run("Subcontractors and suppliers", _suppliers)
-	run("Labour trade rates", _trade_rates)
-	if frappe.db.exists("Construct Project", {"project_code": P1}):
-		ctx.steps.append({"step": f"Project {P1}", "ok": True, "error": _("already loaded - skipped")})
-	else:
-		run("Project 1: set-up and BOQ", lambda: _p1_setup(ctx))
-		if ctx.p1:
-			run("Project 1: approve BOQ and mobilise", lambda: _p1_mobilise(ctx))
-			run("Project 1: guarantees", lambda: _p1_guarantees(ctx))
-			run("Project 1: plant hire", lambda: _p1_plant(ctx))
-			run("Project 1: subcontracts", lambda: _p1_subcontracts(ctx))
-			run("Project 1: delay event and variation", lambda: _p1_change(ctx))
-			run("Project 1: site diaries", lambda: _p1_diaries(ctx))
-			run("Project 1: RFIs, submittals, NCRs, HSE", lambda: _p1_quality(ctx))
-			run("Project 1: client advance payment", lambda: _p1_advance(ctx))
-			run("Project 1: client valuations and invoices", lambda: _p1_valuations(ctx))
-			run("Project 1: subcontract valuation", lambda: _p1_sub_valuation(ctx))
-			run("Project 1: plant hire invoice", lambda: _p1_hire_invoice(ctx))
-			run("Project 1: refresh figures and health", lambda: _refresh(ctx.p1))
-	if frappe.db.exists("Construct Project", {"project_code": P2}):
-		ctx.steps.append({"step": f"Project {P2}", "ok": True, "error": _("already loaded - skipped")})
-	else:
-		run("Project 2: tender stage with draft BOQ", lambda: _p2(ctx))
-	frappe.flags.mute_emails = False
+	try:
+		run("Company and settings", lambda: _company(ctx))
+		if not ctx.company:
+			return {"steps": ctx.steps}
+		run("Units of measure and item groups", _uoms_and_groups)
+		run("Accounts (revenue, cost, VAT)", lambda: _accounts(ctx))
+		run("VAT 15% templates", lambda: _vat_templates(ctx))
+		run("Items (materials and services)", lambda: _items(ctx))
+		run("Customers", _customers)
+		run("Subcontractors and suppliers", _suppliers)
+		run("Labour trade rates", _trade_rates)
+		if _demo_project(P1):
+			ctx.steps.append({"step": f"Project {P1}", "ok": True, "error": _("already loaded - skipped")})
+		else:
+			run("Project 1: set-up and BOQ", lambda: _p1_setup(ctx))
+			if ctx.p1:
+				run("Project 1: approve BOQ and mobilise", lambda: _p1_mobilise(ctx))
+				run("Project 1: guarantees", lambda: _p1_guarantees(ctx))
+				run("Project 1: plant hire", lambda: _p1_plant(ctx))
+				run("Project 1: subcontracts", lambda: _p1_subcontracts(ctx))
+				run("Project 1: delay event and variation", lambda: _p1_change(ctx))
+				run("Project 1: site diaries", lambda: _p1_diaries(ctx))
+				run("Project 1: RFIs, submittals, NCRs, HSE", lambda: _p1_quality(ctx))
+				run("Project 1: client advance payment", lambda: _p1_advance(ctx))
+				run("Project 1: client valuations and invoices", lambda: _p1_valuations(ctx))
+				run("Project 1: subcontract valuation", lambda: _p1_sub_valuation(ctx))
+				run("Project 1: plant hire invoice", lambda: _p1_hire_invoice(ctx))
+				run("Project 1: refresh figures and health", lambda: _refresh(ctx.p1))
+		if _demo_project(P2):
+			ctx.steps.append({"step": f"Project {P2}", "ok": True, "error": _("already loaded - skipped")})
+		else:
+			run("Project 2: tender stage with draft BOQ", lambda: _p2(ctx))
+		frappe.db.set_single_value("Construct Settings", "demo_loaded_on", frappe.utils.now_datetime())
+		_update_counter()
+	finally:
+		frappe.flags.nc_demo_run = None
+		frappe.flags.mute_emails = False
 	return {"steps": ctx.steps, "projects": [p for p in (ctx.p1, ctx.p2) if p]}
 
 
 @frappe.whitelist()
-def remove_demo_data():
-	frappe.only_for("System Manager")
-	removed = []
+def remove_demo_data(keep_masters: int = 0):
+	"""Cancel and delete the demo projects with everything posted for them, then the logged demo masters."""
+	_guard()
+	return _remove_all(int(keep_masters or 0))
+
+
+def _remove_all(keep_masters=0):
+	removed, kept = [], []
 	frappe.flags.in_construct_cancel = True
 	try:
-		for project in frappe.get_all("Construct Project", filters={"project_code": ("like", "DEMO-%")}, pluck="name"):
+		for project in frappe.get_all("Project", filters={pf.field("project_code"): ("like", "DEMO-%")}, pluck="name"):
 			_remove_project(project)
-			removed.append(project)
+			removed.append(f"Project {project}")
+		# anything else the demo created that is still there (newest first), masters last
+		kinds = ("Transaction", "Project") if keep_masters else ("Transaction", "Project", "Master")
+		if not keep_masters:
+			_release_settings_links()
+		for kind in kinds:
+			for rec in frappe.get_all("Construct Demo Record", filters={"kind": kind}, fields=["name", "ref_doctype", "ref_name"],
+			                          order_by="creation desc"):
+				if not frappe.db.exists(rec.ref_doctype, rec.ref_name):
+					frappe.db.delete("Construct Demo Record", {"name": rec.name})
+					continue
+				frappe.db.savepoint("nc_demo_rm")
+				try:
+					if kind == "Master":
+						# never forced: a master the customer has started using stays, with the reason reported
+						frappe.delete_doc(rec.ref_doctype, rec.ref_name, ignore_permissions=True)
+					else:
+						_cancel_delete(rec.ref_doctype, rec.ref_name)
+					frappe.db.delete("Construct Demo Record", {"name": rec.name})
+					removed.append(f"{rec.ref_doctype} {rec.ref_name}")
+				except Exception as e:
+					frappe.db.rollback(save_point="nc_demo_rm")
+					kept.append(f"{rec.ref_doctype} {rec.ref_name}: {str(e)[:120]}")
+		if keep_masters:
+			frappe.db.delete("Construct Demo Record", {"kind": ("in", ("Transaction", "Project"))})
 	finally:
 		frappe.flags.in_construct_cancel = False
-	return removed
+	_update_counter()
+	return {"removed": len(removed), "kept": kept}
+
+
+def _release_settings_links():
+	"""Construct Settings may point at demo tax templates; clear those links so the templates can go."""
+	demo = set(frappe.get_all("Construct Demo Record", filters={"kind": "Master"}, pluck="ref_name"))
+	for field in ("sales_taxes_template", "purchase_taxes_template"):
+		value = frappe.db.get_single_value("Construct Settings", field)
+		if value and value in demo:
+			frappe.db.set_single_value("Construct Settings", field, None)
+
+
+@frappe.whitelist()
+def lock_for_go_live(remove_data: int = 1, keep_masters: int = 0):
+	"""Close the demo tools for good: optionally remove the demo data, disable the demo role and lock the site."""
+	_guard()
+	result = _remove_all(int(keep_masters or 0)) if int(remove_data or 0) else {"removed": 0, "kept": []}
+	left = frappe.get_all("Project", filters={pf.field("project_code"): ("like", "DEMO-%"),
+	                                          pf.field("stage"): ("!=", "Cancelled")}, pluck="name")
+	if int(remove_data or 0) and left:
+		frappe.throw(_("Demo projects are still on the site ({0}); remove them before going live.").format(", ".join(left)))
+	frappe.db.delete("Has Role", {"role": DEMO_ROLE})
+	if frappe.db.exists("Role", DEMO_ROLE):
+		frappe.db.set_value("Role", DEMO_ROLE, "disabled", 1)
+	for field, value in (("demo_locked", 1), ("go_live_on", frappe.utils.now_datetime()), ("locked_by", frappe.session.user)):
+		frappe.db.set_single_value("Construct Settings", field, value)
+	_settings().add_comment("Info", _("Demo tools locked for go-live by {0}. Demo records removed: {1}; kept: {2}.").format(
+		frappe.session.user, result["removed"], len(result["kept"])))
+	frappe.clear_cache()
+	return result
+
+
+def unlock_demo_tools():
+	"""Emergency only, from the server: bench --site <site> execute neotec_construct.demo.unlock_demo_tools"""
+	if frappe.session.user != "Administrator":
+		frappe.throw(_("Only Administrator can unlock demo tools, from the bench console."), frappe.PermissionError)
+	frappe.db.set_single_value("Construct Settings", "demo_locked", 0)
+	if frappe.db.exists("Role", DEMO_ROLE):
+		frappe.db.set_value("Role", DEMO_ROLE, "disabled", 0)
+	_settings().add_comment("Info", _("Demo tools unlocked from the bench console."))
+	frappe.db.commit()
 
 
 # =========================================================================== helpers
@@ -198,7 +325,23 @@ def _insert(doc):
 	d = frappe.get_doc(doc) if isinstance(doc, dict) else doc
 	d.flags.ignore_permissions = True
 	d.insert()
+	_log(d)
 	return d
+
+
+def _new_project(data: dict):
+	"""Create a standard ERPNext Project from logical construction keys."""
+	doc = {"doctype": "Project", pf.field("is_construction"): 1, "project_type": "Construction"
+	       if frappe.db.exists("Project Type", "Construction") else None}
+	for key, value in data.items():
+		doc[pf.field(key)] = value
+	p = _insert(doc)
+	p.reload()
+	return p
+
+
+def _demo_project(code):
+	return frappe.db.get_value("Project", {pf.field("project_code"): code}, "name")
 
 
 def _day(start, n):
@@ -341,8 +484,8 @@ def _trade_rates():
 def _p1_setup(ctx):
 	start = add_days(nowdate(), -150)
 	ctx.p1_start = getdate(start)
-	p = _insert({
-		"doctype": "Construct Project", "project_title": "Al Nakheel Villas Compound - Phase 1",
+	p = _new_project({
+		"project_title": "Al Nakheel Villas Compound - Phase 1",
 		"project_title_ar": "مجمع فلل النخيل - المرحلة الأولى", "project_code": P1, "company": ctx.company,
 		"customer": CUSTOMERS[0][0], "consultant": "Dar Al Riyadh Engineering Consultants", "contract_ref": "NKV/CON/2026/014",
 		"contract_template": "FIDIC Red 2017 - Typical", "city": "Riyadh", "site_address": "Al Narjis District, Riyadh",
@@ -356,7 +499,7 @@ def _p1_setup(ctx):
 			{"milestone": "Substantial completion", "planned_date": add_days(start, 420), "status": "Pending"}],
 	})
 	ctx.p1 = p.name
-	boq = frappe.get_doc("Construct BOQ", p.boq)
+	boq = frappe.get_doc("Construct BOQ", p.get(pf.field("boq")))
 	boq.set("sections", [{"section_code": c, "section_title": t, "section_title_ar": ar, "discipline": d} for c, t, ar, d in NKV_SECTIONS])
 	boq.flags.ignore_permissions = True
 	boq.save()
@@ -376,20 +519,18 @@ def _p1_setup(ctx):
 
 def _line(ctx, no):
 	return frappe.db.get_value("Construct BOQ Line", {"project": ctx.p1, "line_no": no}, "name") or \
-		frappe.db.get_value("Construct BOQ Line", {"boq": frappe.db.get_value("Construct Project", ctx.p1, "boq"), "line_no": no}, "name")
+		frappe.db.get_value("Construct BOQ Line", {"boq": common.project_value(ctx.p1, "boq"), "line_no": no}, "name")
 
 
 def _p1_mobilise(ctx):
-	p = frappe.get_doc("Construct Project", ctx.p1)
-	frappe.get_doc("Construct BOQ", p.boq).approve()
-	p.reload()
-	p.set_stage("Mobilising", str(ctx.p1_start))
-	p.reload()
-	p.set_stage("Execution", str(add_days(ctx.p1_start, 7)))
+	from neotec_construct.project_hooks import set_stage
+	frappe.get_doc("Construct BOQ", common.project_value(ctx.p1, "boq")).approve()
+	set_stage(ctx.p1, "Mobilising", str(ctx.p1_start))
+	set_stage(ctx.p1, "Execution", str(add_days(ctx.p1_start, 7)))
 
 
 def _p1_guarantees(ctx):
-	p = frappe.get_doc("Construct Project", ctx.p1)
+	p = common.project_row(ctx.p1)
 	value = flt(p.revised_value)
 	for gtype, bank, no, amount, issue, expiry in (
 			("Performance Bond", "Saudi National Bank", "SNB-PB-2026-88412", value * 0.10, -25, 420 + 365),
@@ -569,7 +710,7 @@ def _cash_account(company):
 
 
 def _p1_advance(ctx):
-	p = frappe.get_doc("Construct Project", ctx.p1)
+	p = common.project_row(ctx.p1)
 	if not flt(p.advance_amount):
 		return
 	paid_to = _cash_account(ctx.company)
@@ -581,7 +722,7 @@ def _p1_advance(ctx):
 		"party_type": "Customer", "party": p.customer, "paid_from": debtors, "paid_to": paid_to,
 		"paid_amount": flt(p.advance_amount), "received_amount": flt(p.advance_amount), "source_exchange_rate": 1,
 		"target_exchange_rate": 1, "reference_no": "ADV-NKV-001", "reference_date": add_days(ctx.p1_start, 15),
-		"project": p.erp_project, "cost_center": p.cost_center, "remarks": "Mobilisation advance - Neotec Construct demo"})
+		"project": p.name, "cost_center": p.cost_center, "remarks": "Mobilisation advance - Neotec Construct demo"})
 	pe.set_missing_values()
 	pe.flags.ignore_permissions = True
 	pe.insert()
@@ -659,14 +800,14 @@ def _refresh(project):
 # =========================================================================== project 2
 def _p2(ctx):
 	start = add_days(nowdate(), 30)
-	p = _insert({
-		"doctype": "Construct Project", "project_title": "Riyadh Business Gate - Tower B Office Fit-out",
+	p = _new_project({
+		"project_title": "Riyadh Business Gate - Tower B Office Fit-out",
 		"project_title_ar": "بوابة الرياض للأعمال - تجهيز مكاتب البرج ب", "project_code": P2, "company": ctx.company,
 		"customer": CUSTOMERS[1][0], "consultant": "Omrania", "contract_template": "Private Lump Sum - Typical",
 		"city": "Riyadh", "latitude": 24.7608, "longitude": 46.6386, "start_date": start, "completion_date": add_days(start, 240),
 		"team": [{"user": "Administrator", "role_on_project": "Project Manager", "receives_alerts": 0}]})
 	ctx.p2 = p.name
-	boq = frappe.get_doc("Construct BOQ", p.boq)
+	boq = frappe.get_doc("Construct BOQ", p.get(pf.field("boq")))
 	boq.set("sections", [{"section_code": "A", "section_title": "Preliminaries", "discipline": "Preliminaries"},
 	                     {"section_code": "B", "section_title": "Interior Fit-out", "discipline": "Architectural"},
 	                     {"section_code": "C", "section_title": "MEP Modifications", "discipline": "Electrical"}])
@@ -698,7 +839,7 @@ def _cancel_delete(doctype, name):
 
 
 def _remove_project(project):
-	p = frappe.get_doc("Construct Project", project)
+	p = frappe.get_doc("Project", project)
 	invoices = [("Sales Invoice", n) for n in frappe.get_all("Construct Valuation", filters={"project": project}, pluck="sales_invoice") if n]
 	subs = frappe.get_all("Construct Subcontract", filters={"project": project}, pluck="name")
 	invoices += [("Purchase Invoice", n) for n in frappe.get_all("Construct Sub Valuation", filters={"subcontract": ("in", subs or [""])},
@@ -710,8 +851,7 @@ def _remove_project(project):
 	pes = set()
 	for dt, name in invoices:
 		pes |= set(frappe.get_all("Payment Entry Reference", filters={"reference_doctype": dt, "reference_name": name}, pluck="parent"))
-	if p.erp_project:
-		pes |= set(frappe.get_all("Payment Entry", filters={"project": p.erp_project}, pluck="name"))
+	pes |= set(frappe.get_all("Payment Entry", filters={"project": project}, pluck="name"))
 	for pe in pes:
 		_cancel_delete("Payment Entry", pe)
 	for dt, name in invoices:
@@ -731,11 +871,16 @@ def _remove_project(project):
 	for prefix in [project, *subs]:
 		for je in frappe.get_all("Journal Entry", filters={"construct_source_name": ("like", f"{prefix}%")}, pluck="name"):
 			_cancel_delete("Journal Entry", je)
-	erp_project, cost_center = p.erp_project, p.cost_center
-	frappe.delete_doc("Construct Project", project, ignore_permissions=True, force=True)
-	for dt, name in (("Project", erp_project), ("Cost Center", cost_center)):
-		if name and frappe.db.exists(dt, name):
-			try:
-				frappe.delete_doc(dt, name, ignore_permissions=True)
-			except Exception:
-				frappe.log_error(title=f"Neotec Construct demo: could not delete {dt} {name}")
+	cost_center = p.cost_center
+	try:
+		frappe.delete_doc("Project", project, ignore_permissions=True)  # the hook removes its BOQ
+	except Exception:
+		# cancelled ledger entries can still point at it: keep the shell, marked cancelled
+		frappe.log_error(title=f"Neotec Construct demo: project {project} kept (linked records)")
+		common.set_project(project, {"stage": "Cancelled", "status": "Cancelled", "project_code": f"{p.get(pf.field('project_code'))}-REMOVED"})
+		return
+	if cost_center and frappe.db.exists("Cost Center", cost_center):
+		try:
+			frappe.delete_doc("Cost Center", cost_center, ignore_permissions=True)
+		except Exception:
+			frappe.log_error(title=f"Neotec Construct demo: could not delete Cost Center {cost_center}")

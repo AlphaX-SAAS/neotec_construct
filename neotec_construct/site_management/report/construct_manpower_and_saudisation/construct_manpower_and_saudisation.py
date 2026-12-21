@@ -23,7 +23,7 @@ def execute(filters=None):
 		r.avg_heads = round(maths.safe_div(r.heads, r.days), 1)
 		r.saudi_pct = maths.saudisation_pct(r.saudi, r.heads)
 	cols = [
-		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Construct Project", "width": 140},
+		{"fieldname": "project", "label": _("Project"), "fieldtype": "Link", "options": "Project", "width": 140},
 		{"fieldname": "trade", "label": _("Trade"), "fieldtype": "Link", "options": "Construct Labour Trade", "width": 150},
 		{"fieldname": "employer", "label": _("Employer"), "fieldtype": "Data", "width": 100},
 		{"fieldname": "days", "label": _("Days"), "fieldtype": "Int", "width": 70},

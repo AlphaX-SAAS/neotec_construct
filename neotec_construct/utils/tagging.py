@@ -6,6 +6,8 @@ import frappe
 from frappe import _
 from frappe.utils import flt
 
+from neotec_construct.utils import common
+
 CHILD_TABLE = {"Material Request": "items", "Purchase Order": "items", "Purchase Receipt": "items",
                "Purchase Invoice": "items", "Stock Entry": "items", "Journal Entry": "accounts"}
 DEFAULT_TYPE = {"Material Request": "Material", "Purchase Order": "Material", "Purchase Receipt": "Material",
@@ -27,15 +29,15 @@ def validate_tags(doc, method=None):
 		if not line:
 			frappe.throw(_("Row {0}: BOQ line {1} not found.").format(r.idx, r.construct_boq_line))
 		if line.project not in erp:
-			erp[line.project] = frappe.db.get_value("Construct Project", line.project, ["erp_project", "cost_center", "stage"], as_dict=True)
+			erp[line.project] = common.project_row(line.project, ["cost_center", "stage"])
 		p = erp[line.project]
 		if p.stage in ("Closed", "Cancelled"):
 			frappe.throw(_("Row {0}: project {1} is {2}.").format(r.idx, line.project, _(p.stage)))
 		row_project = r.get("project") or doc.get("project")
-		if row_project and p.erp_project and row_project != p.erp_project:
-			frappe.throw(_("Row {0}: BOQ line {1} belongs to project {2}, not {3}.").format(r.idx, r.construct_boq_line, p.erp_project, row_project))
+		if row_project and p.name and row_project != p.name:
+			frappe.throw(_("Row {0}: BOQ line {1} belongs to project {2}, not {3}.").format(r.idx, r.construct_boq_line, p.name, row_project))
 		if r.meta.has_field("project") and not r.get("project"):
-			r.project = p.erp_project
+			r.project = p.name
 		if r.meta.has_field("cost_center") and not r.get("cost_center") and p.cost_center:
 			r.cost_center = p.cost_center
 		if not r.get("construct_cost_type"):

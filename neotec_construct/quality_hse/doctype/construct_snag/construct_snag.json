@@ -9,19 +9,19 @@
   "project",
   "location",
   "trade",
-  "cb_62",
+  "cb_51",
   "responsible",
   "subcontract",
   "priority",
-  "cb_63",
+  "cb_52",
   "status",
   "due_date",
   "fixed_on",
   "verified_on",
-  "sb_55",
+  "sb_47",
   "description",
   "photo_before",
-  "cb_64",
+  "cb_53",
   "photo_after"
  ],
  "fields": [
@@ -38,10 +38,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "location",
@@ -58,7 +59,7 @@
    "in_standard_filter": 1
   },
   {
-   "fieldname": "cb_62",
+   "fieldname": "cb_51",
    "fieldtype": "Column Break"
   },
   {
@@ -84,7 +85,7 @@
    "in_list_view": 1
   },
   {
-   "fieldname": "cb_63",
+   "fieldname": "cb_52",
    "fieldtype": "Column Break"
   },
   {
@@ -116,7 +117,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "sb_55",
+   "fieldname": "sb_47",
    "fieldtype": "Section Break",
    "label": "Snag"
   },
@@ -132,7 +133,7 @@
    "label": "Photo (Before)"
   },
   {
-   "fieldname": "cb_64",
+   "fieldname": "cb_53",
    "fieldtype": "Column Break"
   },
   {

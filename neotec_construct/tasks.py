@@ -41,12 +41,12 @@ def remind_missing_diaries():
 	day = getdate(add_days(nowdate(), -1))
 	if day.weekday() in common.weekend_days():
 		return
-	for p in frappe.get_all("Construct Project", filters={"stage": "Execution"}, fields=["name", "project_title"]):
+	for p in common.construction_projects({"stage": "Execution"}, fields=("name", "project_title")):
 		if frappe.db.exists("Construct Site Diary", {"project": p.name, "diary_date": day, "docstatus": ("<", 2)}):
 			continue
 		alert_team(p.name, _("Site diary missing: {0} ({1})").format(p.project_title, frappe.utils.format_date(day)),
 		           _("No site diary has been recorded for {0}. Please complete it today.").format(frappe.utils.format_date(day)),
-		           frappe.get_doc("Construct Project", p.name))
+		           frappe.get_doc("Project", p.name))
 
 
 def guarantee_alerts():
@@ -67,7 +67,7 @@ def guarantee_alerts():
 
 def rfi_and_submittal_digest():
 	today = getdate(nowdate())
-	for p in frappe.get_all("Construct Project", filters={"stage": ("in", ACTIVE_STAGES)}, fields=["name", "project_title"]):
+	for p in common.construction_projects({"stage": ("in", ACTIVE_STAGES)}, fields=("name", "project_title")):
 		rfis = frappe.get_all("Construct RFI", filters={"project": p.name, "status": "Open", "required_by": ("<", today)},
 		                      fields=["name", "subject", "required_by"], limit=20)
 		subs = frappe.get_all("Construct Submittal", filters={"project": p.name, "procurement_risk": 1},
@@ -77,16 +77,16 @@ def rfi_and_submittal_digest():
 		rows = [f"<li><b>{r.name}</b> {frappe.utils.escape_html(r.subject)} — due {r.required_by}</li>" for r in rfis]
 		rows += [f"<li><b>{s.name}</b> {frappe.utils.escape_html(s.title)} — order by {s.order_by}</li>" for s in subs]
 		alert_team(p.name, _("{0}: {1} overdue RFI(s), {2} procurement risk(s)").format(p.project_title, len(rfis), len(subs)),
-		           "<ul>" + "".join(rows) + "</ul>", frappe.get_doc("Construct Project", p.name))
+		           "<ul>" + "".join(rows) + "</ul>", frappe.get_doc("Project", p.name))
 
 
 def weekly_project_narratives():
 	from neotec_construct.ai import project_narrative
-	for name in frappe.get_all("Construct Project", filters={"stage": ("in", ("Mobilising", "Execution"))}, pluck="name"):
+	for name in [p.name for p in common.construction_projects({"stage": ("in", ("Mobilising", "Execution"))})]:
 		try:
 			frappe.set_user("Administrator")
 			text = project_narrative(name)
-			doc = frappe.get_doc("Construct Project", name)
+			doc = frappe.get_doc("Project", name)
 			doc.add_comment("Info", "<b>Weekly narrative</b><br>" + frappe.utils.escape_html(text).replace("\n", "<br>"))
 			frappe.db.commit()
 		except Exception:

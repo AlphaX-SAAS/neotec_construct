@@ -8,13 +8,13 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, nowdate
 
-from neotec_construct.utils import maths
+from neotec_construct.utils import common, maths
 from neotec_construct.utils.costing import monthly_cost, monthly_earned
 
 
 def _project(project: str):
-	frappe.has_permission("Construct Project", "read", project, throw=True)
-	return frappe.get_doc("Construct Project", project)
+	frappe.has_permission("Project", "read", project, throw=True)
+	return common.project_row(project)
 
 
 def _lines(p):
@@ -44,7 +44,7 @@ def s_curve(project: str):
 	lines = _lines(p)
 	start, end = getdate(p.start_date), getdate(p.revised_completion_date or p.completion_date)
 	rows = maths.s_curve(_curve_input(p, lines, "budget_amount"), start, end, today=getdate(nowdate()),
-	                     actual_by_month=monthly_cost(p.erp_project), earned_by_month=monthly_earned(p.name))
+	                     actual_by_month=monthly_cost(p.name), earned_by_month=monthly_earned(p.name))
 	return [{**r, "month": str(r["month"])} for r in rows]
 
 
@@ -134,13 +134,14 @@ def import_boq_lines(boq: str, rows):
 
 @frappe.whitelist()
 def active_projects():
-	return frappe.get_list("Construct Project", filters={"stage": ("not in", ("Closed", "Cancelled"))},
-	                       fields=["name", "project_title", "stage", "health_band"], order_by="modified desc", limit=200)
+	rows = frappe.get_list("Project", filters={"nc_is_construction": 1, "nc_stage": ("not in", ("Closed", "Cancelled"))},
+	                       fields=["name", "project_name", "nc_stage", "nc_health_band"], order_by="modified desc", limit=200)
+	return [{"name": r.name, "project_title": r.project_name, "stage": r.nc_stage, "health_band": r.nc_health_band} for r in rows]
 
 
 @frappe.whitelist()
 def retention_held(project: str, side: str, party: str):
-	frappe.has_permission("Construct Project", "read", project, throw=True)
+	frappe.has_permission("Project", "read", project, throw=True)
 	from neotec_construct.utils.accounting import retention_balance
 	return retention_balance(project, side, party)
 
@@ -148,14 +149,14 @@ def retention_held(project: str, side: str, party: str):
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def boq_line_query(doctype, txt, searchfield, start, page_len, filters):
-	"""BOQ lines of the Construct Project linked to an ERPNext Project (for cost tagging)."""
-	erp_project = (filters or {}).get("erp_project")
+	"""BOQ lines of a construction Project (for cost tagging on purchase, stock and journal lines)."""
+	project = (filters or {}).get("project")
 	cond, params = "", {"txt": f"%{txt}%", "start": int(start), "len": int(page_len)}
-	if erp_project:
-		cond = " and l.project in (select name from `tabConstruct Project` where erp_project = %(p)s)"
-		params["p"] = erp_project
+	if project:
+		cond = " and l.project = %(p)s"
+		params["p"] = project
 	else:
-		cond = " and l.project in (select name from `tabConstruct Project` where stage not in ('Closed', 'Cancelled'))"
+		cond = " and l.project in (select name from `tabProject` where nc_is_construction = 1 and ifnull(nc_stage, '') not in ('Closed', 'Cancelled'))"
 	return frappe.db.sql(f"""select l.name, l.line_no, left(l.description, 80) from `tabConstruct BOQ Line` l
 		where (l.name like %(txt)s or l.line_no like %(txt)s or l.description like %(txt)s) {cond}
 		order by l.project, l.line_no limit %(start)s, %(len)s""", params)

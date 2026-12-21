@@ -12,7 +12,7 @@
   "payment_days",
   "defects_months",
   "vat_pct",
-  "sb_8",
+  "sb_9",
   "retention_pct",
   "retention_cap_pct",
   "performance_bond_pct",
@@ -21,10 +21,10 @@
   "advance_rate_pct",
   "advance_start_pct",
   "advance_full_by_pct",
-  "sb_9",
+  "sb_10",
   "ld_pct_per_day",
   "ld_cap_pct",
-  "sb_10",
+  "sb_11",
   "notes"
  ],
  "fields": [
@@ -72,7 +72,7 @@
    "default": "15"
   },
   {
-   "fieldname": "sb_8",
+   "fieldname": "sb_9",
    "fieldtype": "Section Break",
    "label": "Retention & Advance"
   },
@@ -123,7 +123,7 @@
    "default": "80"
   },
   {
-   "fieldname": "sb_9",
+   "fieldname": "sb_10",
    "fieldtype": "Section Break",
    "label": "Delay Damages"
   },
@@ -141,7 +141,7 @@
    "default": "10"
   },
   {
-   "fieldname": "sb_10",
+   "fieldname": "sb_11",
    "fieldtype": "Section Break",
    "label": "Notes"
   },

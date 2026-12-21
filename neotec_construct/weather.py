@@ -10,6 +10,8 @@ import frappe
 import requests
 from frappe.utils import flt, getdate
 
+from neotec_construct.utils import common
+
 FORECAST = "https://api.open-meteo.com/v1/forecast"
 AIR = "https://air-quality-api.open-meteo.com/v1/air-quality"
 TIMEOUT = 6
@@ -57,7 +59,8 @@ def lookup(lat: float, lon: float, day) -> dict | None:
 
 
 def fill_diary_weather(diary):
-	lat, lon = frappe.db.get_value("Construct Project", diary.project, ["latitude", "longitude"])
+	row = common.project_row(diary.project, ["latitude", "longitude"])
+	lat, lon = row.latitude, row.longitude
 	if not (flt(lat) or flt(lon)):
 		return
 	w = lookup(flt(lat), flt(lon), diary.diary_date)

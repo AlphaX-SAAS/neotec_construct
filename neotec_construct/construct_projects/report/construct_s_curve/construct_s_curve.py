@@ -4,12 +4,14 @@
 import frappe
 from frappe import _
 
+from neotec_construct.utils import common
+
 
 def execute(filters=None):
 	from neotec_construct.api import s_curve
 	f = frappe._dict(filters or {})
 	rows = s_curve(f.project)
-	cur = frappe.db.get_value("Construct Project", f.project, "currency")
+	cur = common.project_value(f.project, "currency")
 	for r in rows:
 		r["currency"] = cur
 	cols = [

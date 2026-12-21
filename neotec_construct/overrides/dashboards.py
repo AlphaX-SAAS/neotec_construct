@@ -9,12 +9,14 @@ def _add(data, label, items):
 
 
 def project(data):
-	data.setdefault("non_standard_fieldnames", {})["Construct Project"] = "erp_project"
-	return _add(data, "Construction", ["Construct Project"])
+	# every Construct document links to the standard Project through its `project` field
+	_add(data, "Construction - Contract", ["Construct BOQ", "Construct Variation", "Construct Delay Event", "Construct Guarantee"])
+	_add(data, "Construction - Site", ["Construct Site Diary", "Construct Plant Hire", "Construct RFI", "Construct NCR"])
+	return _add(data, "Construction - Commercial", ["Construct Valuation", "Construct Subcontract", "Construct Retention Release"])
 
 
 def customer(data):
-	return _add(data, "Construction", ["Construct Project", "Construct Valuation"])
+	return _add(data, "Construction", ["Construct Valuation"])
 
 
 def supplier(data):

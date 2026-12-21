@@ -9,25 +9,25 @@
   "submittal_no",
   "revision",
   "previous_revision",
-  "cb_55",
+  "cb_44",
   "submittal_type",
   "title",
   "spec_section",
   "boq_line",
   "supplier",
-  "cb_56",
+  "cb_45",
   "status",
   "submitted_on",
   "required_by",
-  "sb_51",
+  "sb_43",
   "consultant_code",
   "reviewed_on",
-  "cb_57",
+  "cb_46",
   "review_comments",
-  "sb_52",
+  "sb_44",
   "needed_on_site",
   "lead_time_days",
-  "cb_58",
+  "cb_47",
   "order_by",
   "procurement_risk"
  ],
@@ -36,10 +36,11 @@
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
-   "options": "Construct Project",
+   "options": "Project",
    "reqd": 1,
    "in_standard_filter": 1,
-   "in_list_view": 1
+   "in_list_view": 1,
+   "link_filters": "[[\"Project\",\"nc_is_construction\",\"=\",1]]"
   },
   {
    "fieldname": "submittal_no",
@@ -65,7 +66,7 @@
    "no_copy": 1
   },
   {
-   "fieldname": "cb_55",
+   "fieldname": "cb_44",
    "fieldtype": "Column Break"
   },
   {
@@ -102,7 +103,7 @@
    "options": "Supplier"
   },
   {
-   "fieldname": "cb_56",
+   "fieldname": "cb_45",
    "fieldtype": "Column Break"
   },
   {
@@ -125,7 +126,7 @@
    "label": "Review Due"
   },
   {
-   "fieldname": "sb_51",
+   "fieldname": "sb_43",
    "fieldtype": "Section Break",
    "label": "Review"
   },
@@ -141,7 +142,7 @@
    "label": "Reviewed On"
   },
   {
-   "fieldname": "cb_57",
+   "fieldname": "cb_46",
    "fieldtype": "Column Break"
   },
   {
@@ -150,7 +151,7 @@
    "label": "Comments"
   },
   {
-   "fieldname": "sb_52",
+   "fieldname": "sb_44",
    "fieldtype": "Section Break",
    "label": "Procurement Planning"
   },
@@ -165,7 +166,7 @@
    "label": "Procurement Lead Time (days)"
   },
   {
-   "fieldname": "cb_58",
+   "fieldname": "cb_47",
    "fieldtype": "Column Break"
   },
   {

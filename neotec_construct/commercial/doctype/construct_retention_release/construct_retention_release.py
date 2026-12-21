@@ -6,13 +6,13 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 
-from neotec_construct.utils import accounting, maths
+from neotec_construct.utils import accounting, common, maths
 
 
 class ConstructRetentionRelease(Document):
 	def validate(self):
 		if self.side == "Client":
-			self.customer = frappe.db.get_value("Construct Project", self.project, "customer")
+			self.customer = common.project_value(self.project, "customer")
 			self.supplier = None
 			party = self.customer
 		else:
@@ -20,7 +20,7 @@ class ConstructRetentionRelease(Document):
 				frappe.throw(_("Choose the subcontractor."))
 			self.customer = None
 			party = self.supplier
-		stage = frappe.db.get_value("Construct Project", self.project, "stage")
+		stage = common.project_value(self.project, "stage")
 		if stage in ("Tendering", "Mobilising", "Execution", "Suspended") and self.release_stage != "Other":
 			frappe.msgprint(_("The project has not reached substantial completion yet."), indicator="orange")
 		self.balance_held = accounting.retention_balance(self.project, self.side, party)

@@ -67,7 +67,7 @@ def _finish(doc):
 
 # =========================================================================== client side
 def make_client_invoice(val):
-	project = common.project_row(val.project, ["company", "customer", "erp_project", "cost_center", "payment_days", "currency"])
+	project = common.project_row(val.project, ["company", "customer", "cost_center", "payment_days", "currency"])
 	item = common.require_setting("works_item", "Works Item")
 	if flt(val.gross_this) <= 0:
 		frappe.msgprint(_("Gross value this period is not positive; no sales invoice was raised. Issue a credit note if needed."),
@@ -80,10 +80,10 @@ def make_client_invoice(val):
 	si.posting_date = val.valuation_date
 	si.due_date = add_days(val.valuation_date, cint(project.payment_days) or 30)
 	si.currency = project.currency or si.currency
-	si.project = project.erp_project
+	si.project = project.name
 	si.construct_valuation = val.name
 	si.remarks = _("Valuation {0} for {1}, period to {2}").format(val.valuation_no, val.project_title, val.period_to)
-	common_row = {"item_code": item, "qty": 1, "project": project.erp_project, "cost_center": project.cost_center}
+	common_row = {"item_code": item, "qty": 1, "project": project.name, "cost_center": project.cost_center}
 
 	sections = {}
 	for r in val.lines:
@@ -94,7 +94,7 @@ def make_client_invoice(val):
 		                    "description": _("Works valued this period (valuation {0})").format(val.valuation_no)})
 	else:
 		titles = {s.section_code: s.section_title for s in frappe.get_all(
-			"Construct BOQ Section", filters={"parent": frappe.db.get_value("Construct Project", val.project, "boq")},
+			"Construct BOQ Section", filters={"parent": common.project_value(val.project, "boq")},
 			fields=["section_code", "section_title"])}
 		for code, amount in sorted(sections.items(), key=lambda kv: maths.line_sort_key(kv[0])):
 			if maths.r2(amount):
@@ -122,10 +122,10 @@ def post_client_adjustments(val_name: str, si):
 		return val.retention_entry
 	rows = []
 	debtors = si.debit_to
-	project = frappe.db.get_value("Construct Project", val.project, ["erp_project", "cost_center"], as_dict=True)
+	project = common.project_row(val.project, ["cost_center"])
 	party = {"party_type": "Customer", "party": si.customer}
 	ref = {"reference_type": "Sales Invoice", "reference_name": si.name}
-	tag = {"project": project.erp_project, "cost_center": project.cost_center}
+	tag = {"project": project.name, "cost_center": project.cost_center}
 	ret = flt(val.retention_this)
 	if ret:
 		acc = common.require_setting("retention_receivable_account", "Retention Receivable Account")
@@ -147,7 +147,7 @@ def post_client_adjustments(val_name: str, si):
 # =========================================================================== subcontract side
 def make_subcontract_invoice(sv):
 	sc = frappe.db.get_value("Construct Subcontract", sv.subcontract, ["project", "supplier", "payment_days", "title", "currency"], as_dict=True)
-	project = common.project_row(sc.project, ["company", "erp_project", "cost_center"])
+	project = common.project_row(sc.project, ["company", "cost_center"])
 	item = common.require_setting("subcontract_item", "Subcontract Item")
 	if flt(sv.gross_this) <= 0:
 		frappe.msgprint(_("Gross value this period is not positive; no purchase invoice was raised."), indicator="orange")
@@ -160,10 +160,10 @@ def make_subcontract_invoice(sv):
 	pi.bill_date = sv.period_to
 	pi.due_date = add_days(sv.valuation_date, cint(sc.payment_days) or 30)
 	pi.currency = sc.currency or pi.currency
-	pi.project = project.erp_project
+	pi.project = project.name
 	pi.construct_sub_valuation = sv.name
 	pi.remarks = _("Subcontract valuation {0} - {1}").format(sv.valuation_no, sc.title)
-	base = {"item_code": item, "qty": 1, "project": project.erp_project, "cost_center": project.cost_center,
+	base = {"item_code": item, "qty": 1, "project": project.name, "cost_center": project.cost_center,
 	        "construct_cost_type": "Subcontract"}
 	negative = any(flt(r.period_amount) < 0 for r in sv.lines)
 	if negative:
@@ -190,10 +190,10 @@ def post_subcontract_adjustments(sv_name: str, pi):
 	sv = frappe.get_doc("Construct Sub Valuation", sv_name)
 	if sv.retention_entry and frappe.db.get_value("Journal Entry", sv.retention_entry, "docstatus") == 1:
 		return sv.retention_entry
-	project = frappe.db.get_value("Construct Project", sv.project, ["erp_project", "cost_center"], as_dict=True)
+	project = common.project_row(sv.project, ["cost_center"])
 	party = {"party_type": "Supplier", "party": pi.supplier}
 	ref = {"reference_type": "Purchase Invoice", "reference_name": pi.name}
-	tag = {"project": project.erp_project, "cost_center": project.cost_center}
+	tag = {"project": project.name, "cost_center": project.cost_center}
 	creditors, rows = pi.credit_to, []
 	ret = flt(sv.retention_this)
 	if ret:
@@ -215,7 +215,6 @@ def post_subcontract_adjustments(sv_name: str, pi):
 
 # =========================================================================== retention balances & release
 def retention_balance(project: str, side: str, party: str) -> float:
-	erp_project = frappe.db.get_value("Construct Project", project, "erp_project")
 	if side == "Client":
 		account = common.require_setting("retention_receivable_account", "Retention Receivable Account")
 		party_type, sign = "Customer", 1
@@ -224,13 +223,13 @@ def retention_balance(project: str, side: str, party: str) -> float:
 		party_type, sign = "Supplier", -1
 	value = frappe.db.sql("""select sum(debit - credit) from `tabGL Entry`
 		where is_cancelled = 0 and account = %s and party_type = %s and party = %s and project = %s""",
-	                      (account, party_type, party, erp_project))[0][0]
+	                      (account, party_type, party, project))[0][0]
 	return maths.r2(sign * flt(value))
 
 
 def post_retention_release(rr):
-	project = frappe.db.get_value("Construct Project", rr.project, ["erp_project", "cost_center", "company"], as_dict=True)
-	tag = {"project": project.erp_project, "cost_center": project.cost_center}
+	project = common.project_row(rr.project, ["cost_center", "company"])
+	tag = {"project": project.name, "cost_center": project.cost_center}
 	amt = flt(rr.release_amount)
 	if rr.side == "Client":
 		party = {"party_type": "Customer", "party": rr.customer}

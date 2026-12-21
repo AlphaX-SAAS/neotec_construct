@@ -2,6 +2,6 @@
 
 frappe.query_reports["Construct S-Curve"] = {
 	filters: [
-		{fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Construct Project", reqd: 1},
+		{fieldname: "project", label: __("Project"), fieldtype: "Link", options: "Project", get_query: () => ({ filters: { nc_is_construction: 1 } }), reqd: 1},
 	],
 };

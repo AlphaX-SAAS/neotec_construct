@@ -40,7 +40,4 @@ class ConstructDelayEvent(Document):
 	def _apply(self, days):
 		if not days:
 			return
-		p = frappe.get_doc("Construct Project", self.project)
-		p.extension_days = cint(p.extension_days) + days
-		p.flags.ignore_permissions = True
-		p.save()
+		common.extend_project_time(self.project, days)
